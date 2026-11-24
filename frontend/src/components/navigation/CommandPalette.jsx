@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { 
   FaSearch, FaBolt, FaCode, FaBook, FaBrain, FaRocket, 
   FaHistory, FaBookmark, FaFolder, FaShieldAlt, FaComments, 
-  FaCog, FaKey, FaChartBar, FaArrowRight, FaTimes, FaRobot, 
-  FaCheck, FaPlay, FaLightbulb, FaPlus, FaTrash, FaPaintBrush,
-  FaTasks, FaProjectDiagram, FaTerminal, FaLink
+  FaCog, FaChartBar, FaArrowRight, FaTimes, FaRobot, 
+  FaPlay, FaPlus, FaPaintBrush,
+  FaTasks, FaTerminal, FaLink
 } from "react-icons/fa";
 import { getSavedOutputs } from "../../utils/workspaceStorage";
 import { 
@@ -61,7 +61,7 @@ export default function CommandPalette({
         try {
           const memories = await fetchMemories({ search: query.trim() });
           setRelevantMemories((memories || []).slice(0, 3));
-        } catch (err) {
+        } catch  {
           setRelevantMemories([]);
         }
       } else {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { 
-  FaSearch, FaBell, FaCog, FaKey, FaSignOutAlt, 
+  FaSearch, FaBell, FaCog, FaSignOutAlt, 
   FaPlus, FaBolt, FaCheckCircle, FaTrash, FaBars, FaShieldAlt
 } from "react-icons/fa";
 import { useAuth } from "../../auth/useAuth";

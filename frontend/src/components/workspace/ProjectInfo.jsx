@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaCheckCircle, FaChevronDown, FaChevronUp, FaShieldAlt, FaVial, FaLayerGroup } from 'react-icons/fa';
+import { FaCheckCircle, FaChevronDown, FaChevronUp, FaVial, FaLayerGroup } from 'react-icons/fa';
 
 export default function ProjectInfo({
   projectName = 'AIForge Project',

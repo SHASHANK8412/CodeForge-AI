@@ -1,5 +1,5 @@
 import React from "react";
-import { FaProjectDiagram, FaServer, FaDatabase, FaBolt, FaPlus, FaBrain } from "react-icons/fa";
+import { FaServer, FaDatabase, FaBolt, FaPlus, FaBrain } from "react-icons/fa";
 
 export default function DiagramCanvas({ 
   content = [], 

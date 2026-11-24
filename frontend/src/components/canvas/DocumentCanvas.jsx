@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
-import { FaBolt, FaMagic, FaCompressAlt, FaExpandAlt, FaSpellCheck, FaCopy, FaCheck } from "react-icons/fa";
+import React, { useState, useRef } from "react";
+
 
 export default function DocumentCanvas({ 
   content, 

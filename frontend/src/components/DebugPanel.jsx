@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { FaBug, FaTimes, FaCheck, FaExclamationTriangle, FaTerminal } from "react-icons/fa";
+
+import { FaBug, FaTimes, FaExclamationTriangle } from "react-icons/fa";
 
 export default function DebugPanel({ isOpen, onClose, metadata }) {
     if (!isOpen) return null;

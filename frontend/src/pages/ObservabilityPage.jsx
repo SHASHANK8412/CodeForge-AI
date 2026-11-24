@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaChartBar, FaStream, FaSpinner, FaShieldAlt, FaTachometerAlt, FaExclamationTriangle, FaCheckCircle, FaProjectDiagram, FaCode, FaRegClock, FaFilter, FaLayerGroup } from 'react-icons/fa';
+import { FaStream, FaSpinner, FaTachometerAlt, FaExclamationTriangle, FaCheckCircle, FaCode, FaFilter } from 'react-icons/fa';
 import {
   fetchObservabilityMetrics,
   fetchDistributedTraces,

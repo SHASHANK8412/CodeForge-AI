@@ -3,12 +3,9 @@ import {
   FaCheckCircle,
   FaHourglassHalf,
   FaClock,
-  FaTimesCircle,
   FaRobot,
-  FaPlay,
   FaVial,
   FaFileCode,
-  FaShieldAlt,
   FaLayerGroup,
   FaInfoCircle
 } from 'react-icons/fa';

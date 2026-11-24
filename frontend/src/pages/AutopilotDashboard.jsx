@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import {
   FaBolt, FaPlay, FaPause, FaStop, FaCheckCircle, FaSpinner,
-  FaExclamationTriangle, FaShieldAlt, FaCode, FaChartLine,
-  FaSync, FaArrowRight, FaBrain, FaLayerGroup, FaDatabase, FaLock,
-  FaThList, FaInfoCircle, FaWrench, FaHistory
+  FaExclamationTriangle, FaCode, FaChartLine,
+  FaArrowRight, FaBrain, FaLayerGroup, FaLock,
+  FaInfoCircle, FaWrench, FaHistory
 } from 'react-icons/fa';
 import {
   startAutopilot, fetchAutopilotState, pauseAutopilot, resumeAutopilot,

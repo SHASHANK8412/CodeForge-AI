@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { FaGavel, FaSpinner, FaTrophy, FaLayerGroup, FaCheckCircle, FaTimesCircle, FaExclamationTriangle, FaFileAlt, FaShieldAlt, FaHistory, FaCheck, FaTimes } from 'react-icons/fa';
+import { FaGavel, FaSpinner, FaTrophy, FaLayerGroup, FaTimesCircle, FaExclamationTriangle, FaFileAlt, FaHistory, FaCheck, FaTimes } from 'react-icons/fa';
 import {
   startMultiAgentDebate,
   fetchLatestDebate,
-  fetchDebateHistory,
   fetchADRs,
   approveDebateDecision,
   rejectDebateDecision

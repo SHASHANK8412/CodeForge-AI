@@ -11,7 +11,7 @@
 import React, { useState } from 'react';
 import {
   FaCheckCircle, FaTimesCircle, FaPauseCircle, FaLayerGroup,
-  FaDatabase, FaShieldAlt, FaCode, FaExclamationTriangle,
+  FaShieldAlt, FaCode, FaExclamationTriangle,
   FaVial, FaSpinner, FaRocket, FaCogs
 } from 'react-icons/fa';
 

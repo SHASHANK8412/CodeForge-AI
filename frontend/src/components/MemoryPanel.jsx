@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaBrain, FaCheckCircle, FaClock, FaDatabase, FaFileCode, FaHistory, FaProjectDiagram } from 'react-icons/fa';
+import { FaBrain, FaCheckCircle, FaClock, FaDatabase, FaFileCode, FaHistory } from 'react-icons/fa';
 
 export default function MemoryPanel({ sessionMemory, currentStep }) {
   const [activeTab, setActiveTab] = useState('agents');

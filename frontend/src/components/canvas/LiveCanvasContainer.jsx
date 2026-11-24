@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { 
-  FaSave, FaHistory, FaDownload, FaExpand, FaCompress, FaUndo, 
-  FaRedo, FaMagic, FaTimes, FaCheck, FaFileAlt, FaCode, 
-  FaProjectDiagram, FaTable, FaChartBar, FaBrain, FaShareAlt, FaPlus
+  FaHistory, FaDownload, FaExpand, FaCompress, FaRedo, FaTimes, FaFileAlt, FaProjectDiagram, FaChartBar, FaShareAlt
 } from "react-icons/fa";
 import DocumentCanvas from "./DocumentCanvas";
 import CodeCanvas from "./CodeCanvas";

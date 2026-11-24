@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaWrench, FaExclamationTriangle, FaCheckCircle, FaRedo } from 'react-icons/fa';
+import { FaWrench, FaExclamationTriangle, FaRedo } from 'react-icons/fa';
 
 export default function RepairLoop({ active = false, attempt = 1, maxAttempts = 3 }) {
   if (!active) return null;

@@ -1,6 +1,6 @@
 import { BACKEND_URL } from '../config/backend';
 import { useEffect, useRef, useState } from "react";
-import { FaCommentAlt, FaBrain, FaFileAlt, FaPlus, FaRobot, FaCog, FaMoon, FaSun, FaDownload, FaCheck, FaTimes, FaExternalLinkAlt } from "react-icons/fa";
+import { FaCommentAlt, FaBrain, FaFileAlt, FaPlus, FaRobot, FaCog, FaMoon, FaSun, FaDownload, FaTimes } from "react-icons/fa";
 import InputBar from "./InputBar";
 import Loading from "./Loading";
 import Message from "./Message";

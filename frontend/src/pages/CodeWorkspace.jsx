@@ -1,6 +1,6 @@
 import { BACKEND_URL } from '../config/backend';
 import React, { useState, useEffect, useRef } from 'react';
-import { FaChevronRight, FaChevronLeft, FaRobot, FaSearch, FaKeyboard, FaTimes, FaCheck, FaHistory, FaWrench, FaTerminal, FaDownload } from 'react-icons/fa';
+import { FaChevronRight, FaChevronLeft, FaRobot, FaSearch, FaKeyboard, FaCheck, FaHistory, FaWrench, FaDownload } from 'react-icons/fa';
 import WorkspaceHeader from '../components/workspace/WorkspaceHeader';
 import FileExplorer from '../components/workspace/FileExplorer';
 import EditorTabs from '../components/workspace/EditorTabs';
@@ -677,7 +677,7 @@ export default function CodeWorkspace({ generationId = null, setView }) {
                     activeFile={activeFile}
                     selectedCode={selectedCode}
                     projectId={generationId}
-                    onOpenFile={(f) => handleSelectFile(f)}
+                    onOpenFile={(f) => handleFileSelect(f)}
                     onOpenMemory={() => setView?.('project-memory')}
                     onOpenTimeline={() => setBottomTab('logs')}
                   />

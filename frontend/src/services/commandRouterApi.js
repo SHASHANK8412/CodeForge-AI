@@ -24,7 +24,7 @@ export function getRecentCommands() {
       return defaults;
     }
     return JSON.parse(raw);
-  } catch (err) {
+  } catch  {
     return [];
   }
 }

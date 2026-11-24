@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaTimes, FaExclamationTriangle, FaEdit, FaArchive, FaTrash } from 'react-icons/fa';
+import { FaTimes, FaExclamationTriangle, FaEdit, FaArchive } from 'react-icons/fa';
 
 export function RenameModal({ project, onSave, onClose }) {
   const [name, setName] = useState(project ? project.project_name : '');

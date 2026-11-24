@@ -7,11 +7,8 @@ import {
   FaCheckCircle,
   FaSearch,
   FaDownload,
-  FaRocket,
   FaShieldAlt,
-  FaClipboardList,
   FaHeartbeat,
-  FaSave,
   FaKeyboard,
   FaBrain,
   FaBug

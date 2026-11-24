@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaKey, FaCheckCircle, FaExclamationTriangle, FaPlus, FaCheck } from 'react-icons/fa';
+import { FaKey, FaCheckCircle, FaPlus, FaCheck } from 'react-icons/fa';
 
 export default function EnvironmentVariables({ envVars = [], onValidate }) {
   const [vars, setVars] = useState(envVars);

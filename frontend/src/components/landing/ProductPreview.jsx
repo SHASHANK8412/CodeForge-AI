@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaTerminal, FaCheckCircle, FaSpinner, FaCircle, FaPlay, FaCode, FaFolder, FaShieldAlt } from 'react-icons/fa';
+import { FaTerminal, FaCheckCircle, FaSpinner, FaCircle, FaCode, FaFolder } from 'react-icons/fa';
 
 export default function ProductPreview() {
   return (

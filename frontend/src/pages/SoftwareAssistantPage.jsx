@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaCommentAlt, FaSpinner, FaFileCode, FaBookOpen } from 'react-icons/fa';
+import { FaCommentAlt, FaSpinner, FaFileCode } from 'react-icons/fa';
 import { chatSoftwareAssistant } from '../services/intelligence';
 
 export default function SoftwareAssistantPage({ projectId = null }) {

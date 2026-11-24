@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaVial, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
+import { FaVial, FaExclamationTriangle } from 'react-icons/fa';
 
 export default function TestResults({ tests, breakdown = {} }) {
   if (!tests || tests.total == null) {

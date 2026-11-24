@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { 
-  FaRobot, FaPlay, FaPause, FaStop, FaPlus, FaCheck, FaExclamationTriangle, 
-  FaTools, FaBrain, FaFolder, FaHistory, FaTimes, FaShieldAlt, FaCode, 
-  FaBook, FaSearch, FaChartBar, FaFileAlt, FaPaintBrush, FaRedo, FaExternalLinkAlt,
-  FaCheckCircle, FaSpinner, FaClock, FaCopy, FaSave, FaSlidersH
+  FaRobot, FaPlay, FaPause, FaStop, FaPlus, FaExclamationTriangle, 
+  FaTools, FaBrain, FaHistory, FaTimes, FaCode, 
+  FaSearch, FaFileAlt, FaRedo, FaCheckCircle, FaClock, FaCopy, FaSlidersH
 } from "react-icons/fa";
 import { 
   fetchAgents, 

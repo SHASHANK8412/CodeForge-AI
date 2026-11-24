@@ -1,5 +1,5 @@
 import React from "react";
-import { FaChartBar, FaChartLine, FaChartPie, FaPlus } from "react-icons/fa";
+import { FaChartBar, FaChartPie } from "react-icons/fa";
 
 export default function VisualizationCanvas({ 
   content = {}, 

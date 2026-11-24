@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { 
   FaBrain, FaRobot, FaSearch, FaCode, FaChartBar, FaCheckCircle, 
-  FaSpinner, FaBook, FaTools, FaBolt, FaLayerGroup, FaExternalLinkAlt 
+  FaSpinner, FaBook, FaBolt, FaExternalLinkAlt 
 } from "react-icons/fa";
 
 const AGENT_MODES = [

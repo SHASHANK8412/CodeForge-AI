@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaPlay, FaBug, FaCode, FaPlus, FaTerminal, FaCopy, FaCheck, FaTimes } from "react-icons/fa";
+import { FaPlay, FaCode, FaPlus, FaTerminal, FaCopy, FaCheck, FaTimes } from "react-icons/fa";
 import toast from "react-hot-toast";
 
 export default function CodeCanvas({ 

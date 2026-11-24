@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   FaBookOpen, FaFileUpload, FaTrash, FaCheckCircle,
-  FaSpinner, FaFileCode, FaDatabase, FaLayerGroup, FaInfoCircle
+  FaSpinner, FaFileCode, FaLayerGroup
 } from 'react-icons/fa';
 import { uploadProjectDocuments, deleteProjectDocument, fetchProjectRAGStats } from '../../services/rag';
 

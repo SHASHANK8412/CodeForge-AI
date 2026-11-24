@@ -15,7 +15,7 @@ import RunMetrics from '../components/generation/RunMetrics';
 import AgentLogs from '../components/generation/AgentLogs';
 import ProgressBar from '../components/generation/ProgressBar';
 import CompletionActions from '../components/generation/CompletionActions';
-import RepairLoop from '../components/generation/RepairLoop';
+
 import ApprovalPanel from '../components/generation/ApprovalPanel';
 import DebugActivityPanel from '../components/generation/DebugActivityPanel';
 import LivePreview from '../components/workspace/LivePreview';
@@ -25,7 +25,6 @@ import {
   cancelGeneration,
   approveGeneration,
   rejectGeneration,
-  isTerminalStatus,
 } from '../services/generation';
 
 
@@ -44,7 +43,7 @@ function formatTime(isoStr) {
   if (!isoStr) return '';
   try {
     return new Date(isoStr).toLocaleTimeString();
-  } catch (_) {
+  } catch  {
     return isoStr;
   }
 }

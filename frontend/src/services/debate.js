@@ -32,7 +32,7 @@ async function _apiFetch(path, opts = {}) {
     try {
       const body = await res.json();
       detail = body.detail || detail;
-    } catch (_) {/* ignore */}
+    } catch  {/* ignore */}
     throw new Error(detail);
   }
 

@@ -1,15 +1,11 @@
 import React, { useState } from 'react';
 import {
   FaCheckCircle,
-  FaTimesCircle,
   FaShieldAlt,
-  FaFileCode,
   FaCheck,
-  FaTimes,
   FaLightbulb,
   FaChevronDown,
   FaChevronRight,
-  FaLayerGroup,
   FaExclamationTriangle
 } from 'react-icons/fa';
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaDna, FaSpinner, FaSearch, FaProjectDiagram, FaExclamationTriangle, FaShieldAlt, FaSyncAlt, FaLink, FaBug, FaCodeBranch, FaCheckCircle, FaTimesCircle, FaLightbulb } from 'react-icons/fa';
+import { FaDna, FaSpinner, FaSearch, FaProjectDiagram, FaExclamationTriangle, FaSyncAlt, FaLink, FaBug, FaCodeBranch, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import {
   fetchDNAGraph,
   runImpactAnalysis,

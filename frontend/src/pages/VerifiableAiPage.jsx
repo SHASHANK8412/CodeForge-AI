@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { 
-  FaLink, FaShieldAlt, FaCheckCircle, FaLock, FaKey, 
-  FaCube, FaSearch, FaHistory, FaQrcode, FaCheck, FaTimes, FaExternalLinkAlt, FaPlus 
+  FaLink, FaCheckCircle, FaKey, 
+  FaCube, FaHistory, FaCheck, FaTimes, FaPlus 
 } from "react-icons/fa";
 import { fetchVerifiableRecords, fetchLedgerStatus, verifyRecord, anchorRecord } from "../services/verifiableAiApi";
 import toast from "react-hot-toast";
@@ -57,7 +57,7 @@ export default function VerifiableAiPage({ setView, activeProjectId = null }) {
       } else {
         toast.error(`Not verified: ${res?.trust_status || "check failed"}`);
       }
-    } catch (err) {
+    } catch  {
       toast.error("Verification check failed");
     }
   };
@@ -79,7 +79,7 @@ export default function VerifiableAiPage({ setView, activeProjectId = null }) {
       setNewTitle("");
       setNewEntityId("");
       toast.success("Record signed and appended to the local chain", { icon: "✓" });
-    } catch (err) {
+    } catch  {
       toast.error("Anchoring failed");
     } finally {
       setIsAnchoring(false);

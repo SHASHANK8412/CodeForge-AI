@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { 
-  FaTasks, FaPlus, FaCheckCircle, FaClock, FaExclamationTriangle, 
-  FaRobot, FaFilter, FaMagic, FaTrash, FaCheck, FaPlay, FaLightbulb
+  FaTasks, FaPlus, FaClock, FaRobot, FaMagic, FaTrash, FaPlay, FaLightbulb
 } from "react-icons/fa";
 import { 
   fetchTasks, 

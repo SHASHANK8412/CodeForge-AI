@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import {
-  FaHistory, FaFilter, FaBrain, FaWrench, FaCheckCircle,
-  FaExclamationTriangle, FaChartLine, FaRocket, FaSpinner, FaFileCode
+  FaHistory, FaBrain, FaCheckCircle,
+  FaChartLine, FaSpinner
 } from 'react-icons/fa';
-import { fetchFlightRecorder, fetchProjectAnalytics } from '../services/autopilot';
+import { fetchFlightRecorder } from '../services/autopilot';
 
 export default function FlightRecorder({ projectId = null, setView }) {
   const [data, setData] = useState({ events: [], analytics: {} });

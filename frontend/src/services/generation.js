@@ -47,7 +47,7 @@ async function _apiFetch(path, opts = {}) {
     try {
       const body = await res.json();
       detail = body.detail || detail;
-    } catch (_) { /* ignore parse error */ }
+    } catch  { /* ignore parse error */ }
     throw new Error(detail);
   }
 
@@ -277,7 +277,7 @@ export function connectGenerationStream(generationId, callbacks = {}) {
     try {
       const data = JSON.parse(dataLines.join('\n') || '{}');
       dispatch({ type: evtType, ...data });
-    } catch (_) { /* malformed JSON */ }
+    } catch  { /* malformed JSON */ }
     return false;
   }
 
@@ -310,7 +310,7 @@ export function connectGenerationStream(generationId, callbacks = {}) {
           buffer = buffer.slice(cut + 2);
         }
       }
-    } catch (_) {
+    } catch  {
       // network error or aborted: fall through to the reconnect logic
     } finally {
       sseActive = false;

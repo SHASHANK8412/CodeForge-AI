@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaSpinner, FaClock, FaCheckCircle, FaCode, FaFileCode } from 'react-icons/fa';
+import { FaSpinner, FaCheckCircle, FaCode, FaFileCode } from 'react-icons/fa';
 
 export default function AgentCard({ currentAgent = 'frontend', progress = 72 }) {
   const agentDisplayNames = {

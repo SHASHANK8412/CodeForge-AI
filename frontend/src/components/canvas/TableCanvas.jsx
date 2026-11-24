@@ -1,5 +1,5 @@
 import React from "react";
-import { FaPlus, FaTrash, FaMagic, FaSortAmountDown } from "react-icons/fa";
+import { FaTrash, FaSortAmountDown } from "react-icons/fa";
 
 export default function TableCanvas({ 
   content = { columns: [], rows: [] }, 

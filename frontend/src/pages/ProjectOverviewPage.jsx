@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { 
-    Layers, Cpu, Database, ShieldCheck, CheckCircle2, AlertTriangle, 
-    Search, GitBranch, Terminal, RefreshCw, FileCode, ArrowRight, 
-    Sparkles, Plus, Trash2, Sliders, HardDrive, Compass, BookOpen
+    Cpu, ShieldCheck, AlertTriangle, 
+    Search, GitBranch, RefreshCw, FileCode, ArrowRight, 
+    Sparkles, Trash2, Sliders, HardDrive, Compass, BookOpen
 } from "lucide-react";
 import { BACKEND_URL } from '../config/backend';
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaArrowRight, FaTerminal, FaPlay, FaRobot, FaCheckCircle, FaShieldAlt, FaProjectDiagram, FaLink, FaBolt, FaSearch } from 'react-icons/fa';
+import { FaArrowRight, FaTerminal, FaRobot, FaShieldAlt, FaLink, FaBolt } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi2';
 
 const SUGGESTIONS = [

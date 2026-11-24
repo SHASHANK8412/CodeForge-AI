@@ -1,5 +1,5 @@
 import React from "react";
-import { FaCheckCircle, FaClock, FaArrowDown, FaPlus, FaTrash, FaMagic, FaRegCircle } from "react-icons/fa";
+import { FaCheckCircle, FaArrowDown, FaPlus, FaTrash, FaRegCircle } from "react-icons/fa";
 
 export default function RoadmapCanvas({ 
   content = [], 

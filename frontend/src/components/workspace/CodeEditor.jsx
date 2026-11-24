@@ -3,7 +3,6 @@ import Editor from '@monaco-editor/react';
 import {
   FaCopy,
   FaCheck,
-  FaSearch,
   FaTimes,
   FaLightbulb,
   FaWrench,

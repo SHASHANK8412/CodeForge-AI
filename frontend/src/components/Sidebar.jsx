@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { 
     FaHome, FaCommentAlt, FaFolderOpen, FaBrain, FaBookmark, FaHistory, 
     FaCog, FaPlus, FaSearch, FaTrash, FaPen, FaCode, FaRocket, FaShieldAlt, 
-    FaUserCircle, FaSignOutAlt, FaBolt, FaProjectDiagram, FaServer, FaTimes, FaRobot, FaPaintBrush,
+    FaSignOutAlt, FaBolt, FaProjectDiagram, FaServer, FaTimes, FaRobot, FaPaintBrush,
     FaTasks, FaChartLine, FaFlask
 } from "react-icons/fa";
 import { useAuth } from "../auth/useAuth";
@@ -62,10 +62,10 @@ export default function Sidebar({
                 setSidebarActiveSessionId(createdConversation.conversation_id);
                 setActiveSessionId(createdConversation.conversation_id);
                 window.dispatchEvent(new CustomEvent("aiforge:new-chat", { detail: { sessionId: createdConversation.conversation_id } }));
-            } catch (err) {
+            } catch  {
                 setSessions([]);       // none is invented; New starts one when the backend answers
             }
-        } catch (err) {
+        } catch  {
             setSessions([]);
         } finally {
             setLoading(false);

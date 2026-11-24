@@ -5,14 +5,12 @@ import {
   FaFileCode,
   FaDatabase,
   FaLayerGroup,
-  FaSearch,
   FaChevronRight,
   FaHistory,
   FaCheckCircle,
   FaCode,
   FaExternalLinkAlt,
-  FaTimes,
-  FaLightbulb
+  FaTimes
 } from 'react-icons/fa';
 import axios from 'axios';
 

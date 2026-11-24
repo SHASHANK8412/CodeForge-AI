@@ -11,8 +11,9 @@ import DeploymentStatus from '../components/deployment/DeploymentStatus';
 import HealthMonitor from '../components/deployment/HealthMonitor';
 import DeploymentHistory from '../components/deployment/DeploymentHistory';
 import DeploymentAssistant from '../components/deployment/DeploymentAssistant';
-import { fetchDeploymentStatus, startDeployment, validateDeployment } from '../services/deployment';
+import { executeApprovedDeployment, fetchDeploymentPlan, fetchDeploymentStatus, validateDeployment } from '../services/deployment';
 import { FaSpinner } from 'react-icons/fa';
+import toast from 'react-hot-toast';
 
 export default function DeploymentCenter({ generationId = null, setView }) {
   const [data, setData] = useState(null);
@@ -52,12 +53,6 @@ export default function DeploymentCenter({ generationId = null, setView }) {
     }
   };
 
-  const handleStartDeployment = async () => {
-    await startDeployment(generationId);
-    const res = await fetchDeploymentStatus(generationId);
-    setData(res);
-  };
-
   const handleValidateConfig = async () => {
     await validateDeployment(generationId);
   };
@@ -87,6 +82,10 @@ export default function DeploymentCenter({ generationId = null, setView }) {
 
   const handleOpenDeployModal = async () => {
     const plan = await fetchDeploymentPlan(generationId);
+    if (!plan) {
+      toast.error('The deployment plan could not be prepared.');
+      return;
+    }
     setDeploymentPlan(plan);
     setShowApprovalModal(true);
   };
@@ -95,11 +94,12 @@ export default function DeploymentCenter({ generationId = null, setView }) {
     setShowApprovalModal(false);
     setIsDeploying(true);
     try {
-      await executeApprovedDeployment(generationId, ['Vercel', 'Render', 'Neon PostgreSQL']);
+      const result = await executeApprovedDeployment(generationId, ['Vercel', 'Render', 'Neon PostgreSQL']);
+      if (result?.status !== 'LIVE') toast.error('Not deployed. See the deployment details below.');
       const res = await fetchDeploymentStatus(generationId);
       setData(res);
     } catch (err) {
-      console.error('Deployment error:', err);
+      toast.error(err?.response?.data?.detail || 'The deployment request failed.');
     } finally {
       setIsDeploying(false);
     }

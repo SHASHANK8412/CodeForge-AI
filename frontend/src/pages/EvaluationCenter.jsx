@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { fetchEvaluationData } from '../services/observability';
-import { FaFlask, FaCheckCircle, FaSpinner, FaChartLine, FaCogs, FaCheckDouble, FaExclamationTriangle } from 'react-icons/fa';
+import { FaFlask, FaSpinner, FaChartLine, FaCheckDouble } from 'react-icons/fa';
 
 export default function EvaluationCenter() {
   const [data, setData] = useState(null);

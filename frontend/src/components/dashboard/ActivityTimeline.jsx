@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { 
-  FaHistory, FaCheckCircle, FaExclamationCircle, FaInfoCircle, 
-  FaArrowRight, FaCode, FaShieldAlt, FaComments, FaRocket, FaFilter 
+  FaHistory, FaExclamationCircle, FaArrowRight, FaCode, FaShieldAlt, FaComments, FaRocket 
 } from "react-icons/fa";
 import { getActivityLog } from "../../utils/workspaceStorage";
 

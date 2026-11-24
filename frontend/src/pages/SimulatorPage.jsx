@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaMagic, FaSpinner, FaExclamationTriangle, FaCheckCircle, FaTimesCircle, FaHourglassHalf, FaFileCode } from 'react-icons/fa';
+import { FaMagic, FaSpinner, FaCheckCircle, FaTimesCircle, FaFileCode } from 'react-icons/fa';
 import { runSimulation } from '../services/intelligence';
 
 export default function SimulatorPage({ projectId = null }) {

@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { FaTerminal, FaTrash } from 'react-icons/fa';
+import { FaTerminal } from 'react-icons/fa';
 
 export default function DeploymentLogs({ logs = [] }) {
   const logEndRef = useRef(null);

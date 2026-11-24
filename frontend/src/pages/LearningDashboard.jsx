@@ -1,5 +1,5 @@
 import React from "react";
-import { FaBrain, FaSyncAlt, FaBug, FaCube, FaChartLine } from "react-icons/fa";
+import { FaBrain, FaBug, FaCube, FaChartLine } from "react-icons/fa";
 
 function LearningDashboard() {
     const minedPatterns = [

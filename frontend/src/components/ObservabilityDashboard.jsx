@@ -1,6 +1,6 @@
 import { BACKEND_URL } from '../config/backend';
 import React, { useState, useEffect } from 'react';
-import { FaChartArea, FaMicrochip, FaMemory, FaServer, FaBell, FaSync, FaProjectDiagram, FaExclamationTriangle, FaCheckCircle } from 'react-icons/fa';
+import { FaChartArea, FaMicrochip, FaMemory, FaBell, FaSync, FaProjectDiagram, FaCheckCircle } from 'react-icons/fa';
 
 export default function ObservabilityDashboard() {
   const [opsData, setOpsData] = useState({

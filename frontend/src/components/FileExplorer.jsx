@@ -48,7 +48,7 @@ function FileExplorer({ activeProjectName, onFileSelect, onProjectChange }) {
         try {
             const tree = await fetchProjectFiles(selectedProject);
             setFileTree(tree);
-        } catch (err) {
+        } catch  {
             setError("Failed to load files.");
             setFileTree([]);
         } finally {

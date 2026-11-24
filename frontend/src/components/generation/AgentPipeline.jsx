@@ -15,7 +15,7 @@
 import React from 'react';
 import {
   FaCheckCircle, FaSpinner, FaClock, FaTimesCircle,
-  FaArrowDown, FaWrench, FaRedo, FaPauseCircle, FaShieldAlt
+  FaArrowDown, FaWrench, FaRedo, FaPauseCircle
 } from 'react-icons/fa';
 
 const STATUS_CONFIG = {

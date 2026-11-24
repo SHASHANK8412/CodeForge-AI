@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { 
   FaBookmark, FaCopy, FaCheck, FaTrash, FaPlus, FaExternalLinkAlt, 
-  FaSearch, FaCode, FaFileAlt, FaBrain, FaTimes
+  FaCode, FaBrain, FaTimes
 } from "react-icons/fa";
 import { getSavedOutputs, deleteSavedOutputItem, saveOutputItem } from "../../utils/workspaceStorage";
 

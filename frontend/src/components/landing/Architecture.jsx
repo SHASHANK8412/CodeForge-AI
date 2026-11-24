@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaLayerGroup, FaServer, FaDiagramProject, FaRobot, FaMicrochip, FaArrowDown, FaMemory } from 'react-icons/fa6';
+import { FaServer, FaDiagramProject, FaRobot, FaMicrochip, FaArrowDown } from 'react-icons/fa6';
 
 export default function Architecture() {
   const agents = [

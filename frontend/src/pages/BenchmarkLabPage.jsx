@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   FaFlask,
   FaPlay,
-  FaCheckCircle,
   FaTimesCircle,
   FaChartLine,
   FaHistory,
@@ -14,7 +13,6 @@ import {
   FaMicrochip,
   FaStop,
   FaTrophy,
-  FaExclamationTriangle,
   FaClock,
   FaCogs,
   FaLayerGroup,

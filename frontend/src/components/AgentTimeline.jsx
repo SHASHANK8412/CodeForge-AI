@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaCheckCircle, FaSpinner, FaBrain, FaBuilding, FaCode, FaCog, FaVial, FaFileAlt } from 'react-icons/fa';
+import { FaCheckCircle, FaBrain, FaBuilding, FaCode, FaCog, FaVial, FaFileAlt } from 'react-icons/fa';
 
 export default function AgentTimeline({ currentStage = 'COMPLETED', activeIntent = 'PROJECT_GENERATION' }) {
   const isCoding = activeIntent === 'CODING';

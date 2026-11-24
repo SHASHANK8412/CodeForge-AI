@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   GitPullRequest,
   GitBranch,
-  GitCommit,
   CheckCircle2,
   AlertCircle,
   Shield,

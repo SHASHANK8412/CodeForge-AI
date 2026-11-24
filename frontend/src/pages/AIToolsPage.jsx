@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { FaBrain, FaSearch, FaBolt, FaArrowRight } from "react-icons/fa";
+import React from "react";
+import { FaBrain, FaBolt } from "react-icons/fa";
 import AIToolsSection from "../components/dashboard/AIToolsSection";
 
 export default function AIToolsPage({ setView }) {

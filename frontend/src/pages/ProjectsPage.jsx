@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { 
-  FaFolder, FaPlus, FaSearch, FaFilter, FaThLarge, FaList, 
-  FaCode, FaRocket, FaChartBar, FaTrash, FaCopy, FaEdit, FaArrowRight, FaClock 
+  FaFolder, FaPlus, FaSearch, FaThLarge, FaList, 
+  FaCode, FaChartBar, FaCopy, FaArrowRight, FaClock 
 } from "react-icons/fa";
 import { fetchProjects, deleteProject, renameProject, duplicateProject, archiveProject } from "../services/projects";
 import { RenameModal, ArchiveModal, DeleteModal } from "../components/dashboard/ProjectActions";

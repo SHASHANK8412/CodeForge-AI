@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { 
-  FaBrain, FaPlus, FaSearch, FaFilter, FaStar, FaRegStar, 
-  FaEdit, FaTrash, FaCopy, FaCheck, FaProjectDiagram, FaUser, 
-  FaFolder, FaTimes, FaShieldAlt, FaLayerGroup, FaHistory, FaCheckCircle, FaExclamationTriangle
+  FaBrain, FaPlus, FaSearch, FaStar, FaRegStar, 
+  FaEdit, FaTrash, FaCopy, FaCheck, FaUser, 
+  FaFolder, FaTimes, FaLayerGroup, FaCheckCircle, FaExclamationTriangle
 } from "react-icons/fa";
 import { 
   fetchMemories, 
