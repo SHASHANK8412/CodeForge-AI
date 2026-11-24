@@ -1,5 +1,0 @@
-{
-  "prompt": "Build another banking system",
-  "winning_solution": "PostgreSQL",
-  "reasoning": "Stateless transactions compliance"
-}

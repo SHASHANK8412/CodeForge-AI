@@ -541,7 +541,7 @@ export default function CodeWorkspace({ generationId = null, setView }) {
         onDeploy={handleDeploy}
         onDownload={handleDownloadZipTrigger}
         onOpenCommandPalette={() => setPaletteOpen(true)}
-        onOpenMemory={() => setView ? setView('overview') : window.location.href = '/projects'}
+        onOpenMemory={() => setView?.('project-memory')}
         onAutoRepair={handleRunAutoRepair}
       />
 

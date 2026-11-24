@@ -12,7 +12,6 @@ import { fetchProjects } from "./services/projects";
 const ChatBox = lazy(() => import("./components/ChatBox"));
 const LiveCanvasPage = lazy(() => import("./pages/LiveCanvasPage"));
 const ProjectGenerator = lazy(() => import("./pages/ProjectGenerator"));
-const ReflectionDashboard = lazy(() => import("./components/ReflectionDashboard"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const AgentsPage = lazy(() => import("./pages/AgentsPage"));
@@ -44,11 +43,7 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Settings = lazy(() => import("./pages/Settings"));
 const ApiKeys = lazy(() => import("./pages/ApiKeys"));
 const ObservabilityPage = lazy(() => import("./pages/ObservabilityPage"));
-const MonitoringPage = lazy(() => import("./pages/MonitoringPage"));
 const GitHubDashboardPage = lazy(() => import("./pages/GitHubDashboardPage"));
-const KubernetesDashboardPage = lazy(() => import("./pages/KubernetesDashboardPage"));
-const InfrastructureDashboardPage = lazy(() => import("./pages/InfrastructureDashboardPage"));
-const FinOpsDashboardPage = lazy(() => import("./pages/FinOpsDashboardPage"));
 const EvaluationCenter = lazy(() => import("./pages/EvaluationCenter"));
 const BenchmarkLabPage = lazy(() => import("./pages/BenchmarkLabPage"));
 const AutopilotDashboard = lazy(() => import("./pages/AutopilotDashboard"));
@@ -197,7 +192,7 @@ function AppContent() {
                             <AgentsPage setView={setView} activeProjectId={activeProjectName || activeGenerationId} />
                         </ProtectedRoute>
                     )}
-                    {(view === "multi-agent" || view === "swarm") && (
+                    {view === "swarm" && (
                         <ProtectedRoute onRedirectLogin={() => setView("login")}>
                             <SwarmPage activeProjectId={activeGenerationId} />
                         </ProtectedRoute>
@@ -415,17 +410,12 @@ function AppContent() {
                             onFileSelect={handleFileSelect}
                         />
                     )}
-                    {view === "reflection" && <ReflectionDashboard />}
                     {view === "learning" && <LearningDashboard />}
-                    {view === "monitoring" && <ProtectedRoute onRedirectLogin={() => setView("login")}>{withProject(<MonitoringPage projectId={activeGenerationId} />)}</ProtectedRoute>}
                     {view === "github" && (
                         <ProtectedRoute onRedirectLogin={() => setView("login")}>
                             {withProject(<GitHubDashboardPage projectId={activeGenerationId} />)}
                         </ProtectedRoute>
                     )}
-                    {view === "kubernetes" && <ProtectedRoute onRedirectLogin={() => setView("login")}>{withProject(<KubernetesDashboardPage projectId={activeGenerationId} />)}</ProtectedRoute>}
-                    {view === "infrastructure" && <ProtectedRoute onRedirectLogin={() => setView("login")}>{withProject(<InfrastructureDashboardPage projectId={activeGenerationId} />)}</ProtectedRoute>}
-                    {view === "finops" && <ProtectedRoute onRedirectLogin={() => setView("login")}>{withProject(<FinOpsDashboardPage projectId={activeGenerationId} />)}</ProtectedRoute>}
                 </main>
             </div>
 

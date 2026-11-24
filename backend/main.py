@@ -55,12 +55,6 @@ from pydantic import BaseModel
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Start SRE scheduler within active loop context
-    try:
-        from backend.dashboard.monitoring_dashboard import global_scheduler
-        global_scheduler.start()
-    except Exception as e:
-        root_logger.warning(f"Could not start global_scheduler during lifespan startup: {e}")
     try:
         from backend.generation.store import global_generation_store
         stale = global_generation_store.mark_interrupted()
@@ -78,8 +72,6 @@ from backend.routes.rag import router as rag_router
 from backend.routes.plan import router as plan_router
 from backend.routes.memory import router as memory_router
 from backend.routes.project import router as project_router
-from backend.dashboard.monitoring_dashboard import router as monitoring_router
-from backend.dashboard.learning_dashboard import router as learning_router
 from backend.dashboard.evolution_dashboard import router as evolution_router
 from backend.auth.routes import router as auth_router
 from backend.observability.routes import router as observability_router
@@ -237,8 +229,6 @@ def register_routers() -> None:
     app.include_router(plan_router)
     app.include_router(memory_router)
     app.include_router(project_router)
-    app.include_router(monitoring_router)
-    app.include_router(learning_router)
     app.include_router(evolution_router)
     from backend.api.plugins import router as plugins_router
     from backend.routes.export import router as export_router
@@ -250,23 +240,11 @@ def register_routers() -> None:
     from backend.routes.learning_routes import router as learning_engine_router
     app.include_router(learning_engine_router)
 
-    from backend.routes.graph_routes import router as graph_engine_router
-    app.include_router(graph_engine_router)
-
-    from backend.routes.evolution_routes import router as evolution_engine_router
-    app.include_router(evolution_engine_router)
-
-    from backend.routes.workspace_routes import router as workspace_engine_router
-    app.include_router(workspace_engine_router)
-
     from backend.routes.github_routes import router as github_routes_router
     app.include_router(github_routes_router)
 
     from backend.api.project import router as project_manager_router
     app.include_router(project_manager_router)
-
-    from backend.routes.intelligence_routes import router as intelligence_engine_router
-    app.include_router(intelligence_engine_router)
 
     from backend.routes.learning import router as day96_learning_router
     app.include_router(day96_learning_router)
@@ -276,12 +254,6 @@ def register_routers() -> None:
 
     from backend.routes.analytics import router as day96_analytics_router
     app.include_router(day96_analytics_router)
-
-    from backend.routes.product_routes import router as product_manager_router
-    app.include_router(product_manager_router)
-
-    from backend.routes.stream import router as stream_router
-    app.include_router(stream_router)
 
     from backend.routes.upload import router as upload_router
     app.include_router(upload_router)
@@ -306,12 +278,6 @@ def register_routers() -> None:
 
     from backend.routes.project_manager import router as day26_pm_router
     app.include_router(day26_pm_router)
-
-    from backend.routes.governance_routes import router as day28_governance_router
-    app.include_router(day28_governance_router)
-
-    from backend.routes.project_manager_routes import router as day29_pm_agent_router
-    app.include_router(day29_pm_agent_router)
 
     from backend.routes.communication_routes import router as day30_communication_router
     app.include_router(day30_communication_router)
@@ -399,20 +365,8 @@ def register_routers() -> None:
     from backend.routes.deployment_routes import router as day33_cicd_router
     app.include_router(day33_cicd_router)
 
-    from backend.routes.llm_routes import router as day34_llm_router
-    app.include_router(day34_llm_router)
-
     from backend.routes.knowledge_routes import router as day35_knowledge_router
     app.include_router(day35_knowledge_router)
-
-    from backend.routes.quality_routes import router as day36_quality_router
-    app.include_router(day36_quality_router)
-
-    from backend.routes.architecture_routes import router as day37_architecture_router
-    app.include_router(day37_architecture_router)
-
-    from backend.routes.enterprise_routes import router as day38_enterprise_router
-    app.include_router(day38_enterprise_router)
 
     from backend.routes.plugin_routes import router as day39_plugin_router
     app.include_router(day39_plugin_router)
@@ -420,26 +374,8 @@ def register_routers() -> None:
     from backend.routes.distributed_routes import router as day40_distributed_router
     app.include_router(day40_distributed_router)
 
-    from backend.routes.consensus_routes import router as day43_consensus_router
-    app.include_router(day43_consensus_router)
-
-    from backend.routes.day44_learning_routes import router as day44_learning_router
-    app.include_router(day44_learning_router)
-
-    from backend.routes.production_grade_routes import router as production_grade_router
-    app.include_router(production_grade_router)
-
-    from backend.routes.mcp_routes import router as day45_mcp_router
-    app.include_router(day45_mcp_router)
-
     from backend.routes.monitoring_routes import router as day46_monitoring_router
     app.include_router(day46_monitoring_router)
-
-    from backend.routes.days47_50_routes import router as days47_50_router
-    app.include_router(days47_50_router)
-
-    from v2.api.gateway import router as v2_gateway_router
-    app.include_router(v2_gateway_router)
 
     from backend.routes.ci_routes import router as ci_pipeline_router, ci_direct_router
     app.include_router(ci_pipeline_router)

@@ -72,3 +72,23 @@ backend/logs/*.json
 backend/reports/*.json
 backend/reports/*.md
 logs/*.json
+
+# More runtime data written next to the code (learned patterns, memories, incident logs, indexes, uploads)
+backend/debate/*.json
+backend/debate/memory/
+backend/evolution/*.json
+backend/knowledge/*.json
+backend/knowledge/memory/
+backend/learning/**/*.json
+backend/learning/knowledge/
+backend/learning/reflection/
+backend/llm/*.json
+backend/memory/**/*.json
+backend/memory/*.db
+backend/monitoring/incident_kb.json
+backend/project_intelligence/memory/
+backend/project_manager/*.json
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/vector_store/
+backend/workflow/*.json
