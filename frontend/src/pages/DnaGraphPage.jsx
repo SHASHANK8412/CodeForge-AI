@@ -13,6 +13,7 @@ import {
 export default function DnaGraphPage({ projectId = null }) {
   const [graph, setGraph] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [notice, setNotice] = useState('');
 
   // Tabs & Controls State
   const [activeTab, setActiveTab] = useState('graph'); // graph, requirements, deadcode, diff
@@ -37,6 +38,8 @@ export default function DnaGraphPage({ projectId = null }) {
 
   const loadAllData = async () => {
     setLoading(true);
+    setNotice('');
+    setGraph(null);
     try {
       const [gRes, reqRes, deadRes, circRes] = await Promise.all([
         fetchDNAGraph(projectId),
@@ -46,11 +49,13 @@ export default function DnaGraphPage({ projectId = null }) {
       ]);
 
       if (gRes?.graph) setGraph(gRes.graph);
+      else setNotice(gRes?.message || 'The graph is not available.');
       if (reqRes?.traces) setReqTraces(reqRes.traces);
       if (deadRes?.dead_code) setDeadCode(deadRes.dead_code);
       if (circRes?.circular_dependencies) setCircularDeps(circRes.circular_dependencies);
     } catch (err) {
       console.warn('Failed to load DNA graph data:', err);
+      setNotice(`The graph could not be loaded: ${err.message}`);
     } finally {
       setLoading(false);
     }
@@ -135,6 +140,8 @@ export default function DnaGraphPage({ projectId = null }) {
           <FaCodeBranch className="text-purple-400" /> Compare Graph Versions
         </button>
       </div>
+
+      {notice && <p className="bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-xl px-4 py-3 text-sm">{notice}</p>}
 
       {/* Engineering DNA Dashboard Counter Cards */}
       <div className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-10 gap-3 font-mono text-center">

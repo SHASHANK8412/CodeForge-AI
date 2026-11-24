@@ -50,5 +50,6 @@ def test_overview_and_removed_answers():
     client = TestClient(app)
     data = client.get("/api/github/overview?project_id=aiforge-demo").json()
     # Not published to GitHub: report nothing rather than sample data.
+    assert data["token_configured"] is False
     assert data["connected_repository"] is None and data["recent_commits"] == []
     assert client.post("/api/github/copilot", json={"query": "Why did CI fail?"}).status_code == 404

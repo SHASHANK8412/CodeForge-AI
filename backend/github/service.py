@@ -2,6 +2,7 @@
 
 from typing import Any, Dict
 
+from backend.github.github_api_service import global_github_api_service
 from backend.github.repo_store import global_github_repo_store
 
 
@@ -11,6 +12,7 @@ class GitHubService:
         meta = global_github_repo_store.get(project_id)
         return {
             "project_id": project_id,
+            "token_configured": global_github_api_service.is_configured,
             "connected_repository": (f"{meta.owner}/{meta.repo_name}" if meta.owner else meta.repo_name) if meta else None,
             "repo_url": meta.repo_url if meta else None,
             "active_branch": meta.default_branch if meta else None,

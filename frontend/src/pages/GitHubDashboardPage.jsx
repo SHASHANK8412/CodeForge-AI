@@ -259,10 +259,16 @@ export default function GitHubDashboardPage({ projectId = null }) {
           {/* Connection */}
           <div className="bg-[#08090D] border border-[#242833] rounded-xl p-4 space-y-1">
             <span className="text-[10px] text-[#9AA1B2] uppercase font-bold tracking-wider">Connection</span>
-            <div className="text-sm font-bold text-emerald-400 flex items-center gap-1.5">
-              <CheckCircle2 size={14} /> Connected
-            </div>
-            <span className="text-[10px] text-[#6B7280]">GitHub REST API v3</span>
+            {data.token_configured ? (
+              <div className="text-sm font-bold text-emerald-400 flex items-center gap-1.5">
+                <CheckCircle2 size={14} /> Token configured
+              </div>
+            ) : (
+              <div className="text-sm font-bold text-amber-400 flex items-center gap-1.5">
+                <AlertCircle size={14} /> No token
+              </div>
+            )}
+            <span className="text-[10px] text-[#6B7280]">{data.token_configured ? "GitHub REST API" : "Set GITHUB_TOKEN to publish"}</span>
           </div>
 
           {/* Repository */}
@@ -281,7 +287,7 @@ export default function GitHubDashboardPage({ projectId = null }) {
               {visibility === 'private' ? <Lock size={13} className="text-amber-400" /> : <Globe size={13} className="text-cyan-400" />}
               {visibility}
             </div>
-            <span className="text-[10px] text-[#6B7280]">Secure Default</span>
+            <span className="text-[10px] text-[#6B7280]">{isPublished ? 'On GitHub' : 'When published'}</span>
           </div>
 
           {/* Status */}
@@ -294,11 +300,11 @@ export default function GitHubDashboardPage({ projectId = null }) {
                 </span>
               ) : (
                 <span className="text-amber-400 flex items-center gap-1">
-                  <AlertCircle size={14} /> Ready to Publish
+                  <AlertCircle size={14} /> Not published
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-[#6B7280]">{isPublished ? 'Remote Synced' : 'Local Git Ready'}</span>
+            <span className="text-[10px] text-[#6B7280]">{isPublished ? `Last sync: ${repoMeta.repository?.last_sync_time || '—'}` : 'Nothing on GitHub yet'}</span>
           </div>
 
           {/* Latest Commit */}
