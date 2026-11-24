@@ -123,14 +123,6 @@ def requirement_traces(project_id: str):
         return []
 
 
-def architecture_records(project_id: str):
-    from backend.debate.service import global_debate_service
-    try:
-        return global_debate_service.get_all_adrs(project_id)
-    except Exception:  # noqa: BLE001
-        return []
-
-
 # --- the collector ---------------------------------------------------------------------------------------------
 
 class ReadinessCheckCollector:
@@ -207,14 +199,8 @@ class ReadinessCheckCollector:
             evidence=f"{done}/{len(traces)} requirements trace to code in the DNA graph (traceability, not functional proof)")
 
     def architecture(self, project_id: str) -> ReadinessCheck:
-        adrs = architecture_records(project_id)
-        if not adrs:
-            return _na("chk_arch_01", "Architecture", "Architecture Decision Records",
-                       "Not available: no architecture decisions have been recorded for this project.", CheckSeverity.LOW)
-        return ReadinessCheck(
-            id="chk_arch_01", category="Architecture", name="Architecture Decision Records",
-            status=CheckStatus.PASS, severity=CheckSeverity.LOW, score=100.0,
-            evidence=f"{len(adrs)} architecture decision record(s) recorded (their content is not evaluated)")
+        return _na("chk_arch_01", "Architecture", "Architecture Decision Records",
+                   "Not available: AIForge does not record architecture decisions.", CheckSeverity.LOW)
 
     def code_quality(self, project_id: str) -> ReadinessCheck:
         q = code_quality(project_id)

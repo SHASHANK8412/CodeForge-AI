@@ -96,7 +96,7 @@ class TestPrometheusGrafanaSuite:
         assert overview_cfg["title"] == "AIForge Overview"
         assert len(overview_cfg["panels"]) >= 1
 
-    def test_alert_rules_and_incident_dispatch(self):
+    def test_alert_rules(self):
         evaluator = AlertEvaluator()
 
         # Normal metrics -> 0 alerts triggered
@@ -110,7 +110,10 @@ class TestPrometheusGrafanaSuite:
         alerts_normal = evaluator.evaluate_metrics("proj_test", normal_metrics)
         assert len(alerts_normal) == 0
 
-        # Breached metric -> Alert triggered and dispatched to Incident Response
+        # Nothing measured -> nothing invented
+        assert evaluator.evaluate_metrics("proj_test", {}) == [] and evaluator.evaluate_metrics("proj_test") == []
+
+        # Breached metric -> Alert triggered
         breached_metrics = {
             "error_rate_pct": 8.5,  # Breaches > 5%
             "p95_latency_ms": 1400.0,  # Breaches > 1000ms
@@ -123,16 +126,6 @@ class TestPrometheusGrafanaSuite:
         alert_names = [a["alert_name"] for a in alerts_breached]
         assert "HighErrorRate" in alert_names
         assert "HighLatencyP95" in alert_names
-
-    def test_performance_engineer_metric_comparison(self):
-        service = PrometheusGrafanaService()
-
-        comparison = service.compare_performance_versions("v1.0", "v2.0", "p95_latency_ms")
-        assert comparison["version_a"] == "v1.0"
-        assert comparison["version_b"] == "v2.0"
-        assert comparison["improvement"] == "IMPROVED"
-        assert comparison["val_a"] > comparison["val_b"]
-        assert "Prometheus measured" in comparison["evidence"]
 
     def test_monitoring_overview_endpoint(self, client):
         res = client.get("/api/monitoring/overview?project_id=aiforge-demo")

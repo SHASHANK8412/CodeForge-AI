@@ -163,8 +163,6 @@ Data is stored in `backend/data/guardian/` (git-ignored). Override the location 
 It is used by:
 - the **readiness** security check. Without an assessment the check is `NOT_AVAILABLE`; `BLOCK` fails it.
   `REVIEW_NEEDED`, or a scanner that did not run fully, gives `WARN`.
-- the **copilot** executor's validation evidence;
-- the **incident** remediation validation.
 
 ## Retired
 

@@ -145,20 +145,12 @@ class GitHubAPIService:
         """
         tok = token or self.token
         if not tok:
-            # Simulated fallback for offline local mode
-            return {
-                "authenticated": True,
-                "simulated": True,
-                "login": "aiforge-local-developer",
-                "name": "AIForge Local Developer",
-                "rate_limit_remaining": 5000,
-                "message": "Simulated local GitHub connection active (no token configured)."
-            }
+            return {"authenticated": False, "login": None, "name": None, "html_url": None,
+                    "message": "Not connected: no GitHub token is configured."}
 
         status_code, data = self._http_request("GET", "/user", token_override=tok)
         return {
             "authenticated": True,
-            "simulated": False,
             "login": data.get("login", "unknown"),
             "name": data.get("name") or data.get("login"),
             "html_url": data.get("html_url", ""),
@@ -169,24 +161,18 @@ class GitHubAPIService:
 
     def get_rate_limit(self, token: Optional[str] = None) -> Dict[str, Any]:
         """
-        Checks current GitHub API rate limit.
+        Current GitHub API rate limit; None values when it is not known.
         """
+        unknown = {"limit": None, "remaining": None, "reset": None}
         tok = token or self.token
         if not tok:
-            return {"limit": 5000, "remaining": 5000, "reset": 0, "simulated": True}
-
+            return unknown
         try:
             _, data = self._http_request("GET", "/rate_limit", token_override=tok)
-            rate = data.get("rate", {})
-            return {
-                "limit": rate.get("limit", 5000),
-                "remaining": rate.get("remaining", 5000),
-                "reset": rate.get("reset", 0),
-                "simulated": False
-            }
+            return {k: data.get("rate", {}).get(k) for k in unknown}
         except Exception as e:
             logger.warning(f"Could not check rate limit: {e}")
-            return {"limit": 5000, "remaining": 5000, "reset": 0, "simulated": True}
+            return unknown
 
     def create_repository(
         self,
@@ -204,22 +190,8 @@ class GitHubAPIService:
         tok = token or self.token
 
         if not tok:
-            # Simulated offline response
-            safe_owner = org or "aiforge-dev"
-            repo_url = f"https://github.com/{safe_owner}/{valid_name}"
-            return {
-                "id": f"gh_{valid_name}_mock",
-                "name": valid_name,
-                "full_name": f"{safe_owner}/{valid_name}",
-                "html_url": repo_url,
-                "clone_url": f"{repo_url}.git",
-                "ssh_url": f"git@github.com:{safe_owner}/{valid_name}.git",
-                "private": private,
-                "default_branch": "main",
-                "description": description,
-                "owner": {"login": safe_owner},
-                "simulated": True
-            }
+            raise GitHubAuthError("A GitHub token is needed to create a repository: set GITHUB_TOKEN or pass one in the request.",
+                                  status_code=401)
 
         endpoint = f"/orgs/{org}/repos" if org else "/user/repos"
         payload = {
@@ -240,32 +212,22 @@ class GitHubAPIService:
             "private": data.get("private", private),
             "default_branch": data.get("default_branch", "main"),
             "description": data.get("description", description),
-            "owner": {"login": data.get("owner", {}).get("login", "unknown")},
-            "simulated": False
+            "owner": {"login": data.get("owner", {}).get("login", "unknown")}
         }
 
-    def get_repository(self, owner: str, repo: str, token: Optional[str] = None) -> Optional[Dict[str, Any]]:
-        """
-        Fetches repository details.
-        """
+    def create_pull_request(self, full_repo_name: str, title: str, head: str, base: str = "main", body: str = "",
+                            token: Optional[str] = None) -> Dict[str, Any]:
+        """Opens a pull request on GitHub and returns its number and URL; any failure is an error."""
+        if not re.match(r"^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$", full_repo_name or ""):
+            raise ValueError(f"Not a GitHub repository name: '{full_repo_name}'")
         tok = token or self.token
         if not tok:
-            return {
-                "name": repo,
-                "full_name": f"{owner}/{repo}",
-                "html_url": f"https://github.com/{owner}/{repo}",
-                "default_branch": "main",
-                "private": True,
-                "simulated": True
-            }
-
-        try:
-            _, data = self._http_request("GET", f"/repos/{owner}/{repo}", token_override=tok)
-            return data
-        except GitHubAPIError as err:
-            if err.status_code == 404:
-                return None
-            raise
+            raise GitHubAuthError("A GitHub token is needed to open a pull request.", status_code=401)
+        _, data = self._http_request("POST", f"/repos/{full_repo_name}/pulls",
+                                     data={"title": title, "head": head, "base": base, "body": body}, token_override=tok)
+        if not data.get("number") or not data.get("html_url"):
+            raise GitHubAPIError("GitHub did not return the pull request it was asked to open.", status_code=502)
+        return {"number": data["number"], "html_url": data["html_url"], "title": data.get("title", title)}
 
 
 global_github_api_service = GitHubAPIService()

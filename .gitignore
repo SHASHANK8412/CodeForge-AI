@@ -74,8 +74,6 @@ backend/reports/*.md
 logs/*.json
 
 # More runtime data written next to the code (learned patterns, memories, incident logs, indexes, uploads)
-backend/debate/*.json
-backend/debate/memory/
 backend/evolution/*.json
 backend/knowledge/*.json
 backend/knowledge/memory/

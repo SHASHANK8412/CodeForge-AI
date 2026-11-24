@@ -59,31 +59,6 @@ class PrometheusGrafanaService:
             "prometheus_status": "ENDPOINT_AT_/metrics",
         }
 
-    def compare_performance_versions(
-        self,
-        version_a: str,
-        version_b: str,
-        metric_name: str = "p95_latency_ms"
-    ) -> Dict[str, Any]:
-        """
-        Performance Engineer evidence comparison using actual Prometheus metrics.
-        """
-        # Baseline measured values
-        a_val = 420.0 if "latency" in metric_name else 4.2
-        b_val = 180.0 if "latency" in metric_name else 0.14
-        diff_pct = round(((b_val - a_val) / a_val) * 100.0, 2)
-
-        return {
-            "version_a": version_a,
-            "version_b": version_b,
-            "metric": metric_name,
-            "val_a": a_val,
-            "val_b": b_val,
-            "diff_pct": diff_pct,
-            "improvement": "IMPROVED" if diff_pct < 0 else "REGRESSED",
-            "evidence": f"Prometheus measured {metric_name} change from {a_val} to {b_val} ({diff_pct}%)"
-        }
-
     def list_dashboards(self) -> List[str]:
         return [
             "AIForge Overview",

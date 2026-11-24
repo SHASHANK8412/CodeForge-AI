@@ -67,7 +67,7 @@ class TestAutonomousGitHubIntegration:
             return {
                 "id": 1, "name": name, "html_url": f"https://github.com/test-owner/{name}",
                 "clone_url": str(bare), "owner": {"login": "test-owner"},
-                "default_branch": "main", "simulated": False,
+                "default_branch": "main",
             }
 
         with patch.object(GitHubAPIService, "create_repository", fake_create_repository):
@@ -150,34 +150,43 @@ class TestAutonomousGitHubIntegration:
     # 5. GitHub Authentication & Credential Verification
     # -------------------------------------------------------------------------
     def test_github_authentication_verification(self):
-        # Simulated mode (no token configured)
-        api = GitHubAPIService(token=None)
-        res = api.verify_credentials()
-        assert res["authenticated"]
-        assert res["simulated"]
-        assert "login" in res
+        # No token configured: nothing is claimed (this used to answer "authenticated" as a made-up developer)
+        with patch.object(GitHubAPIService, "token", ""):
+            api = GitHubAPIService(token=None)
+            res = api.verify_credentials()
+            assert res["authenticated"] is False and res["login"] is None
+            assert api.get_rate_limit() == {"limit": None, "remaining": None, "reset": None}
+            with pytest.raises(GitHubAuthError):
+                api.create_repository(name="never-created")
 
-        # Rate limit check
-        rate = api.get_rate_limit()
-        assert rate["limit"] >= 5000
-        assert rate["remaining"] >= 5000
+        api = GitHubAPIService(token="not-a-real-token")
+        with patch.object(api, "_http_request", return_value=(200, {"login": "someone"})):
+            res = api.verify_credentials()
+        assert res["authenticated"] is True and res["login"] == "someone"
+        with patch.object(api, "_http_request", return_value=(200, {"rate": {"limit": 5000, "remaining": 4999, "reset": 1}})):
+            assert api.get_rate_limit() == {"limit": 5000, "remaining": 4999, "reset": 1}
 
     # -------------------------------------------------------------------------
     # 6. GitHub Repository Creation (Private by Default, Public Configurable)
     # -------------------------------------------------------------------------
     def test_github_repository_creation(self):
-        api = GitHubAPIService(token=None)
+        api = GitHubAPIService(token="not-a-real-token")
 
-        # Private default
-        repo_priv = api.create_repository(name="my-awesome-service", description="Test service", private=True)
-        assert repo_priv["name"] == "my-awesome-service"
-        assert repo_priv["private"] is True
-        assert "html_url" in repo_priv
+        def answer(method, endpoint, data=None, token_override=None):
+            assert (method, endpoint) == ("POST", "/user/repos")
+            return 201, {"name": data["name"], "private": data["private"], "html_url": f"https://github.com/someone/{data['name']}"}
 
-        # Public option
-        repo_pub = api.create_repository(name="open-library", private=False)
-        assert repo_pub["name"] == "open-library"
-        assert repo_pub["private"] is False
+        with patch.object(api, "_http_request", side_effect=answer):
+            # Private default
+            repo_priv = api.create_repository(name="my-awesome-service", description="Test service")
+            assert repo_priv["name"] == "my-awesome-service"
+            assert repo_priv["private"] is True
+            assert "html_url" in repo_priv
+
+            # Public option
+            repo_pub = api.create_repository(name="open-library", private=False)
+            assert repo_pub["name"] == "open-library"
+            assert repo_pub["private"] is False
 
     # -------------------------------------------------------------------------
     # 7. Repository Already Exists Collision Handling
@@ -385,7 +394,7 @@ class TestAutonomousGitHubIntegration:
         # 1. Connect
         conn_res = client.post("/api/github/connect", json={"project_id": "test_api_proj"})
         assert conn_res.status_code == 200
-        assert conn_res.json()["authenticated"] is True
+        assert conn_res.json()["authenticated"] is False      # no token is configured in tests
 
         # 2. Repository creation
         repo_res = client.post("/api/github/repository", json={

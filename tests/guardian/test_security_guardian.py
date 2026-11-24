@@ -435,8 +435,7 @@ def test_findings_needing_review_warn_but_do_not_block(guardian, tmp_path):
 def test_retired_sample_scans_are_gone():
     from pathlib import Path
     root = Path(__file__).resolve().parents[2]
-    for rel in ("backend/readiness/checks.py", "backend/copilot/executor.py", "backend/incidents/remediation.py",
-                "backend/architecture_simulator/evaluator.py"):
+    for rel in ("backend/readiness/checks.py",):
         assert '{"main.py": "pass"}' not in (root / rel).read_text(encoding="utf-8"), rel
     assert not (root / "backend" / "security" / "routes.py").exists()
 

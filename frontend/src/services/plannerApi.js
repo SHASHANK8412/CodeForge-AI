@@ -21,6 +21,10 @@ export async function generatePlan(prompt, sessionId = getActiveSessionId()) {
 
     });
 
+    if (!response.ok) {
+        throw new Error(`The plan request failed (${response.status}).`);
+    }
+
     const data = await response.json();
 
     return data;

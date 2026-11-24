@@ -1,14 +1,10 @@
-import { BACKEND_URL } from '../config/backend';
 import { useEffect, useRef, useState } from "react";
-import { FaCommentAlt, FaBrain, FaFileAlt, FaPlus, FaRobot, FaCog, FaMoon, FaSun, FaDownload, FaTimes } from "react-icons/fa";
+import { FaCommentAlt, FaBrain, FaFileAlt, FaPlus, FaRobot, FaCog, FaMoon, FaSun, FaTimes } from "react-icons/fa";
 import InputBar from "./InputBar";
 import Loading from "./Loading";
 import Message from "./Message";
 import RagUploadPanel from "./RagUploadPanel";
-import AgentTimeline from "./AgentTimeline";
-import ObservabilityDashboard from "./ObservabilityDashboard";
 import FileExplorerTree from "./FileExplorerTree";
-import MemoryPanel from "./MemoryPanel";
 import KnowledgeBaseDashboard from "./KnowledgeBaseDashboard";
 import AgentExecutionPanel from "./chat/AgentExecutionPanel";
 import { sendMessage } from "../services/api";
@@ -262,7 +258,7 @@ function ChatBox() {
                         sender: "ai",
                         text: formatStructuredResponse(planResponse),
                         generationResult: planResponse,
-                        filesDict: filesDict
+                        filesDict: Object.fromEntries(Object.entries(filesDict).filter(([, text]) => text))
                     },
                 ]);
                 return;
@@ -690,10 +686,6 @@ function ChatBox() {
                     )}
 
                     <div className="space-y-6">
-                        {loading && (
-                            <AgentTimeline activeIntent="PROJECT_GENERATION" />
-                        )}
-
                         {messages.map((msg, index) => (
                             <div key={index} className="space-y-4">
                                 <Message
@@ -709,41 +701,6 @@ function ChatBox() {
                                 />
                                 {msg.filesDict && (
                                     <div className="space-y-4">
-                                        <MemoryPanel
-                                            sessionMemory={{
-                                                session_id: sessionId,
-                                                project_name: conversationTitle || "AIForge Application",
-                                                context: {
-                                                    planner: msg.generationResult?.plan,
-                                                    architect: msg.generationResult?.architecture,
-                                                    frontend: msg.generationResult?.frontend,
-                                                    backend: msg.generationResult?.backend,
-                                                    database: msg.generationResult?.database,
-                                                    reviewer: msg.generationResult?.review,
-                                                    testing: msg.generationResult?.tests,
-                                                    documentation: msg.generationResult?.documentation
-                                                },
-                                                generated_files: msg.filesDict,
-                                                shared_stack: {
-                                                    authentication: "JWT",
-                                                    frontend: "React",
-                                                    backend: "FastAPI",
-                                                    database: "PostgreSQL"
-                                                }
-                                            }}
-                                            currentStep="complete"
-                                        />
-                                        <ObservabilityDashboard result={msg.generationResult} isGenerating={false} />
-                                        <div className="flex items-center justify-between bg-slate-900 p-3 rounded-xl border border-slate-800">
-                                            <span className="text-xs font-semibold text-indigo-300">📦 Generated Production Artifacts</span>
-                                            <a
-                                                href={`${BACKEND_URL}/download/aiforge_project`}
-                                                download
-                                                className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs px-3.5 py-1.5 rounded-lg transition active:scale-95 shadow cursor-pointer"
-                                            >
-                                                <FaDownload size={11} /> Download ZIP Package
-                                            </a>
-                                        </div>
                                         <FileExplorerTree files={msg.filesDict} />
                                     </div>
                                 )}
@@ -754,12 +711,12 @@ function ChatBox() {
                                 <div className="w-full max-w-4xl rounded-2xl p-6 shadow-xl border bg-[#1E293B] border-gray-800/80">
                                     <div className="flex items-center justify-between pb-3 border-b border-gray-800/40 mb-4">
                                         <span className="text-xs font-bold tracking-wider uppercase text-emerald-400">
-                                            🤖 AIForge Agent Pipeline
+                                            AIForge
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <Loading />
-                                        <span className="text-xs text-gray-400 animate-pulse">Running autonomous multi-agent compilation & verification...</span>
+                                        <span className="text-xs text-gray-400 animate-pulse">Waiting for the model's answer…</span>
                                     </div>
                                 </div>
                             </div>

@@ -23,8 +23,6 @@ from backend.kubernetes.deployment import RollingDeploymentManager
 from backend.kubernetes.scaling import KubernetesScalingManager
 from backend.kubernetes.health import HealthProbeManager
 from backend.kubernetes.service import KubernetesService
-from backend.devops.providers.factory import DeploymentProviderFactory
-from backend.devops.providers.kubernetes import KubernetesProvider
 
 
 @pytest.fixture
@@ -123,11 +121,6 @@ class TestKubernetesSuite:
 
         assert tradeoffs["complexity"] == "HIGH"
         assert "Docker remains optimal" in tradeoffs["recommendation"]
-
-    def test_devops_deployment_provider_integration(self):
-        provider = DeploymentProviderFactory.get_provider("Kubernetes")
-        assert isinstance(provider, KubernetesProvider)
-        assert provider.provider_name == "Kubernetes"
 
     def test_kubernetes_api_endpoints(self, client):
         status_res = client.get("/api/kubernetes/status?project_id=aiforge-demo")

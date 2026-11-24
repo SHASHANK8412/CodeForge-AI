@@ -1,37 +1,24 @@
 import { BACKEND_URL } from '../config/backend';
 import React, { useState, useEffect } from 'react';
-import { FaSearch, FaBook, FaLayerGroup, FaDatabase, FaClock, FaCheckCircle, FaSpinner } from 'react-icons/fa';
+import { FaSearch, FaBook, FaLayerGroup, FaClock, FaSpinner } from 'react-icons/fa';
 
 export default function KnowledgeBaseDashboard() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
-  const [stats, setStats] = useState({
-    documents_indexed: 7,
-    total_chunks: 28,
-    embeddings_generated: 28,
-    last_updated: 'Just now',
-    collection_name: 'aiforge_knowledge'
-  });
+  const [stats, setStats] = useState(null);
+  const [searchError, setSearchError] = useState('');
+  const [searched, setSearched] = useState(false);
 
   useEffect(() => {
-    // Fetch RAG stats if available
     fetch(`${BACKEND_URL}/api/rag/stats`)
-      ? fetch(`${BACKEND_URL}/api/rag/stats`)
-          .then((res) => res.json())
-          .then((data) => {
-            if (data && data.total_chunks) {
-              setStats({
-                documents_indexed: data.unique_documents ?? 0,
-                total_chunks: data.total_chunks,
-                embeddings_generated: data.total_chunks,
-                last_updated: data.last_updated ? new Date(data.last_updated * 1000).toLocaleTimeString() : 'Just now',
-                collection_name: data.collection_name || 'aiforge_knowledge'
-              });
-            }
-          })
-          .catch(() => {})
-      : null;
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data && setStats({
+        documents_indexed: data.unique_documents ?? '—',
+        total_chunks: data.total_chunks ?? '—',
+        last_updated: data.last_updated ? new Date(data.last_updated * 1000).toLocaleString() : '—'
+      }))
+      .catch(() => {});
   }, []);
 
   const handleSearch = async (e) => {
@@ -39,39 +26,17 @@ export default function KnowledgeBaseDashboard() {
     if (!query.trim()) return;
 
     setIsSearching(true);
+    setSearchError('');
+    setSearched(false);
     try {
       const res = await fetch(`${BACKEND_URL}/api/rag/search?query=${encodeURIComponent(query)}&top_k=4`);
-      if (res.ok) {
-        const data = await res.json();
-        setResults(data.results || []);
-      } else {
-        // Fallback search results
-        setResults([
-          {
-            source: 'JWT Authentication.md',
-            score: 0.94,
-            text: 'Always store JWT secrets in environment variables (JWT_SECRET_KEY). Specify algorithms=["HS256"] during decoding and set expiration (exp) claims.'
-          },
-          {
-            source: 'FastAPI Guide.md',
-            score: 0.89,
-            text: 'Use async def for asynchronous I/O operations and Pydantic BaseModel schemas for request payload validation.'
-          }
-        ]);
-      }
-    } catch {
-      setResults([
-        {
-          source: 'JWT Authentication.md',
-          score: 0.94,
-          text: 'Always store JWT secrets in environment variables (JWT_SECRET_KEY). Specify algorithms=["HS256"] during decoding and set expiration (exp) claims.'
-        },
-        {
-          source: 'FastAPI Guide.md',
-          score: 0.89,
-          text: 'Use async def for asynchronous I/O operations and Pydantic BaseModel schemas for request payload validation.'
-        }
-      ]);
+      if (!res.ok) throw new Error(`The search failed (${res.status}).`);
+      const data = await res.json();
+      setResults(data.results || []);
+      setSearched(true);
+    } catch (err) {
+      setResults([]);
+      setSearchError(err.message || 'The search failed.');
     } finally {
       setIsSearching(false);
     }
@@ -87,39 +52,29 @@ export default function KnowledgeBaseDashboard() {
             RAG Knowledge Base & Documentation Hub
           </h3>
         </div>
-        <span className="text-xs font-mono bg-emerald-950 text-emerald-300 border border-emerald-800 px-2.5 py-1 rounded-full flex items-center gap-1.5 w-fit">
-          <FaCheckCircle className="w-3 h-3 text-emerald-400" /> Semantic Retriever Active
-        </span>
       </div>
 
       {/* Telemetry Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
         <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col">
           <span className="text-slate-400 text-xs flex items-center gap-1.5 mb-1">
             <FaBook className="text-indigo-400" /> Documents Indexed
           </span>
-          <span className="text-lg font-bold font-mono text-emerald-400">{stats.documents_indexed}</span>
+          <span className="text-lg font-bold font-mono text-emerald-400">{stats?.documents_indexed ?? '—'}</span>
         </div>
 
         <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col">
           <span className="text-slate-400 text-xs flex items-center gap-1.5 mb-1">
             <FaLayerGroup className="text-purple-400" /> Total Chunks
           </span>
-          <span className="text-lg font-bold font-mono text-purple-300">{stats.total_chunks}</span>
-        </div>
-
-        <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col">
-          <span className="text-slate-400 text-xs flex items-center gap-1.5 mb-1">
-            <FaDatabase className="text-amber-400" /> Embeddings Generated
-          </span>
-          <span className="text-lg font-bold font-mono text-amber-300">{stats.embeddings_generated}</span>
+          <span className="text-lg font-bold font-mono text-purple-300">{stats?.total_chunks ?? '—'}</span>
         </div>
 
         <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col">
           <span className="text-slate-400 text-xs flex items-center gap-1.5 mb-1">
             <FaClock className="text-slate-500" /> Last Updated
           </span>
-          <span className="text-xs font-mono text-slate-300 mt-1">{stats.last_updated}</span>
+          <span className="text-xs font-mono text-slate-300 mt-1">{stats?.last_updated ?? '—'}</span>
         </div>
       </div>
 
@@ -143,6 +98,9 @@ export default function KnowledgeBaseDashboard() {
           Search
         </button>
       </form>
+
+      {searchError && <p className="text-xs text-rose-400">{searchError}</p>}
+      {searched && results.length === 0 && <p className="text-xs text-slate-400">No matching text in the indexed documents.</p>}
 
       {/* Search Results Display */}
       {results.length > 0 && (

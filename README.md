@@ -71,7 +71,7 @@ Requirement
 |---|---|---|
 | Kubernetes | Manifest generation and validation (non-root, limits, probes, network policies, HPA, secret detection); read-only status from a real cluster when a kubeconfig is present | Applying, scaling, rolling back - the API reports `NOT_DEPLOYED` / `NOT_EXECUTED` |
 | Terraform | Plan generation, policy engine, security analysis, cost estimate | `terraform apply` / destroy / drift reading - reported as not applied / not checked |
-| Distributed workers | Task queue and load-balancer logic | Real worker nodes (none are pre-registered) |
+| GitHub pull requests | Publishing a project and opening a pull request through GitHub's REST API; tested with mocked HTTP only | Reading CI results or reviewing pull requests |
 | Verifiable records | A local hash-chained log with HMAC-SHA256 signatures | Any external blockchain anchoring |
 
 More detail: [setup](docs/setup.md) · [architecture](docs/ARCHITECTURE.md) · [API](docs/api.md) · [security](docs/security.md) · [troubleshooting](docs/troubleshooting.md)

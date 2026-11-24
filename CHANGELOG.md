@@ -10,12 +10,20 @@ All notable changes to the AIForge platform are documented in this file.
 - **Integration & Compatibility Engine**: versioned shared contracts derived from the architecture, deterministic
   frontend/backend/database compatibility analysis, contract tests generated and executed in isolation, contract
   drift detection, bounded repairs routed to the responsible agent.
-- **Removed unused code**: 88 frontend files (nearly all unreachable), the v2 API (120 files; four of its endpoints answered 500),
-  20 route modules no page, test or document used and the modules only they reached; 660 API operations remain (884
+- **Removed unused code**: 91 frontend files (nearly all unreachable), the v2 API (120 files; four of its endpoints answered 500),
+  20 route modules no page, test or document used and the modules only they reached; 557 API operations remain (884
   before). Five pages nothing linked to (Kubernetes, Infrastructure, FinOps, Monitoring, Reflection) and API keys
   (accepted nowhere, lost on restart). The SRE loop no longer runs every 5 seconds. Runtime data is no longer tracked.
 - **Removed pages with invented answers**: Debate Arena, Bug Bounty, Simulator and Software Assistant showed the same
   canned text for every project. The DNA graph now reads the project's own files (and says so when there are none).
+- **Removed engines that reported work they did not do**, and the tests that asserted their invented results: copilot
+  executor, DevOps deployments and health checks, incident response, browser testing (no browser was started),
+  architecture simulator, debate, distributed workers, CI repair loop, the old self-healing and evolution pipelines
+  (fixed benchmark numbers), release/build/version managers, operations dashboard and trends. No page used them.
+- **GitHub pull requests are real**: opened through the REST API, or an error. Before, every one was an invented
+  "#42" link whose body claimed "52/52 PASS"; without a token AIForge claimed to be signed in and to have created
+  repositories. The GitHub page's canned "copilot" answers and always-empty CI and review cards are gone.
+- **Chat**: no more invented GPU load, trace ID, "all agents completed" timeline or sample search results.
 - **Agents, memory, settings and password reset are real**: Agent Mode returned canned reports and launched tasks never
   ran; AI Memory was shared by every user; Settings and password reset claimed changes they did not make.
 - **Fixed**: Deploy and opening a context file crashed (functions that did not exist); a fresh installation had no

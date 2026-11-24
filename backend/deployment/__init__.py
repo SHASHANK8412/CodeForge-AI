@@ -7,12 +7,7 @@ from backend.deployment.scripts import DeploymentScriptGenerator, global_deploym
 from backend.deployment.validator import DeploymentValidator, global_deployment_validator
 from backend.deployment.exporter import DeploymentExporter, global_deployment_exporter
 
-from backend.deployment.build_manager import BuildManager, global_build_manager
-from backend.deployment.version_manager import VersionManager, global_version_manager
-from backend.deployment.deployment_manager import DeploymentManager, global_deployment_manager
-from backend.deployment.health_checker import HealthChecker, global_health_checker
 from backend.deployment.rollback_manager import RollbackManager, global_rollback_manager
-from backend.deployment.release_notes import ReleaseNotesGenerator, global_release_notes_generator
 
 __all__ = [
     "DockerGenerator", "global_docker_generator",
@@ -23,10 +18,6 @@ __all__ = [
     "DeploymentScriptGenerator", "global_deployment_script_generator",
     "DeploymentValidator", "global_deployment_validator",
     "DeploymentExporter", "global_deployment_exporter",
-    "BuildManager", "global_build_manager",
-    "VersionManager", "global_version_manager",
-    "DeploymentManager", "global_deployment_manager",
-    "HealthChecker", "global_health_checker",
     "RollbackManager", "global_rollback_manager",
     "ReleaseNotesGenerator", "global_release_notes_generator"
 ]

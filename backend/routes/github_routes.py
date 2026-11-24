@@ -21,8 +21,6 @@ from pydantic import BaseModel, Field
 from backend.auth.dependencies import get_current_user
 from backend.auth.ownership import owned_project_folder
 from backend.github.service import global_github_service
-from backend.github.repositories import global_repository_analyzer
-from backend.github.pull_requests import global_pr_generator
 from backend.github.git_service import global_git_service
 from backend.github.github_api_service import (
     global_github_api_service,
@@ -85,16 +83,9 @@ class GitPullRequestRequest(BaseModel):
     base_branch: Optional[str] = "main"
 
 
-class CopilotGithubRequest(BaseModel):
-    query: str
-    project_id: str = "aiforge-demo"
-    full_repo_name: str = "SHASHANK8412/CodeForge-AI"
-
-
 class GitHubConnectRequest(BaseModel):
     token: Optional[str] = None
-    repo_url: Optional[str] = None
-    project_id: Optional[str] = "aiforge-demo"
+    project_id: Optional[str] = None
 
 
 class CreateRepositoryRequest(BaseModel):
@@ -141,34 +132,17 @@ def _resolve_project_files(project_id: str, client_files: Optional[Dict[str, str
 def github_connect_endpoint(req: GitHubConnectRequest):
     """
     Validates GitHub authentication credentials and checks rate limits.
-    If repo_url is provided, links the project to the existing remote repository.
     """
     try:
         user_info = global_github_api_service.verify_credentials(req.token)
         rate_info = global_github_api_service.get_rate_limit(req.token)
 
-        connected_repo = None
-        if req.repo_url:
-            connected_repo = global_repository_analyzer.connect_repository(
-                req.repo_url,
-                project_id=req.project_id or "default_project",
-                token=req.token
-            )
-
         return {
-            "success": True,
-            "authenticated": user_info.get("authenticated", True),
-            "simulated": user_info.get("simulated", False),
-            "user": {
-                "login": user_info.get("login"),
-                "name": user_info.get("name"),
-                "html_url": user_info.get("html_url")
-            },
-            "rate_limit": {
-                "limit": rate_info.get("limit"),
-                "remaining": rate_info.get("remaining")
-            },
-            "connected_repository": connected_repo
+            "success": bool(user_info["authenticated"]),
+            "authenticated": user_info["authenticated"],
+            "message": user_info.get("message"),
+            "user": {"login": user_info.get("login"), "name": user_info.get("name"), "html_url": user_info.get("html_url")},
+            "rate_limit": {"limit": rate_info["limit"], "remaining": rate_info["remaining"]},
         }
     except GitHubAuthError as ae:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=str(ae))
@@ -417,38 +391,24 @@ def git_branch_endpoint(req: GitBranchRequest, user: dict = Depends(get_current_
 @router.post("/api/github/pull-request")
 def git_pull_request_endpoint(req: GitPullRequestRequest):
     """Creates a Pull Request from head branch to base branch."""
-    repo_name = global_github_service.get_pr_dashboard_overview(req.project_id).get("connected_repository")
+    repo_name = global_github_service.get_overview(req.project_id).get("connected_repository")
     if not repo_name:
         raise HTTPException(status_code=400, detail="Project is not published to GitHub yet; publish it before opening a pull request.")
     if not os.getenv("GITHUB_TOKEN"):
         raise HTTPException(status_code=400, detail="GITHUB_TOKEN is not configured.")
 
     try:
-        pr = global_pr_generator.create_pull_request(
-            full_repo_name=repo_name,
-            title=req.title,
-            head_branch=req.head_branch,
-            problem=req.body or "Auto-fix transaction issues",
-            project_id=req.project_id
-        )
-        return {
-            "success": True,
-            "pr_number": pr.number,
-            "html_url": pr.html_url,
-            "title": pr.title,
-            "message": f"Pull Request #{pr.number} generated successfully."
-        }
+        pr = global_github_api_service.create_pull_request(
+            repo_name, req.title, head=req.head_branch, base=req.base_branch or "main", body=req.body or "")
+    except (GitHubAuthError, ValueError) as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=502, detail=f"GitHub did not open the pull request: {e}")
+    return {"success": True, "pr_number": pr["number"], "html_url": pr["html_url"], "title": pr["title"],
+            "message": f"Opened pull request #{pr['number']}."}
 
 
 @router.get("/api/github/overview")
 def github_overview_endpoint(project_id: str = "aiforge-demo"):
     """Returns overview of connected repo, branches, PRs, and CI status."""
-    return global_github_service.get_pr_dashboard_overview(project_id=project_id)
-
-
-@router.post("/api/github/copilot")
-def github_copilot_endpoint(req: CopilotGithubRequest):
-    """Handles AI queries regarding CI pipeline logs, PRs, and branch code."""
-    return global_github_service.handle_copilot_github_query(req.project_id, req.query, full_repo_name=req.full_repo_name)
+    return global_github_service.get_overview(project_id=project_id)

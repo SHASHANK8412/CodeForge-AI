@@ -71,7 +71,6 @@ from backend.routes.rag import router as rag_router
 from backend.routes.plan import router as plan_router
 from backend.routes.memory import router as memory_router
 from backend.routes.project import router as project_router
-from backend.dashboard.evolution_dashboard import router as evolution_router
 from backend.auth.routes import router as auth_router
 from backend.observability.routes import router as observability_router
 from backend.generation.routes import router as generation_router
@@ -228,7 +227,6 @@ def register_routers() -> None:
     app.include_router(plan_router)
     app.include_router(memory_router)
     app.include_router(project_router)
-    app.include_router(evolution_router)
     from backend.api.plugins import router as plugins_router
     from backend.routes.export import router as export_router
     app.include_router(plugins_router)
@@ -284,9 +282,6 @@ def register_routers() -> None:
     from backend.routes.approval_routes import router as day31_approval_router
     app.include_router(day31_approval_router)
 
-    from backend.routes.self_healing_routes import router as day32_self_healing_router
-    app.include_router(day32_self_healing_router)
-
     from backend.routes.repair import router as day14_repair_router
     app.include_router(day14_repair_router)
 
@@ -300,29 +295,14 @@ def register_routers() -> None:
     from backend.dna.routes import dna_router as day15_dna_router
     app.include_router(day15_dna_router)
 
-    from backend.debate.routes import day16_debate_router
-    app.include_router(day16_debate_router)
-
-    from backend.browser_testing.routes import day17_browser_testing_router
-    app.include_router(day17_browser_testing_router)
-
     from backend.performance.routes import performance_router as day18_performance_router
     app.include_router(day18_performance_router)
 
     from backend.readiness.routes import day19_readiness_router
     app.include_router(day19_readiness_router)
 
-    from backend.devops.routes import day20_devops_router
-    app.include_router(day20_devops_router)
-
-    from backend.incidents.routes import day21_incidents_router
-    app.include_router(day21_incidents_router)
-
     from backend.memory.routes import day22_memory_router
     app.include_router(day22_memory_router)
-
-    from backend.copilot.routes import day23_copilot_router
-    app.include_router(day23_copilot_router)
 
     from backend.evolution.routes import autopilot_evolution_router
     app.include_router(autopilot_evolution_router)
@@ -354,20 +334,8 @@ def register_routers() -> None:
     from backend.compatibility.routes import integration_router
     app.include_router(integration_router)
 
-    from backend.architecture_simulator.routes import day25_architect_router
-    app.include_router(day25_architect_router)
-
-    from backend.routes.deployment_routes import router as day33_cicd_router
-    app.include_router(day33_cicd_router)
-
     from backend.routes.knowledge_routes import router as day35_knowledge_router
     app.include_router(day35_knowledge_router)
-
-    from backend.routes.distributed_routes import router as day40_distributed_router
-    app.include_router(day40_distributed_router)
-
-    from backend.routes.monitoring_routes import router as day46_monitoring_router
-    app.include_router(day46_monitoring_router)
 
     from backend.routes.ci_routes import router as ci_pipeline_router, ci_direct_router
     app.include_router(ci_pipeline_router)
@@ -479,33 +447,6 @@ def prometheus_metrics():
 def monitoring_overview(project_id: str = "aiforge-demo"):
     from backend.monitoring.service import global_monitoring_service
     return global_monitoring_service.get_monitoring_overview(project_id=project_id)
-
-
-def github_overview(project_id: str = "aiforge-demo"):
-    from backend.github.service import global_github_service
-    return global_github_service.get_pr_dashboard_overview(project_id=project_id)
-
-
-class GithubConnectRequest(BaseModel):
-    repo_url: str
-    project_id: str = "aiforge-demo"
-    token: Optional[str] = None
-
-
-def github_connect(req: GithubConnectRequest):
-    from backend.github.repositories import global_repository_analyzer
-    return global_repository_analyzer.connect_repository(req.repo_url, project_id=req.project_id, token=req.token)
-
-
-class CopilotGithubRequest(BaseModel):
-    query: str
-    project_id: str = "aiforge-demo"
-    full_repo_name: str = "SHASHANK8412/CodeForge-AI"
-
-
-def github_copilot(req: CopilotGithubRequest):
-    from backend.github.service import global_github_service
-    return global_github_service.handle_copilot_github_query(req.project_id, req.query, full_repo_name=req.full_repo_name)
 
 
 @app.get("/api/kubernetes/status")

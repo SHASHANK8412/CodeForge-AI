@@ -2,47 +2,6 @@ import { BACKEND_URL } from '../config/backend';
 const API = `${BACKEND_URL}`;
 
 /**
- * Calls the end-to-end project generation pipeline and waits for the full
- * (non-streaming) result. Kept for backward compatibility.
- *
- * @param {string} prompt - e.g. "Build an E-Commerce Website"
- * @returns {Promise<{
- *   plan: string,
- *   architecture: string,
- *   frontend: string,
- *   backend: string,
- *   database: string,
- *   documentation: string,
- *   tests: string,
- *   review: string,
- *   github: string,
- *   error: string,
- * }>}
- */
-export async function generateProject(prompt) {
-
-    const response = await fetch(`${API}/generate-project`, {
-
-        method: "POST",
-
-        headers: {
-            "Content-Type": "application/json",
-        },
-
-        body: JSON.stringify({ prompt }),
-
-    });
-
-    if (!response.ok) {
-        throw new Error(`Project generation failed with status ${response.status}`);
-    }
-
-    const data = await response.json();
-
-    return data;
-}
-
-/**
  * Calls the streaming (Server-Sent Events) version of the pipeline so the
  * UI can show live progress instead of freezing for several minutes.
  *
@@ -149,56 +108,12 @@ export async function fetchProjectFileContent(projectName, relativePath) {
 }
 
 /**
- * Fetches the latest reflection.
- */
-export async function fetchReflection() {
-    const response = await fetch(`${API}/reflection`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch reflection: ${response.status}`);
-    }
-    return response.json();
-}
-
-/**
- * Fetches all lessons.
- */
-export async function fetchLessons() {
-    const response = await fetch(`${API}/lessons`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch lessons: ${response.status}`);
-    }
-    return response.json();
-}
-
-/**
  * Fetches dashboard trend metrics.
  */
 export async function fetchMetrics() {
     const response = await fetch(`${API}/reflection/metrics`);
     if (!response.ok) {
         throw new Error(`Failed to fetch metrics: ${response.status}`);
-    }
-    return response.json();
-}
-
-/**
- * Fetches the self-evolution pipeline's latest quality scores and run history.
- */
-export async function fetchEvolutionStatus() {
-    const response = await fetch(`${API}/dashboard/evolution/status`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch evolution status: ${response.status}`);
-    }
-    return response.json();
-}
-
-/**
- * Fetches the installed SRE plugin registry.
- */
-export async function fetchPlugins() {
-    const response = await fetch(`${API}/plugins`);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch plugins: ${response.status}`);
     }
     return response.json();
 }

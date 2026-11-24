@@ -309,8 +309,7 @@ The workflow automatically executes on every push and pull request:
                 findings=secret_findings
             )
 
-        # Without a token the API layer "creates" a simulated repo and the push is skipped;
-        # reporting that as published would claim a repository that doesn't exist.
+        # Checked before any work is done: without a token there is nowhere to publish to.
         if not (token or self.github_api.token):
             raise GitHubAuthError("GitHub export needs a token: set GITHUB_TOKEN or pass one in the request.")
 
@@ -401,8 +400,6 @@ The workflow automatically executes on every push and pull request:
             # 9. Configure Remote & Push
             self.git.remote_add(project_dir, "origin", remote_url)
 
-            if repo_info.get("simulated"):
-                raise GitHubAuthError("GitHub repository creation was simulated; nothing was pushed.")
             push_res = self.git.push(project_dir, remote="origin", branch="main", set_upstream=True)
             if not push_res.success:
                 raise RuntimeError(f"Git push to remote failed: {push_res.stderr}")
