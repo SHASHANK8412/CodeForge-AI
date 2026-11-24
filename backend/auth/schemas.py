@@ -1,4 +1,3 @@
-from typing import Optional
 from pydantic import BaseModel, Field
 
 
@@ -29,13 +28,10 @@ class ResetPasswordRequest(BaseModel):
     new_password: str = Field(min_length=6)
 
 
-class ApiKeyCreateRequest(BaseModel):
-    name: str = Field(min_length=1)
+class ProfileUpdateRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
 
 
-class ApiKeyResponse(BaseModel):
-    id: str
-    name: str
-    key_preview: str
-    raw_key: Optional[str] = None
-    created_at: str
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str = Field(min_length=6)

@@ -12,6 +12,8 @@ import {
   clearProjectMemory, 
   clearAllMemory 
 } from "../services/aiMemoryApi";
+import { apiError } from "../services/agentModeApi";
+import toast from "react-hot-toast";
 
 export default function MemoryPage({ setView, activeProjectId = null }) {
   const [memories, setMemories] = useState([]);
@@ -60,7 +62,7 @@ export default function MemoryPage({ setView, activeProjectId = null }) {
       setMemories(data || []);
     } catch (err) {
       console.error("Failed to load memories:", err);
-      setError("Failed to synchronize memories. Showing local cached items.");
+      setError("Your memories could not be loaded: the backend did not answer.");
     } finally {
       setLoading(false);
     }
@@ -100,14 +102,24 @@ export default function MemoryPage({ setView, activeProjectId = null }) {
     setShowModal(true);
   };
 
+  const attempt = async (action) => {
+    try {
+      await action();
+      return true;
+    } catch (err) {
+      toast.error(apiError(err, "That change could not be saved."));
+      return false;
+    }
+  };
+
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     if (!formTitle.trim() || !formContent.trim()) return;
 
     const tagsArray = formTags.split(",").map(t => t.trim()).filter(Boolean);
 
-    if (editingItem) {
-      await updateMemory(editingItem.id, {
+    const ok = await attempt(() => (editingItem
+      ? updateMemory(editingItem.id, {
         title: formTitle.trim(),
         content: formContent.trim(),
         scope: formScope,
@@ -116,9 +128,8 @@ export default function MemoryPage({ setView, activeProjectId = null }) {
         importance: formImportance,
         tags: tagsArray,
         pinned: formPinned
-      });
-    } else {
-      await createMemory({
+      })
+      : createMemory({
         title: formTitle.trim(),
         content: formContent.trim(),
         scope: formScope,
@@ -128,9 +139,8 @@ export default function MemoryPage({ setView, activeProjectId = null }) {
         tags: tagsArray,
         pinned: formPinned,
         source: "User"
-      });
-    }
-
+      })));
+    if (!ok) return;                  // the form stays open with what was typed
     setShowModal(false);
     loadMemoriesData();
   };
@@ -138,13 +148,13 @@ export default function MemoryPage({ setView, activeProjectId = null }) {
   const handleDelete = async (memoryId, e) => {
     if (e) e.stopPropagation();
     if (!window.confirm("Forget this memory permanently?")) return;
-    await deleteMemory(memoryId);
+    await attempt(() => deleteMemory(memoryId));
     loadMemoriesData();
   };
 
   const handleTogglePin = async (item, e) => {
     if (e) e.stopPropagation();
-    await updateMemory(item.id, { pinned: !item.pinned });
+    await attempt(() => updateMemory(item.id, { pinned: !item.pinned }));
     loadMemoriesData();
   };
 
@@ -156,11 +166,7 @@ export default function MemoryPage({ setView, activeProjectId = null }) {
   };
 
   const handleClearAll = async () => {
-    if (projectFilter !== "ALL") {
-      await clearProjectMemory(projectFilter);
-    } else {
-      await clearAllMemory();
-    }
+    await attempt(() => (projectFilter !== "ALL" ? clearProjectMemory(projectFilter) : clearAllMemory()));
     setShowClearConfirm(false);
     loadMemoriesData();
   };

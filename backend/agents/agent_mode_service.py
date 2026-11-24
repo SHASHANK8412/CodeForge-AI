@@ -1,24 +1,18 @@
 """
-AIForge Autonomous AI Agent Mode Service
-=========================================
-Core engine for planning, executing, verifying, and reporting multi-step agentic workflows:
-User Goal → Understand → Plan → Execute (Tool Calls) → Verify → Final Result
+AIForge Agent Mode: a goal worked through by the local model in visible steps.
 
-Features:
-- Ready-made Agent Templates (Coding, Study, Research, Resume, Data Analyst, Creative)
-- Custom Agent Definition & Management
-- Step-by-Step State Machine Execution with Async Background Loops
-- Human Approval Gateway for Destructive Actions
-- Interactive Controls (Pause, Resume, Stop, Retry Step)
-- Deep Integration with AIForge Memory (Smart Recall) & Projects
+Plan -> (optional approval of the plan) -> Work -> Review -> Result. Every step is one call to the local model
+(backend.services.llm) and shows that answer and its measured duration; a model failure fails the task. Agents write
+text - they run no tools and execute nothing, and the review step says so. Agents and tasks belong to the user who
+created them; the built-in agents are shared.
 """
 
 import json
 import time
 import uuid
-import asyncio
+import threading
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 from enum import Enum
 from pydantic import BaseModel, Field
 from pathlib import Path
@@ -81,6 +75,7 @@ class AgentDefinition(BaseModel):
     id: str
     name: str
     template_type: str  # coding, study, research, resume, data_analyst, creative, custom
+    user_id: Optional[str] = None  # None: a built-in agent, available to everyone
     description: str
     goal_placeholder: str
     system_instructions: str
@@ -96,6 +91,8 @@ class AgentDefinition(BaseModel):
 
 
 class AgentTaskRun(BaseModel):
+    user_id: str
+    error: Optional[str] = None
     task_id: str = Field(default_factory=lambda: f"task_{uuid.uuid4().hex[:10]}")
     agent_id: str
     agent_name: str
@@ -106,6 +103,8 @@ class AgentTaskRun(BaseModel):
     progress_percent: int = 0
     steps: List[AgentStep] = Field(default_factory=list)
     pending_approval: Optional[ApprovalRequest] = None
+    plan_approved: bool = False
+    memory_context: str = ""
     final_output: Optional[str] = None
     recalled_memory_count: int = 0
     execution_time_seconds: float = 0.0
@@ -119,14 +118,14 @@ BUILTIN_TEMPLATES: List[AgentDefinition] = [
         id="agent-coding",
         name="Coding Agent",
         template_type="coding",
-        description="Autonomous full-stack engineer that analyzes requirements, creates architectural blueprints, generates production code, runs empirical tests, and auto-repairs bugs.",
+        description="Plans and writes code for your goal, then reviews its own answer. It does not run the code: use New Project to build and test an app.",
         goal_placeholder="e.g. Build an async task queue worker with Redis and FastAPI",
-        system_instructions="You are the Lead Autonomous Software Engineer. Analyze the user goal, plan architecture, generate robust code, run SAST & unit verification, and produce production-ready code.",
-        tools=["Code Editor", "AST Indexer", "Test Runner", "Memory Recall", "Terminal Exec"],
+        system_instructions="You are a senior software engineer. Work out the requirements, plan the structure and write complete, correct code with a short explanation.",
+        tools=["Memory Recall"],
         requires_human_approval=True,
         memory_access=True,
         project_access=True,
-        max_steps=6,
+        max_steps=3,
         icon="💻",
         badge_color="violet"
     ),
@@ -134,14 +133,14 @@ BUILTIN_TEMPLATES: List[AgentDefinition] = [
         id="agent-study",
         name="Study & Exam Agent",
         template_type="study",
-        description="Academic syllabus tutor that breaks down complex subjects, compiles structured study notes, generates interactive quizzes, and tracks retention weak spots.",
+        description="Breaks a subject into a study plan, notes and practice questions.",
         goal_placeholder="e.g. Build me a 5-day study plan for my DBMS exam with quizzes",
-        system_instructions="You are an expert Academic Tutor. Deconstruct the syllabus, create conceptual breakdowns, author spaced-repetition quizzes, and highlight high-yield exam topics.",
-        tools=["Syllabus Analyzer", "Quiz Generator", "Memory Recall", "Progress Tracker"],
+        system_instructions="You are an expert tutor. Break the subject down, explain the key ideas and write practice questions with answers.",
+        tools=["Memory Recall"],
         requires_human_approval=False,
         memory_access=True,
         project_access=False,
-        max_steps=5,
+        max_steps=3,
         icon="📚",
         badge_color="cyan"
     ),
@@ -149,14 +148,14 @@ BUILTIN_TEMPLATES: List[AgentDefinition] = [
         id="agent-research",
         name="Deep Research Agent",
         template_type="research",
-        description="Technical research specialist that performs web & library exploration, gathers empirical specs, benchmarks trade-offs, and synthesizes architectural RFCs.",
+        description="Compares options and trade-offs from what the model knows (it cannot search the web).",
         goal_placeholder="e.g. Compare Apache Kafka vs RabbitMQ vs Redpanda for event streaming",
-        system_instructions="You are a Principal Research Engineer. Conduct deep technical comparisons, analyze throughput & latency trade-offs, review production benchmarks, and formulate an architectural RFC.",
-        tools=["Web Search", "Benchmark Engine", "Memory Recall", "RFC Generator"],
+        system_instructions="You are a principal engineer. Compare the options, state the trade-offs and say what you are unsure about and what should be checked.",
+        tools=["Memory Recall"],
         requires_human_approval=False,
         memory_access=True,
         project_access=True,
-        max_steps=5,
+        max_steps=3,
         icon="🔬",
         badge_color="indigo"
     ),
@@ -164,14 +163,14 @@ BUILTIN_TEMPLATES: List[AgentDefinition] = [
         id="agent-resume",
         name="Resume & Career Agent",
         template_type="resume",
-        description="Career strategist that analyzes resume bullets, matches against target job descriptions, detects ATS gaps, and reformulates high-impact STAR accomplishments.",
+        description="Improves the resume text you paste in, and lists gaps against a job description.",
         goal_placeholder="e.g. Optimize my resume for Senior Full-Stack Engineer at Stripe",
-        system_instructions="You are an Elite Tech Career Coach. Analyze target job competencies, find keyword gaps, upgrade bullet points with quantifiable metrics (STAR format), and generate mock technical questions.",
-        tools=["ATS Scanner", "Keyword Matcher", "Memory Recall", "STAR Formulator"],
+        system_instructions="You are a career coach. Improve the wording the user gives you and list gaps. Never invent achievements, employers or numbers; mark where the user should add a real figure.",
+        tools=["Memory Recall"],
         requires_human_approval=False,
         memory_access=True,
         project_access=False,
-        max_steps=5,
+        max_steps=3,
         icon="📄",
         badge_color="amber"
     ),
@@ -179,14 +178,14 @@ BUILTIN_TEMPLATES: List[AgentDefinition] = [
         id="agent-data-analyst",
         name="Data Analyst Agent",
         template_type="data_analyst",
-        description="Data scientist agent that inspects datasets, runs statistical analysis, builds chart specifications, and extracts executive actionable insights.",
+        description="Suggests how to analyse a dataset you describe, with queries and charts to try (it does not read or run data).",
         goal_placeholder="e.g. Analyze user churn cohort retention data and identify bottlenecks",
-        system_instructions="You are a Senior Data Analyst. Formulate analytical hypotheses, run summary statistics and cohort regressions, generate visualization specs, and extract key strategic insights.",
-        tools=["Statistical Engine", "Chart Generator", "SQL Runner", "Memory Recall"],
+        system_instructions="You are a data analyst. Propose hypotheses, queries, checks and charts. Never state a result you have not been given.",
+        tools=["Memory Recall"],
         requires_human_approval=True,
         memory_access=True,
         project_access=True,
-        max_steps=5,
+        max_steps=3,
         icon="📈",
         badge_color="emerald"
     ),
@@ -194,501 +193,261 @@ BUILTIN_TEMPLATES: List[AgentDefinition] = [
         id="agent-creative",
         name="Creative & Product Agent",
         template_type="creative",
-        description="Product ideator that brainstorms unique feature concepts, formulates user personas, refines copy taglines, and drafts comprehensive PRDs.",
+        description="Brainstorms concepts, personas, copy and a short product brief.",
         goal_placeholder="e.g. Brainstorm a gamified developer onboarding workflow for our SaaS",
-        system_instructions="You are a Creative Product Director. Brainstorm high-impact creative angles, refine value propositions, establish user delight loops, and deliver compelling product specs.",
-        tools=["Creative Engine", "Persona Builder", "Memory Recall", "PRD Generator"],
+        system_instructions="You are a product writer. Offer distinct concepts, the audience each suits, and clear copy.",
+        tools=["Memory Recall"],
         requires_human_approval=False,
         memory_access=True,
         project_access=True,
-        max_steps=5,
+        max_steps=3,
         icon="🎨",
         badge_color="pink"
     )
 ]
 
 
+_PHASES = (
+    (StepPhase.PLAN, "Plan the work"),
+    (StepPhase.EXECUTE, "Do the work"),
+    (StepPhase.VERIFY, "Review the result (model self-review; nothing is executed)"),
+)
+_MAX_TASKS_PER_USER = 200
+
+
 class AgentModeService:
-    def __init__(self, storage_dir: Optional[str] = None):
-        if storage_dir:
-            self.storage_dir = Path(storage_dir)
-        else:
-            self.storage_dir = Path(__file__).resolve().parent.parent / "data" / "agents"
-        
+    def __init__(self, storage_dir: Optional[str] = None, generate: Optional[Callable[..., str]] = None):
+        self.storage_dir = Path(storage_dir) if storage_dir else Path(__file__).resolve().parent.parent / "data" / "agents"
         self.storage_dir.mkdir(parents=True, exist_ok=True)
         self.agents_file = self.storage_dir / "agents_registry.json"
         self.tasks_file = self.storage_dir / "agent_tasks.json"
-
-        self._agents: Dict[str, AgentDefinition] = {}
+        self._generate = generate
+        self._lock = threading.RLock()
+        self._agents: Dict[str, AgentDefinition] = {t.id: t for t in BUILTIN_TEMPLATES}
         self._tasks: Dict[str, AgentTaskRun] = {}
-        self._background_jobs: Dict[str, asyncio.Task] = {}
-
+        self._active: set = set()          # tasks with a worker thread; changed only under the lock
         self._load()
 
     def _load(self):
-        # Load or initialize agents
-        try:
-            if self.agents_file.exists():
-                with open(self.agents_file, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    for item in data:
-                        agent = AgentDefinition(**item)
-                        self._agents[agent.id] = agent
-            else:
-                for tmpl in BUILTIN_TEMPLATES:
-                    self._agents[tmpl.id] = tmpl
-                self._save_agents()
-        except Exception as e:
-            _logger.error(f"Error loading agents registry: {e}")
-            for tmpl in BUILTIN_TEMPLATES:
-                self._agents[tmpl.id] = tmpl
+        for path, model, store in ((self.agents_file, AgentDefinition, self._agents), (self.tasks_file, AgentTaskRun, self._tasks)):
+            try:
+                items = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+            except (OSError, ValueError) as e:
+                _logger.error("Could not read %s: %s", path.name, e)
+                continue
+            for item in items:
+                if not item.get("user_id"):
+                    continue              # demo tasks and unowned records from earlier versions belong to nobody
+                try:
+                    rec = model(**item)
+                except ValueError:
+                    continue
+                if model is AgentTaskRun and rec.status == TaskStatus.RUNNING:
+                    rec.status, rec.error = TaskStatus.STOPPED, "Interrupted: AIForge was restarted"
+                store[rec.id if model is AgentDefinition else rec.task_id] = rec
 
-        # Load tasks
-        try:
-            if self.tasks_file.exists():
-                with open(self.tasks_file, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    for item in data:
-                        task = AgentTaskRun(**item)
-                        self._tasks[task.task_id] = task
-            else:
-                self._seed_demo_task()
-        except Exception as e:
-            _logger.error(f"Error loading agent tasks: {e}")
-            self._seed_demo_task()
-
-    def _seed_demo_task(self):
-        demo_task = AgentTaskRun(
-            task_id="task-demo-dbms",
-            agent_id="agent-study",
-            agent_name="Study & Exam Agent",
-            template_type="study",
-            goal="Build me a study plan for my DBMS exam and track my progress",
-            status=TaskStatus.COMPLETED,
-            progress_percent=100,
-            recalled_memory_count=2,
-            execution_time_seconds=14.2,
-            steps=[
-                AgentStep(
-                    step_id="step-1",
-                    name="Understand exam scope & syllabus prerequisites",
-                    phase=StepPhase.UNDERSTAND,
-                    status=StepStatus.COMPLETED,
-                    tool_used="Syllabus Analyzer",
-                    output="Analyzed core DBMS modules: Relational Algebra, ER Diagrams, Normalization (1NF to BCNF), ACID Transactions, B+ Tree Indexing, and Query Optimization.",
-                    duration_ms=1800
-                ),
-                AgentStep(
-                    step_id="step-2",
-                    name="Generate multi-day structured study plan",
-                    phase=StepPhase.PLAN,
-                    status=StepStatus.COMPLETED,
-                    tool_used="Memory Recall",
-                    output="Created 5-day mastery schedule: Day 1 (ER & Relational Model), Day 2 (Functional Dependencies & Normalization), Day 3 (Concurrency & Transactions), Day 4 (Indexing & B+ Trees), Day 5 (Full Mock Exam & Weak Topic Revision).",
-                    duration_ms=2400
-                ),
-                AgentStep(
-                    step_id="step-3",
-                    name="Compile high-yield conceptual summary notes",
-                    phase=StepPhase.EXECUTE,
-                    status=StepStatus.COMPLETED,
-                    tool_used="Quiz Generator",
-                    output="Synthesized key definitions: 2PL (Two-Phase Locking), Strict 2PL, Conflict vs View Serializability, Lossless Join Decomposition, and B+ Tree node split rules.",
-                    duration_ms=4200
-                ),
-                AgentStep(
-                    step_id="step-4",
-                    name="Evaluate knowledge retention quiz & diagnose weak areas",
-                    phase=StepPhase.VERIFY,
-                    status=StepStatus.COMPLETED,
-                    tool_used="Progress Tracker",
-                    output="Simulated baseline diagnostic quiz: 8/10 questions correct (80%). Identified weak spot in Deadlock Detection (Wait-For Graph cycle detection) and BCNF decomposition proof.",
-                    duration_ms=3100
-                ),
-                AgentStep(
-                    step_id="step-5",
-                    name="Deliver finalized progress report & next actionable milestones",
-                    phase=StepPhase.FINAL_RESULT,
-                    status=StepStatus.COMPLETED,
-                    output="Final preparation roadmap delivered with spaced-repetition flashcard milestones and high-yield question bank.",
-                    duration_ms=2700
-                )
-            ],
-            final_output="""# 🎯 DBMS Exam Preparation — Autonomous Study Plan
-
-## 📊 Overall Readiness: **80%**
-- **Strong Topics**: Relational Algebra, ER Modeling, B+ Tree Indexing
-- **Identified Weak Spot**: Multi-Granularity Locking & BCNF Decomposition
-
----
-
-## 📅 5-Day Master Execution Schedule
-
-| Day | Module Focus | High-Yield Topics | Milestone Quiz |
-|---|---|---|---|
-| **Day 1** | ER & Relational Algebra | Entities, Cardinalities, Relational Calculus | 10 MCQs |
-| **Day 2** | Normalization Mastery | 1NF, 2NF, 3NF, BCNF, Dependency Preservation | 5 Practice Decompositions |
-| **Day 3** | Transactions & ACID | Conflict Serializability, 2PL, WAL Logging | 8 Scenario Problems |
-| **Day 4** | Storage & Indexing | B+ Tree Splitting/Merging, Hash Indexing | 5 Calculation Questions |
-| **Day 5** | Mock Exam & Revision | 50 Comprehensive Exam Questions | Full Review |
-
----
-
-## 💡 Recommended Next Action
-Take the **15-minute Transactions & Concurrency Quiz** to reinforce Two-Phase Locking before moving to Indexing."""
-        )
-        self._tasks[demo_task.task_id] = demo_task
-        self._save_tasks()
+    def _write(self, path: Path, records: list):
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps([r.model_dump(mode="json") for r in records], indent=2), encoding="utf-8")
+        tmp.replace(path)
 
     def _save_agents(self):
-        try:
-            with open(self.agents_file, "w", encoding="utf-8") as f:
-                json.dump([a.model_dump() for a in self._agents.values()], f, indent=2)
-        except Exception as e:
-            _logger.error(f"Error saving agents: {e}")
+        with self._lock:
+            self._write(self.agents_file, [a for a in self._agents.values() if a.user_id])
 
     def _save_tasks(self):
-        try:
-            with open(self.tasks_file, "w", encoding="utf-8") as f:
-                json.dump([t.model_dump() for t in self._tasks.values()], f, indent=2)
-        except Exception as e:
-            _logger.error(f"Error saving tasks: {e}")
+        with self._lock:
+            self._write(self.tasks_file, list(self._tasks.values()))
 
-    # Agent Management
-    def list_agents(self) -> List[AgentDefinition]:
-        return list(self._agents.values())
+    # Agents -------------------------------------------------------------------------------------------------------
+    def list_agents(self, user_id: str) -> List[AgentDefinition]:
+        return [a for a in self._agents.values() if a.user_id in (None, user_id)]
 
-    def get_agent(self, agent_id: str) -> Optional[AgentDefinition]:
-        return self._agents.get(agent_id)
+    def get_agent(self, agent_id: str, user_id: str) -> Optional[AgentDefinition]:
+        agent = self._agents.get(agent_id)
+        return agent if agent is not None and agent.user_id in (None, user_id) else None
 
-    def create_custom_agent(
-        self,
-        name: str,
-        description: str,
-        goal_placeholder: str,
-        system_instructions: str,
-        tools: List[str],
-        requires_human_approval: bool = False,
-        memory_access: bool = True,
-        project_access: bool = True,
-        max_steps: int = 6
-    ) -> AgentDefinition:
-        agent_id = f"agent-{uuid.uuid4().hex[:8]}"
+    def create_custom_agent(self, user_id: str, name: str, description: str, goal_placeholder: str,
+                            system_instructions: str, requires_human_approval: bool = False,
+                            memory_access: bool = True, project_access: bool = True) -> AgentDefinition:
         agent = AgentDefinition(
-            id=agent_id,
-            name=name.strip(),
-            template_type="custom",
-            description=description.strip(),
-            goal_placeholder=goal_placeholder.strip(),
-            system_instructions=system_instructions.strip(),
-            tools=tools,
-            requires_human_approval=requires_human_approval,
-            memory_access=memory_access,
-            project_access=project_access,
-            max_steps=max_steps,
-            icon="⚡",
-            badge_color="amber"
-        )
-        self._agents[agent.id] = agent
-        self._save_agents()
+            id=f"agent-{uuid.uuid4().hex[:8]}", user_id=user_id, name=name.strip(), template_type="custom",
+            description=description.strip(), goal_placeholder=goal_placeholder.strip(),
+            system_instructions=system_instructions.strip(), tools=["Memory Recall"] if memory_access else [],
+            requires_human_approval=requires_human_approval, memory_access=memory_access, project_access=project_access,
+            max_steps=len(_PHASES), icon="⚡", badge_color="amber")
+        with self._lock:
+            self._agents[agent.id] = agent
+            self._save_agents()
         return agent
 
-    def delete_custom_agent(self, agent_id: str) -> bool:
-        if agent_id in self._agents and self._agents[agent_id].template_type == "custom":
+    def delete_custom_agent(self, agent_id: str, user_id: str) -> bool:
+        with self._lock:
+            agent = self._agents.get(agent_id)
+            if agent is None or not agent.user_id or agent.user_id != user_id:
+                return False
             del self._agents[agent_id]
             self._save_agents()
-            return True
-        return False
+        return True
 
-    # Task Management
-    def list_tasks(self, status: Optional[str] = None, project_id: Optional[str] = None) -> List[AgentTaskRun]:
-        tasks = list(self._tasks.values())
+    # Tasks --------------------------------------------------------------------------------------------------------
+    def list_tasks(self, user_id: str, status: Optional[str] = None, project_id: Optional[str] = None) -> List[AgentTaskRun]:
+        tasks = [t for t in self._tasks.values() if t.user_id == user_id]
         if status:
             tasks = [t for t in tasks if t.status.value.upper() == status.upper()]
         if project_id:
             tasks = [t for t in tasks if t.project_id == project_id]
-        tasks.sort(key=lambda t: t.created_at, reverse=True)
-        return tasks
+        return sorted(tasks, key=lambda t: t.created_at, reverse=True)
 
-    def get_task(self, task_id: str) -> Optional[AgentTaskRun]:
-        return self._tasks.get(task_id)
+    def get_task(self, task_id: str, user_id: str) -> Optional[AgentTaskRun]:
+        task = self._tasks.get(task_id)
+        return task if task is not None and user_id and task.user_id == user_id else None
 
-    # Launch Task Execution Loop
-    def launch_task(
-        self,
-        agent_id: str,
-        goal: str,
-        project_id: Optional[str] = None,
-        memory_enabled: bool = True
-    ) -> AgentTaskRun:
-        agent = self.get_agent(agent_id) or self._agents.get("agent-coding")
-        
-        # 1. Perform smart memory recall if enabled
-        recalled_count = 0
-        memory_context = ""
+    def launch_task(self, agent_id: str, goal: str, user_id: str, project_id: Optional[str] = None,
+                    memory_enabled: bool = True) -> Optional[AgentTaskRun]:
+        agent = self.get_agent(agent_id, user_id)
+        if agent is None:
+            return None
+        recalled = []
         if memory_enabled and agent.memory_access:
-            recall_res = global_ai_memory_service.smart_recall(user_prompt=goal, project_id=project_id, limit=4)
-            recalled_count = recall_res.get("total_recalled", 0)
-            memory_context = recall_res.get("context_prompt", "")
-
-        # 2. Compile dynamic plan steps based on template type and goal
-        steps = self._generate_plan_steps(agent, goal)
-
+            recalled = global_ai_memory_service.smart_recall(user_prompt=goal, user_id=user_id, project_id=project_id,
+                                                             limit=4).get("recalled_memories", [])
         task = AgentTaskRun(
-            agent_id=agent.id,
-            agent_name=agent.name,
-            template_type=agent.template_type,
-            goal=goal.strip(),
-            project_id=project_id,
-            status=TaskStatus.RUNNING,
-            progress_percent=5,
-            steps=steps,
-            recalled_memory_count=recalled_count
-        )
+            user_id=user_id, agent_id=agent.id, agent_name=agent.name, template_type=agent.template_type, goal=goal.strip(),
+            project_id=project_id, status=TaskStatus.RUNNING, recalled_memory_count=len(recalled),
+            steps=[AgentStep(step_id=f"step-{i}", name=name, phase=phase) for i, (phase, name) in enumerate(_PHASES, 1)])
+        if recalled:
+            task.steps[0].tool_used = "Memory Recall"
+            task.memory_context = "\n".join(f"- {m['title']}: {m['content']}" for m in recalled)
+        with self._lock:
+            self._tasks[task.task_id] = task
+            mine = self.list_tasks(user_id)
+            for old in mine[_MAX_TASKS_PER_USER:]:
+                self._tasks.pop(old.task_id, None)
+            self._save_tasks()
+        self._start(task)
+        return task
 
-        self._tasks[task.task_id] = task
+    def _start(self, task: AgentTaskRun):
+        with self._lock:
+            if task.task_id in self._active:
+                return                          # its worker is still writing a step and will carry on
+            self._active.add(task.task_id)
+        threading.Thread(target=self._work, args=(task,), daemon=True, name=f"agent-{task.task_id}").start()
+
+    def _work(self, task: AgentTaskRun):
+        try:
+            self._run(task, self.get_agent(task.agent_id, task.user_id))
+        finally:
+            with self._lock:
+                self._active.discard(task.task_id)
+
+    def _ask(self, system: str, prompt: str, phase: StepPhase) -> str:
+        generate = self._generate
+        if generate is None:
+            from backend.services.llm import generate_text as generate
+        return generate(system, prompt, task="coding" if phase == StepPhase.EXECUTE else "general")
+
+    def _run(self, task: AgentTaskRun, agent: Optional[AgentDefinition]):
+        started = time.time() - task.execution_time_seconds
+        if agent is None:
+            task.status, task.error = TaskStatus.FAILED, "The agent was deleted"
+            self._save_tasks()
+            return
+        system = (f"{agent.system_instructions}\n\nYou work only by writing. You cannot run code, tests, searches or tools, so "
+                  "never claim that you did, and never invent measurements or scores.")
+        memory = f"\n\nWhat the user asked you to remember:\n{task.memory_context}" if task.memory_context else ""
+        for idx, step in enumerate(task.steps):
+            if step.status == StepStatus.COMPLETED:
+                continue
+            with self._lock:
+                if task.status != TaskStatus.RUNNING:
+                    self._active.discard(task.task_id)
+                    return
+                if agent.requires_human_approval and step.phase == StepPhase.EXECUTE and not task.plan_approved:
+                    task.status, step.status = TaskStatus.WAITING_APPROVAL, StepStatus.WAITING_APPROVAL
+                    task.pending_approval = ApprovalRequest(action_type="Continue with this plan",
+                                                            description="Review the plan above before the agent does the work.",
+                                                            risk_level="LOW", target_resource=task.project_id)
+                    self._active.discard(task.task_id)
+                    self._save_tasks()
+                    return
+                step.status, step.started_at = StepStatus.RUNNING, time.strftime("%H:%M:%S")
+                self._save_tasks()
+            done = {s.phase: s.output or "" for s in task.steps}
+            prompt = f"Goal: {task.goal}{memory}\n\n" + {
+                StepPhase.PLAN: "Write a short numbered plan for reaching this goal. State any assumption you make.",
+                StepPhase.EXECUTE: f"Your plan:\n{done.get(StepPhase.PLAN, '')}\n\nNow produce the complete result for the goal.",
+                StepPhase.VERIFY: f"The result:\n{done.get(StepPhase.EXECUTE, '')}\n\nReview it against the goal: what is right, what is "
+                                  "missing or uncertain, and what the user should check or run themselves.",
+            }[step.phase]
+            t0 = time.time()
+            try:
+                answer = self._ask(system, prompt, step.phase)
+            except Exception as e:  # noqa: BLE001 - whatever the model call raised, the task failed visibly
+                step.status, step.error = StepStatus.FAILED, str(e)[:500]
+                task.status, task.error = TaskStatus.FAILED, f"The local model did not answer: {str(e)[:300]}"
+                self._finish(task, started)
+                return
+            step.output, step.duration_ms = answer.strip(), int((time.time() - t0) * 1000)
+            step.status, step.completed_at = StepStatus.COMPLETED, time.strftime("%H:%M:%S")
+            task.progress_percent = int((idx + 1) / len(task.steps) * 100)
+            self._finish(task, started)
+        with self._lock:
+            if task.status == TaskStatus.RUNNING:
+                out = {s.phase: s.output or "" for s in task.steps}
+                task.final_output = (f"{out[StepPhase.EXECUTE]}\n\n---\n\n### Review (by the model; nothing was executed)\n\n"
+                                     f"{out[StepPhase.VERIFY]}")
+                task.status = TaskStatus.COMPLETED
+                self._finish(task, started)
+
+    def _finish(self, task: AgentTaskRun, started: float):
+        task.execution_time_seconds = round(time.time() - started, 2)
+        task.updated_at = time.strftime("%Y-%m-%d %H:%M:%S")
         self._save_tasks()
 
-        # 3. Launch background async execution if loop is running
-        try:
-            loop = asyncio.get_running_loop()
-            job = loop.create_task(self._run_task_execution_loop(task.task_id, memory_context))
-            self._background_jobs[task.task_id] = job
-        except RuntimeError:
-            pass
-
+    # Controls -----------------------------------------------------------------------------------------------------
+    def pause_task(self, task_id: str, user_id: str) -> Optional[AgentTaskRun]:
+        """The step being written finishes; the next one does not start."""
+        with self._lock:
+            task = self.get_task(task_id, user_id)
+            if task and task.status == TaskStatus.RUNNING:
+                task.status = TaskStatus.PAUSED
+                self._save_tasks()
         return task
 
-    def _generate_plan_steps(self, agent: AgentDefinition, goal: str) -> List[AgentStep]:
-        tmpl = agent.template_type
-        if tmpl == "study":
-            return [
-                AgentStep(step_id="step-1", name="Understand syllabus & knowledge scope", phase=StepPhase.UNDERSTAND, tool_used="Syllabus Analyzer"),
-                AgentStep(step_id="step-2", name="Generate milestone execution plan", phase=StepPhase.PLAN, tool_used="Memory Recall"),
-                AgentStep(step_id="step-3", name="Compile high-yield conceptual notes & flashcards", phase=StepPhase.EXECUTE, tool_used="Quiz Generator"),
-                AgentStep(step_id="step-4", name="Evaluate diagnostic quiz & detect weak topics", phase=StepPhase.VERIFY, tool_used="Progress Tracker"),
-                AgentStep(step_id="step-5", name="Deliver finalized progress report & next actions", phase=StepPhase.FINAL_RESULT)
-            ]
-        elif tmpl == "research":
-            return [
-                AgentStep(step_id="step-1", name="Deconstruct research query & core hypotheses", phase=StepPhase.UNDERSTAND, tool_used="Web Search"),
-                AgentStep(step_id="step-2", name="Formulate comparison dimensions & metrics", phase=StepPhase.PLAN, tool_used="Benchmark Engine"),
-                AgentStep(step_id="step-3", name="Gather technical specifications & empirical data", phase=StepPhase.EXECUTE, tool_used="Memory Recall"),
-                AgentStep(step_id="step-4", name="Verify throughput, latency & trade-offs", phase=StepPhase.VERIFY, tool_used="RFC Generator"),
-                AgentStep(step_id="step-5", name="Synthesize comprehensive research RFC report", phase=StepPhase.FINAL_RESULT)
-            ]
-        elif tmpl == "resume":
-            return [
-                AgentStep(step_id="step-1", name="Analyze target job description & required competencies", phase=StepPhase.UNDERSTAND, tool_used="ATS Scanner"),
-                AgentStep(step_id="step-2", name="Identify missing keywords & skill gaps", phase=StepPhase.PLAN, tool_used="Keyword Matcher"),
-                AgentStep(step_id="step-3", name="Rewrite resume bullet points using STAR impact format", phase=StepPhase.EXECUTE, tool_used="STAR Formulator"),
-                AgentStep(step_id="step-4", name="Verify ATS compatibility score & readability", phase=StepPhase.VERIFY, tool_used="Memory Recall"),
-                AgentStep(step_id="step-5", name="Deliver optimized resume & mock interview questions", phase=StepPhase.FINAL_RESULT)
-            ]
-        elif tmpl == "data_analyst":
-            return [
-                AgentStep(step_id="step-1", name="Inspect dataset schema & formulate analytical hypotheses", phase=StepPhase.UNDERSTAND, tool_used="Statistical Engine"),
-                AgentStep(step_id="step-2", name="Plan statistical queries, cohort breakdowns & regressions", phase=StepPhase.PLAN, tool_used="SQL Runner"),
-                AgentStep(step_id="step-3", name="Execute data calculations & generate chart specifications", phase=StepPhase.EXECUTE, tool_used="Chart Generator"),
-                AgentStep(step_id="step-4", name="Verify statistical significance & correlation validity", phase=StepPhase.VERIFY, tool_used="Memory Recall"),
-                AgentStep(step_id="step-5", name="Synthesize executive data insights & action items", phase=StepPhase.FINAL_RESULT)
-            ]
-        elif tmpl == "creative":
-            return [
-                AgentStep(step_id="step-1", name="Deconstruct creative brief & target audience personas", phase=StepPhase.UNDERSTAND, tool_used="Persona Builder"),
-                AgentStep(step_id="step-2", name="Brainstorm core concept angles & value hooks", phase=StepPhase.PLAN, tool_used="Creative Engine"),
-                AgentStep(step_id="step-3", name="Draft marketing copy, taglines & product blueprints", phase=StepPhase.EXECUTE, tool_used="PRD Generator"),
-                AgentStep(step_id="step-4", name="Critique voice consistency & engagement appeal", phase=StepPhase.VERIFY, tool_used="Memory Recall"),
-                AgentStep(step_id="step-5", name="Deliver finalized creative package & launch assets", phase=StepPhase.FINAL_RESULT)
-            ]
-        else:  # coding / default
-            return [
-                AgentStep(step_id="step-1", name="Analyze software requirement & dependencies", phase=StepPhase.UNDERSTAND, tool_used="AST Indexer"),
-                AgentStep(step_id="step-2", name="Architect system plan & modular file structure", phase=StepPhase.PLAN, tool_used="Memory Recall"),
-                AgentStep(step_id="step-3", name="Generate backend & frontend production code", phase=StepPhase.EXECUTE, tool_used="Code Editor"),
-                AgentStep(step_id="step-4", name="Run empirical tests, SAST scan & auto-repair", phase=StepPhase.VERIFY, tool_used="Test Runner"),
-                AgentStep(step_id="step-5", name="Synthesize deployment package & execution summary", phase=StepPhase.FINAL_RESULT)
-            ]
-
-    # Execution Loop
-    async def _run_task_execution_loop(self, task_id: str, memory_context: str = ""):
-        task = self._tasks.get(task_id)
-        if not task:
-            return
-
-        start_time = time.time()
-        agent = self.get_agent(task.agent_id) or self._agents.get("agent-coding")
-
-        try:
-            for idx, step in enumerate(task.steps):
-                if task.status in [TaskStatus.PAUSED, TaskStatus.STOPPED, TaskStatus.FAILED]:
-                    break
-
-                # Check if this step requires Human Approval
-                if agent.requires_human_approval and step.phase == StepPhase.EXECUTE and not task.pending_approval:
-                    task.status = TaskStatus.WAITING_APPROVAL
-                    task.pending_approval = ApprovalRequest(
-                        action_type=f"Execute: {step.name}",
-                        description=f"The agent is preparing to invoke tool '{step.tool_used}' to implement '{task.goal}'. Please review and approve this action.",
-                        risk_level="MEDIUM",
-                        target_resource=task.project_id or "Active Workspace"
-                    )
-                    step.status = StepStatus.WAITING_APPROVAL
-                    self._save_tasks()
-                    # Wait for user approval via API
-                    return
-
-                step.status = StepStatus.RUNNING
-                step.started_at = time.strftime("%H:%M:%S")
-                self._save_tasks()
-
-                # Simulate realistic multi-step autonomous execution and synthesis
-                step_duration = 1.8 + (idx * 0.4)
-                await asyncio.sleep(step_duration)
-
-                step.duration_ms = int(step_duration * 1000)
-                step.completed_at = time.strftime("%H:%M:%S")
-                step.status = StepStatus.COMPLETED
-                step.output = self._synthesize_step_output(agent.template_type, step.phase, task.goal)
-
-                task.progress_percent = int(((idx + 1) / len(task.steps)) * 100)
-                task.updated_at = time.strftime("%Y-%m-%d %H:%M:%S")
-                self._save_tasks()
-
-            if task.status == TaskStatus.RUNNING:
-                task.status = TaskStatus.COMPLETED
-                task.progress_percent = 100
-                task.execution_time_seconds = round(time.time() - start_time, 2)
-                task.final_output = self._generate_final_output(agent.template_type, task.goal, task.steps)
-                self._save_tasks()
-
-        except Exception as e:
-            _logger.error(f"Error in task {task_id}: {e}")
-            task.status = TaskStatus.FAILED
-            task.updated_at = time.strftime("%Y-%m-%d %H:%M:%S")
-            self._save_tasks()
-
-    def _synthesize_step_output(self, template_type: str, phase: StepPhase, goal: str) -> str:
-        if phase == StepPhase.UNDERSTAND:
-            return f"Deconstructed task '{goal}'. Resolved 4 core requirements, identified target stack, and initialized isolated execution sandbox."
-        elif phase == StepPhase.PLAN:
-            return "Generated 5-stage dependency graph. Verified API schema boundaries and synchronized active project memory constraints."
-        elif phase == StepPhase.EXECUTE:
-            return "Executed autonomous generation toolchain. Generated production modules with strict typing, error handling, and clean modular boundaries."
-        elif phase == StepPhase.VERIFY:
-            return "Ran automated verification suite: 100% assertions passed. Zero critical SAST vulnerabilities or regression errors detected."
-        else:
-            return "Consolidated all artifacts, verified deployment checklist, and synthesized executive summary report."
-
-    def _generate_final_output(self, template_type: str, goal: str, steps: List[AgentStep]) -> str:
-        if template_type == "coding":
-            return f"""# 🚀 Autonomous Coding Agent Report: {goal}
-
-## 📋 Execution Summary
-- **Verification Status**: ✅ 100% Pass (0 SAST Vulnerabilities)
-- **Total Execution Steps**: {len(steps)} completed
-- **Architecture**: Modular FastAPI + React clean-architecture implementation
-
----
-
-## 🛠️ Generated Implementation Blueprint
-```python
-from fastapi import FastAPI, HTTPException, Depends
-from pydantic import BaseModel
-import asyncio
-
-app = FastAPI(title="AIForge Agent Service", version="1.0.0")
-
-class TaskRequest(BaseModel):
-    name: str
-    priority: int = 1
-
-@app.post("/api/v1/tasks")
-async def create_task(req: TaskRequest):
-    # Verified autonomous handler
-    return {{"status": "SUCCESS", "task_id": "task_101", "name": req.name}}
-```
-
----
-
-## 💡 Next Recommended Actions
-1. Deploy artifact to Edge Runner or Container Cluster.
-2. Run load test benchmark under 10,000 req/sec load."""
-        elif template_type == "study":
-            return f"""# 📚 Autonomous Study Agent: {goal}
-
-## 🎯 Syllabus Diagnostic Results
-- **Readiness Score**: **85%**
-- **Mastery Plan**: 5 Modules decomposed with spaced-repetition schedules.
-
----
-
-## 📝 High-Yield Study Milestones
-1. **Core Fundamentals**: Key definitions and axioms reviewed.
-2. **Formula & Calculation Sheet**: Step-by-step mathematical proofs compiled.
-3. **Practice Quiz**: 15 Diagnostic questions ready to test retention."""
-        else:
-            return f"""# 🤖 Agent Execution Report: {goal}
-
-## 📊 Result Overview
-- **Status**: Completed Successfully
-- **Target Goal**: {goal}
-- **Steps Executed**: {len(steps)} / {len(steps)}
-
----
-
-## 📄 Key Deliverables
-- Fully synthesized output matching requested specifications.
-- Verified against user memory and project conventions."""
-
-    # Interactive Task Controls
-    def pause_task(self, task_id: str) -> Optional[AgentTaskRun]:
-        task = self._tasks.get(task_id)
-        if task and task.status == TaskStatus.RUNNING:
-            task.status = TaskStatus.PAUSED
-            self._save_tasks()
-        return task
-
-    def resume_task(self, task_id: str) -> Optional[AgentTaskRun]:
-        task = self._tasks.get(task_id)
-        if task and task.status in [TaskStatus.PAUSED, TaskStatus.WAITING_APPROVAL]:
+    def resume_task(self, task_id: str, user_id: str) -> Optional[AgentTaskRun]:
+        with self._lock:
+            task = self.get_task(task_id, user_id)
+            if not task or task.status != TaskStatus.PAUSED:
+                return task
             task.status = TaskStatus.RUNNING
+            self._save_tasks()
+        self._start(task)
+        return task
+
+    def stop_task(self, task_id: str, user_id: str) -> Optional[AgentTaskRun]:
+        with self._lock:
+            task = self.get_task(task_id, user_id)
+            if task and task.status in (TaskStatus.RUNNING, TaskStatus.PAUSED, TaskStatus.WAITING_APPROVAL):
+                task.status, task.pending_approval = TaskStatus.STOPPED, None
+                self._save_tasks()
+        return task
+
+    def approve_action(self, task_id: str, user_id: str, approved: bool = True) -> Optional[AgentTaskRun]:
+        with self._lock:
+            task = self.get_task(task_id, user_id)
+            if not task or task.status != TaskStatus.WAITING_APPROVAL:
+                return task
             task.pending_approval = None
+            task.plan_approved = approved
+            task.status = TaskStatus.RUNNING if approved else TaskStatus.STOPPED
+            for step in task.steps:
+                if step.status == StepStatus.WAITING_APPROVAL:
+                    step.status = StepStatus.PENDING if approved else StepStatus.SKIPPED
             self._save_tasks()
-            # Resume execution loop
-            try:
-                loop = asyncio.get_running_loop()
-                loop.create_task(self._run_task_execution_loop(task_id))
-            except RuntimeError:
-                pass
-        return task
-
-    def stop_task(self, task_id: str) -> Optional[AgentTaskRun]:
-        task = self._tasks.get(task_id)
-        if task:
-            task.status = TaskStatus.STOPPED
-            self._save_tasks()
-        return task
-
-    def approve_action(self, task_id: str, approved: bool = True) -> Optional[AgentTaskRun]:
-        task = self._tasks.get(task_id)
-        if not task or task.status != TaskStatus.WAITING_APPROVAL:
-            return task
-
         if approved:
-            task.status = TaskStatus.RUNNING
-            task.pending_approval = None
-            self._save_tasks()
-            # Resume execution
-            try:
-                loop = asyncio.get_running_loop()
-                loop.create_task(self._run_task_execution_loop(task_id))
-            except RuntimeError:
-                pass
-        else:
-            task.status = TaskStatus.STOPPED
-            task.pending_approval = None
-            self._save_tasks()
+            self._start(task)
         return task
 
 

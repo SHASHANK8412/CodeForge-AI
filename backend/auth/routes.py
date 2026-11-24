@@ -2,16 +2,16 @@ from fastapi import APIRouter, HTTPException, Response, Depends, status
 from backend.auth.schemas import (
     UserRegisterRequest,
     UserLoginRequest,
+    ChangePasswordRequest,
     ForgotPasswordRequest,
+    ProfileUpdateRequest,
     ResetPasswordRequest,
-    ApiKeyCreateRequest
 )
 from backend.auth.service import (
-    register_user,
     authenticate_user,
-    create_user_api_key,
-    get_user_api_keys,
-    revoke_user_api_key
+    register_user,
+    rename_user,
+    set_password,
 )
 from backend.auth.security import create_access_token
 from backend.auth.dependencies import get_current_user
@@ -83,41 +83,38 @@ def me_endpoint(current_user: dict = Depends(get_current_user)):
         "id": current_user["id"],
         "name": current_user["name"],
         "email": current_user["email"],
-        "created_at": current_user.get("created_at", "2026-08-09T12:00:00Z")
+        "created_at": current_user.get("created_at")
     }
+
+
+@router.put("/me")
+def update_me_endpoint(req: ProfileUpdateRequest, current_user: dict = Depends(get_current_user)):
+    """Changes the signed-in user's name."""
+    if not req.name.strip() or not rename_user(current_user["id"], req.name):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="The name could not be saved.")
+    return {"id": current_user["id"], "name": req.name.strip(), "email": current_user["email"]}
+
+
+@router.post("/change-password")
+def change_password_endpoint(req: ChangePasswordRequest, current_user: dict = Depends(get_current_user)):
+    """Changes the signed-in user's password; the current one must be given."""
+    if not authenticate_user(current_user["email"], req.current_password):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="The current password is not correct.")
+    set_password(current_user["email"], req.new_password)
+    return {"success": True}
+
+
+RESET_HELP = ("AIForge does not send email. To set a new password, run this on the computer AIForge runs on: "
+              "python -m backend.auth.reset_password your-email")
 
 
 @router.post("/forgot-password")
 def forgot_password_endpoint(req: ForgotPasswordRequest):
-    """Password reset request endpoint."""
-    return {
-        "message": "If an account exists for this email, you will receive further instructions."
-    }
+    """How to reset a password (the same answer for every address: it does not reveal which accounts exist)."""
+    return {"message": RESET_HELP}
 
 
 @router.post("/reset-password")
 def reset_password_endpoint(req: ResetPasswordRequest):
-    """Password reset endpoint."""
-    return {
-        "message": "Password updated successfully. You may now sign in."
-    }
-
-
-@router.get("/api-keys")
-def list_api_keys_endpoint(current_user: dict = Depends(get_current_user)):
-    """Returns active API keys for user."""
-    return {"api_keys": get_user_api_keys(current_user["id"])}
-
-
-@router.post("/api-keys")
-def create_api_key_endpoint(req: ApiKeyCreateRequest, current_user: dict = Depends(get_current_user)):
-    """Creates a new API key for current user."""
-    key_record = create_user_api_key(current_user["id"], req.name)
-    return key_record
-
-
-@router.delete("/api-keys/{key_id}")
-def revoke_api_key_endpoint(key_id: str, current_user: dict = Depends(get_current_user)):
-    """Revokes an API key."""
-    success = revoke_user_api_key(current_user["id"], key_id)
-    return {"success": success}
+    """Resetting over the API is not implemented: there is no emailed token to verify. (It used to answer "updated".)"""
+    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail=RESET_HELP)

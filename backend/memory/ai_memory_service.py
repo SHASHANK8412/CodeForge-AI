@@ -46,7 +46,7 @@ class MemoryImportance(str, Enum):
 
 class AIMemoryItem(BaseModel):
     id: str = Field(default_factory=lambda: f"mem_{uuid.uuid4().hex[:10]}")
-    user_id: str = "default_user"
+    user_id: str
     scope: MemoryScope = MemoryScope.PERSONAL
     project_id: Optional[str] = None  # None for Personal, string for Project-specific
     category: MemoryCategory = MemoryCategory.PREFERENCES
@@ -62,76 +62,8 @@ class AIMemoryItem(BaseModel):
     usage_count: int = 0
 
 
-DEFAULT_INITIAL_MEMORIES = [
-    {
-        "id": "mem-pers-1",
-        "user_id": "default_user",
-        "scope": "PERSONAL",
-        "project_id": None,
-        "category": "Tech Stack",
-        "title": "Preferred Full-Stack Architecture",
-        "content": "User prefers React with Tailwind CSS on frontend, and FastAPI with PostgreSQL & SQLAlchemy on backend.",
-        "importance": "CRITICAL",
-        "source": "User",
-        "tags": ["FastAPI", "React", "Tailwind", "PostgreSQL"],
-        "pinned": True,
-        "created_at": "2026-08-20 10:00:00",
-        "updated_at": "2026-08-20 10:00:00",
-        "last_used_at": "Just now",
-        "usage_count": 18
-    },
-    {
-        "id": "mem-pers-2",
-        "user_id": "default_user",
-        "scope": "PERSONAL",
-        "project_id": None,
-        "category": "Preferences",
-        "title": "Coding & Design Conventions",
-        "content": "Always write clean, modular functional React code with strict PropTypes/TypeScript, async/await for async operations, and meaningful error handling.",
-        "importance": "HIGH",
-        "source": "User",
-        "tags": ["Conventions", "Code Quality", "Clean Code"],
-        "pinned": True,
-        "created_at": "2026-08-21 11:30:00",
-        "updated_at": "2026-08-21 11:30:00",
-        "last_used_at": "1 hour ago",
-        "usage_count": 12
-    },
-    {
-        "id": "mem-proj-1",
-        "user_id": "default_user",
-        "scope": "PROJECT",
-        "project_id": "aiforge-fooddelivery-ai",
-        "category": "Architecture",
-        "title": "FoodDelivery AI JWT & Role-Based Access",
-        "content": "Authentication uses RS256 JWT tokens with Customer, Restaurant Owner, and Courier roles. Tokens expire in 60 minutes with auto-refresh.",
-        "importance": "HIGH",
-        "source": "Architecture Decision",
-        "tags": ["Auth", "JWT", "RBAC", "FoodDelivery"],
-        "pinned": False,
-        "created_at": "2026-08-25 14:15:00",
-        "updated_at": "2026-08-25 14:15:00",
-        "last_used_at": "2 hours ago",
-        "usage_count": 9
-    },
-    {
-        "id": "mem-proj-2",
-        "user_id": "default_user",
-        "scope": "PROJECT",
-        "project_id": "aiforge-fooddelivery-ai",
-        "category": "Tasks",
-        "title": "Stripe Webhook & Order Dispatch State Machine",
-        "content": "Order status transitions: PENDING -> PAID -> KITCHEN_PREPARING -> READY_FOR_PICKUP -> OUT_FOR_DELIVERY -> DELIVERED. Webhooks handle payment intents.",
-        "importance": "HIGH",
-        "source": "Conversation",
-        "tags": ["Stripe", "Orders", "State Machine"],
-        "pinned": False,
-        "created_at": "2026-08-28 16:45:00",
-        "updated_at": "2026-08-28 16:45:00",
-        "last_used_at": "Yesterday",
-        "usage_count": 5
-    }
-]
+# Ids of the invented starter memories earlier versions wrote to every installation: never shown as the user's own.
+_SEEDED = {"mem-pers-1", "mem-pers-2", "mem-proj-1", "mem-proj-2"}
 
 
 class AIMemoryService:
@@ -150,21 +82,18 @@ class AIMemoryService:
         try:
             if self.storage_file.exists():
                 with open(self.storage_file, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                    for item_dict in data:
-                        item = AIMemoryItem(**item_dict)
+                    for item_dict in json.load(f):
+                        if item_dict.get("id") in _SEEDED:
+                            continue
+                        # Items saved before memories had owners keep "default_user": on disk, but no signed-in
+                        # user's own, so nobody else is shown them.
+                        item = AIMemoryItem(**{"user_id": "default_user", **item_dict})
                         self._memories[item.id] = item
-            else:
-                # Initialize with rich defaults
-                for item_dict in DEFAULT_INITIAL_MEMORIES:
-                    item = AIMemoryItem(**item_dict)
-                    self._memories[item.id] = item
-                self._save()
         except Exception as e:
             _logger.error(f"Error loading AI memories: {e}")
-            for item_dict in DEFAULT_INITIAL_MEMORIES:
-                item = AIMemoryItem(**item_dict)
-                self._memories[item.id] = item
+
+    def _of(self, user_id: str) -> List[AIMemoryItem]:
+        return [m for m in self._memories.values() if user_id and m.user_id == user_id]
 
     def _save(self):
         try:
@@ -175,13 +104,14 @@ class AIMemoryService:
 
     def list_memories(
         self,
+        user_id: str,
         scope: Optional[str] = None,
         project_id: Optional[str] = None,
         category: Optional[str] = None,
         search: Optional[str] = None,
         sort_by: str = "recent"  # recent, most_used, importance, title
     ) -> List[AIMemoryItem]:
-        items = list(self._memories.values())
+        items = self._of(user_id)
 
         if scope:
             items = [m for m in items if m.scope.value.upper() == scope.upper()]
@@ -214,21 +144,22 @@ class AIMemoryService:
 
         return items
 
-    def get_memory(self, memory_id: str) -> Optional[AIMemoryItem]:
-        return self._memories.get(memory_id)
+    def get_memory(self, memory_id: str, user_id: str) -> Optional[AIMemoryItem]:
+        item = self._memories.get(memory_id)
+        return item if item is not None and user_id and item.user_id == user_id else None
 
     def create_memory(
         self,
         title: str,
         content: str,
+        user_id: str,
         scope: MemoryScope = MemoryScope.PERSONAL,
         project_id: Optional[str] = None,
         category: MemoryCategory = MemoryCategory.PREFERENCES,
         importance: MemoryImportance = MemoryImportance.HIGH,
         source: str = "User",
         tags: Optional[List[str]] = None,
-        pinned: bool = False,
-        user_id: str = "default_user"
+        pinned: bool = False
     ) -> AIMemoryItem:
         item = AIMemoryItem(
             user_id=user_id,
@@ -252,6 +183,7 @@ class AIMemoryService:
     def update_memory(
         self,
         memory_id: str,
+        user_id: str,
         title: Optional[str] = None,
         content: Optional[str] = None,
         category: Optional[MemoryCategory] = None,
@@ -260,7 +192,7 @@ class AIMemoryService:
         pinned: Optional[bool] = None,
         project_id: Optional[str] = None
     ) -> Optional[AIMemoryItem]:
-        item = self._memories.get(memory_id)
+        item = self.get_memory(memory_id, user_id)
         if not item:
             return None
 
@@ -283,30 +215,33 @@ class AIMemoryService:
         self._save()
         return item
 
-    def delete_memory(self, memory_id: str) -> bool:
-        if memory_id in self._memories:
+    def delete_memory(self, memory_id: str, user_id: str) -> bool:
+        if self.get_memory(memory_id, user_id):
             del self._memories[memory_id]
             self._save()
             return True
         return False
 
-    def clear_project_memory(self, project_id: str) -> int:
-        to_delete = [m_id for m_id, m in self._memories.items() if m.project_id == project_id]
+    def clear_project_memory(self, project_id: str, user_id: str) -> int:
+        to_delete = [m.id for m in self._of(user_id) if m.project_id == project_id]
         for m_id in to_delete:
             del self._memories[m_id]
         if to_delete:
             self._save()
         return len(to_delete)
 
-    def clear_all_memory(self) -> int:
-        count = len(self._memories)
-        self._memories.clear()
+    def clear_all_memory(self, user_id: str) -> int:
+        """Deletes every memory of this user (nobody else's)."""
+        mine = self._of(user_id)
+        for m in mine:
+            del self._memories[m.id]
         self._save()
-        return count
+        return len(mine)
 
     def smart_recall(
         self,
         user_prompt: str,
+        user_id: str,
         project_id: Optional[str] = None,
         limit: int = 5
     ) -> Dict[str, Any]:
@@ -326,7 +261,7 @@ class AIMemoryService:
             MemoryImportance.LOW: 0.7
         }
 
-        for item in self._memories.values():
+        for item in self._of(user_id):
             score = 0.0
 
             # Title matches
@@ -367,7 +302,7 @@ class AIMemoryService:
 
         # If few items matched but user has pinned personal tech stack/preferences, include them
         if len(top_items) < limit:
-            for item in self._memories.values():
+            for item in self._of(user_id):
                 if item.pinned and item not in top_items:
                     top_items.append(item)
                     if len(top_items) >= limit:

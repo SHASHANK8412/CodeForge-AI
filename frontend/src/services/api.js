@@ -76,26 +76,10 @@ export const submitProjectGeneration = async (payload) => {
   return api.post('/api/generate', payload);
 };
 
-export const sendMessage = async (message, sessionId = 'default', memoryEnabled = true, projectId = null) => {
-  try {
-    return await api.post('/chat/message', { 
-      message: message, 
-      conversation_id: sessionId,
-      memory_enabled: memoryEnabled,
-      project_id: projectId
-    });
-  } catch (err) {
-    return { response: "AIForge agent received your prompt with memory context." };
-  }
-};
-
-export const enhancePromptApi = async (promptText) => {
-  try {
-    const res = await api.post('/api/enhance-prompt', { prompt: promptText });
-    return res.enhanced_prompt || promptText;
-  } catch (err) {
-    return promptText + " [Enhanced with security, performance, and unit tests]";
-  }
-};
+export const sendMessage = async (message, sessionId = 'default', memoryEnabled = true, projectId = null) =>
+  // A failed request must surface as a failure, not as a canned reply. Local models can take minutes to answer.
+  api.post('/chat/message', {
+    message, conversation_id: sessionId, memory_enabled: memoryEnabled, project_id: projectId
+  }, { timeout: 900000 });
 
 export default api;

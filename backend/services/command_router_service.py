@@ -54,6 +54,7 @@ class UniversalCommandRouter:
     def resolve_command(
         self,
         query: str,
+        user_id: str,
         current_project_id: Optional[str] = None,
         current_view: Optional[str] = None
     ) -> CommandResolution:
@@ -79,7 +80,7 @@ class UniversalCommandRouter:
 
         # 2. Check for Study / Exam / Syllabus intent (e.g. "create study plan...", "quiz for dbms...", "learn os...")
         if any(w in q for w in ["study", "exam", "quiz", "syllabus", "notes", "dbms", "course", "learn "]):
-            recall = global_ai_memory_service.smart_recall(user_prompt=query, project_id=current_project_id, limit=3)
+            recall = global_ai_memory_service.smart_recall(user_prompt=query, user_id=user_id, project_id=current_project_id, limit=3)
             return CommandResolution(
                 query=query,
                 intent=CommandIntentType.AGENT_STUDY,
@@ -95,7 +96,7 @@ class UniversalCommandRouter:
 
         # 3. Check for Coding / Debug / Fix intent
         if any(w in q for w in ["code", "debug", "refactor", "build app", "fastapi", "react", "fix error", "stacktrace", "python", "javascript"]):
-            recall = global_ai_memory_service.smart_recall(user_prompt=query, project_id=current_project_id, limit=3)
+            recall = global_ai_memory_service.smart_recall(user_prompt=query, user_id=user_id, project_id=current_project_id, limit=3)
             return CommandResolution(
                 query=query,
                 intent=CommandIntentType.AGENT_CODING,
@@ -111,7 +112,7 @@ class UniversalCommandRouter:
 
         # 4. Check for Research / Comparison intent
         if any(w in q for w in ["research", "compare", "benchmark", "rfc", "trade-off", "vs ", "explore", "survey"]):
-            recall = global_ai_memory_service.smart_recall(user_prompt=query, project_id=current_project_id, limit=3)
+            recall = global_ai_memory_service.smart_recall(user_prompt=query, user_id=user_id, project_id=current_project_id, limit=3)
             return CommandResolution(
                 query=query,
                 intent=CommandIntentType.AGENT_RESEARCH,
@@ -156,7 +157,7 @@ class UniversalCommandRouter:
         # 7. Check for Project Continuation / Open Project intent
         if any(w in q for w in ["continue", "project", "my work", "fooddelivery", "workspace", "yesterday"]):
             proj = current_project_id or "aiforge-fooddelivery-ai"
-            recall = global_ai_memory_service.smart_recall(user_prompt=query, project_id=proj, limit=4)
+            recall = global_ai_memory_service.smart_recall(user_prompt=query, user_id=user_id, project_id=proj, limit=4)
             return CommandResolution(
                 query=query,
                 intent=CommandIntentType.PROJECT_ACTION,
@@ -185,7 +186,7 @@ class UniversalCommandRouter:
             )
 
         # Fallback to General AI Chat Prompt with Smart Recall
-        recall = global_ai_memory_service.smart_recall(user_prompt=query, project_id=current_project_id, limit=3)
+        recall = global_ai_memory_service.smart_recall(user_prompt=query, user_id=user_id, project_id=current_project_id, limit=3)
         return CommandResolution(
             query=query,
             intent=CommandIntentType.CHAT_PROMPT,

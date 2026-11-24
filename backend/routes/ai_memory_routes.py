@@ -14,9 +14,11 @@ Endpoints for:
 """
 
 from typing import List, Optional
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 
+from backend.auth.dependencies import get_current_user
+from backend.auth.ownership import user_id_of
 from backend.memory.ai_memory_service import (
     global_ai_memory_service,
     MemoryScope,
@@ -67,9 +69,11 @@ def list_memories(
     project_id: Optional[str] = Query(None, description="Filter by project_id"),
     category: Optional[str] = Query(None, description="Filter by category"),
     search: Optional[str] = Query(None, description="Fuzzy search title, content, or tags"),
-    sort_by: str = Query("recent", description="recent, most_used, importance, title")
+    sort_by: str = Query("recent", description="recent, most_used, importance, title"),
+    user: dict = Depends(get_current_user)
 ):
     memories = global_ai_memory_service.list_memories(
+        user_id=user_id_of(user),
         scope=scope,
         project_id=project_id,
         category=category,
@@ -84,11 +88,12 @@ def list_memories(
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
-def create_memory(payload: CreateMemoryPayload):
+def create_memory(payload: CreateMemoryPayload, user: dict = Depends(get_current_user)):
     if not payload.title.strip() or not payload.content.strip():
         raise HTTPException(status_code=400, detail="Title and content are required")
 
     item = global_ai_memory_service.create_memory(
+        user_id=user_id_of(user),
         title=payload.title,
         content=payload.content,
         scope=payload.scope,
@@ -106,8 +111,8 @@ def create_memory(payload: CreateMemoryPayload):
 
 
 @router.get("/{memory_id}")
-def get_memory(memory_id: str):
-    item = global_ai_memory_service.get_memory(memory_id)
+def get_memory(memory_id: str, user: dict = Depends(get_current_user)):
+    item = global_ai_memory_service.get_memory(memory_id, user_id_of(user))
     if not item:
         raise HTTPException(status_code=404, detail=f"Memory '{memory_id}' not found")
     return {
@@ -117,9 +122,10 @@ def get_memory(memory_id: str):
 
 
 @router.put("/{memory_id}")
-def update_memory(memory_id: str, payload: UpdateMemoryPayload):
+def update_memory(memory_id: str, payload: UpdateMemoryPayload, user: dict = Depends(get_current_user)):
     updated = global_ai_memory_service.update_memory(
         memory_id=memory_id,
+        user_id=user_id_of(user),
         title=payload.title,
         content=payload.content,
         category=payload.category,
@@ -137,8 +143,8 @@ def update_memory(memory_id: str, payload: UpdateMemoryPayload):
 
 
 @router.delete("/{memory_id}")
-def delete_memory(memory_id: str):
-    success = global_ai_memory_service.delete_memory(memory_id)
+def delete_memory(memory_id: str, user: dict = Depends(get_current_user)):
+    success = global_ai_memory_service.delete_memory(memory_id, user_id_of(user))
     if not success:
         raise HTTPException(status_code=404, detail=f"Memory '{memory_id}' not found")
     return {
@@ -148,9 +154,10 @@ def delete_memory(memory_id: str):
 
 
 @router.post("/recall")
-def smart_recall(payload: SmartRecallPayload):
+def smart_recall(payload: SmartRecallPayload, user: dict = Depends(get_current_user)):
     result = global_ai_memory_service.smart_recall(
         user_prompt=payload.prompt,
+        user_id=user_id_of(user),
         project_id=payload.project_id,
         limit=payload.limit
     )
@@ -173,8 +180,8 @@ def suggest_memory(payload: SuggestMemoryPayload):
 
 
 @router.delete("/project/{project_id}")
-def clear_project_memory(project_id: str):
-    deleted_count = global_ai_memory_service.clear_project_memory(project_id)
+def clear_project_memory(project_id: str, user: dict = Depends(get_current_user)):
+    deleted_count = global_ai_memory_service.clear_project_memory(project_id, user_id_of(user))
     return {
         "success": True,
         "project_id": project_id,
@@ -183,8 +190,8 @@ def clear_project_memory(project_id: str):
 
 
 @router.delete("/clear/all")
-def clear_all_memory():
-    deleted_count = global_ai_memory_service.clear_all_memory()
+def clear_all_memory(user: dict = Depends(get_current_user)):
+    deleted_count = global_ai_memory_service.clear_all_memory(user_id_of(user))
     return {
         "success": True,
         "deleted_count": deleted_count

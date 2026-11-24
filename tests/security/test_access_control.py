@@ -89,7 +89,7 @@ def _all_routes():
 
 def test_every_non_public_route_rejects_anonymous_requests(client):
     routes = [(m, p) for m, p in _all_routes() if not is_public(m, p)]
-    assert len(routes) > 800, "the inventory should cover the whole app"
+    assert len(routes) > 600, "the inventory should cover the whole app"   # 880+ before the unused routes were removed
     leaks = []
     for method, path in routes:
         url = path.replace("{", "").replace("}", "")  # every path parameter gets its own name as a value

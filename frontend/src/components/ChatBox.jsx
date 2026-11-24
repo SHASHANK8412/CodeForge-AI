@@ -346,14 +346,7 @@ function ChatBox() {
             window.dispatchEvent(new CustomEvent("aiforge:new-chat", { detail: { sessionId: conversation.conversation_id } }));
             window.dispatchEvent(new CustomEvent("aiforge:open-session", { detail: { sessionId: conversation.conversation_id } }));
         } catch (err) {
-            console.warn("Could not create conversation via API, using fallback session:", err);
-            const fallbackId = `session_${Date.now()}`;
-            setSessionId(fallbackId);
-            setConversationTitle("Untitled Conversation");
-            setActiveSessionId(fallbackId);
-            setMessages([]);
-            window.dispatchEvent(new CustomEvent("aiforge:new-chat", { detail: { sessionId: fallbackId } }));
-            window.dispatchEvent(new CustomEvent("aiforge:open-session", { detail: { sessionId: fallbackId } }));
+            toast.error(err?.error || "Could not start a new chat: the backend did not answer.");
         }
     };
 
@@ -568,9 +561,13 @@ function ChatBox() {
                     <div className="flex items-center gap-2 shrink-0">
                         <button
                             onClick={async () => {
-                                await createMemory(pendingSuggestion);
-                                toast.success("Saved to AI Memory!", { icon: "🧠" });
-                                setPendingSuggestion(null);
+                                try {
+                                    await createMemory(pendingSuggestion);
+                                    toast.success("Saved to AI Memory!", { icon: "🧠" });
+                                    setPendingSuggestion(null);
+                                } catch {
+                                    toast.error("Could not save that to AI Memory.");
+                                }
                             }}
                             className="px-3 py-1 bg-[#8D5CF6] hover:bg-[#7c4ee4] text-white rounded-lg text-[11px] font-bold transition shadow cursor-pointer"
                         >

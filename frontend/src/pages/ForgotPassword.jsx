@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { requestPasswordReset } from '../services/auth';
+import { passwordResetHelp } from '../services/auth';
 import { FaLayerGroup, FaEnvelope, FaPaperPlane, FaSpinner, FaArrowLeft } from 'react-icons/fa';
 
 export default function ForgotPassword({ setView }) {
   const [email, setEmail] = useState('');
-  const [sent, setSent] = useState(false);
+  const [help, setHelp] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
@@ -12,9 +13,14 @@ export default function ForgotPassword({ setView }) {
     if (!email) return;
 
     setLoading(true);
-    await requestPasswordReset(email);
-    setLoading(false);
-    setSent(true);
+    setError('');
+    try {
+      setHelp(await passwordResetHelp(email));
+    } catch {
+      setError('The AIForge backend did not answer.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -25,12 +31,13 @@ export default function ForgotPassword({ setView }) {
             <FaLayerGroup />
           </div>
           <h2 className="text-2xl font-black text-white tracking-tight">Forgot your password?</h2>
-          <p className="text-xs text-slate-400 mt-1">Enter your email and we'll help you reset your password.</p>
+          <p className="text-xs text-slate-400 mt-1">Enter your email to see how to set a new one.</p>
         </div>
 
-        {sent ? (
+        {error && <p role="alert" className="text-xs text-rose-300 text-center">{error}</p>}
+        {help ? (
           <div className="p-4 bg-emerald-950/60 border border-emerald-500/30 rounded-xl text-xs text-slate-200 text-center space-y-3">
-            <p>If an account exists for <strong className="text-emerald-400 font-mono">{email}</strong>, you will receive password reset instructions.</p>
+            <p className="text-left">{help}</p>
             <button
               onClick={() => setView ? setView('login') : (window.location.href = '/login')}
               className="px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-cyan-400 hover:text-white font-bold"

@@ -13,6 +13,7 @@ import {
     renameConversation,
 } from "../services/conversationApi";
 import { getActiveSessionId, setActiveSessionId } from "../utils/chatStorage";
+import toast from "react-hot-toast";
 
 export default function Sidebar({ 
     currentView, 
@@ -62,18 +63,10 @@ export default function Sidebar({
                 setActiveSessionId(createdConversation.conversation_id);
                 window.dispatchEvent(new CustomEvent("aiforge:new-chat", { detail: { sessionId: createdConversation.conversation_id } }));
             } catch (err) {
-                const fallbackId = `session_default`;
-                const fallbackConv = { conversation_id: fallbackId, title: "Chat Session 1", message_count: 1 };
-                setSessions([fallbackConv]);
-                setSidebarActiveSessionId(fallbackId);
-                setActiveSessionId(fallbackId);
+                setSessions([]);       // none is invented; New starts one when the backend answers
             }
         } catch (err) {
-            const fallbackId = `session_default`;
-            const fallbackConv = { conversation_id: fallbackId, title: "Chat Session 1", message_count: 1 };
-            setSessions([fallbackConv]);
-            setSidebarActiveSessionId(fallbackId);
-            setActiveSessionId(fallbackId);
+            setSessions([]);
         } finally {
             setLoading(false);
         }
@@ -89,14 +82,7 @@ export default function Sidebar({
             window.dispatchEvent(new CustomEvent("aiforge:open-session", { detail: { sessionId: conversation.conversation_id } }));
             handleNavClick("chat");
         } catch (err) {
-            const fallbackId = `session_${Date.now()}`;
-            const fallbackConv = { conversation_id: fallbackId, title: "Untitled Conversation" };
-            setSidebarActiveSessionId(fallbackId);
-            setActiveSessionId(fallbackId);
-            setSessions((current) => [fallbackConv, ...current]);
-            window.dispatchEvent(new CustomEvent("aiforge:new-chat", { detail: { sessionId: fallbackId } }));
-            window.dispatchEvent(new CustomEvent("aiforge:open-session", { detail: { sessionId: fallbackId } }));
-            handleNavClick("chat");
+            toast.error(err?.error || "Could not start a new chat: the backend did not answer.");
         }
     };
 

@@ -83,6 +83,7 @@ async def chat_message(request: ChatMessageRequest, user: dict = Depends(get_cur
     if request.memory_enabled:
         recalled_data = global_ai_memory_service.smart_recall(
             user_prompt=request.message,
+            user_id=user_id_of(user),
             project_id=request.project_id
         )
         if recalled_data["context_prompt"]:

@@ -16,8 +16,7 @@ import {
   approveTaskAction, 
   saveTaskToMemory,
   createCustomAgent,
-  deleteCustomAgent,
-  BUILTIN_AGENT_TEMPLATES
+  apiError
 } from "../services/agentModeApi";
 import toast from "react-hot-toast";
 
@@ -41,9 +40,7 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
   const [newAgentDesc, setNewAgentDesc] = useState("");
   const [newAgentGoal, setNewAgentGoal] = useState("");
   const [newAgentInstructions, setNewAgentInstructions] = useState("");
-  const [newAgentTools, setNewAgentTools] = useState(["Code Editor", "Memory Recall"]);
   const [newAgentApproval, setNewAgentApproval] = useState(false);
-  const [newAgentMaxSteps, setNewAgentMaxSteps] = useState(6);
 
   // Poll active task when running
   const pollingRef = useRef(null);
@@ -54,13 +51,13 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
         fetchAgents(),
         fetchTasks()
       ]);
-      setAgents(agentList || BUILTIN_AGENT_TEMPLATES);
+      setAgents(agentList || []);
       setTasks(taskList || []);
       if (!activeTask && taskList && taskList.length > 0) {
         setActiveTask(taskList[0]);
       }
     } catch (err) {
-      console.error("Error loading agent data:", err);
+      toast.error(apiError(err, "Could not load your agents."), { id: "agents-load" });
     } finally {
       setLoading(false);
     }
@@ -77,7 +74,7 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
   useEffect(() => {
     if (activeTask && activeTask.status === "RUNNING") {
       pollingRef.current = setInterval(async () => {
-        const updated = await fetchTask(activeTask.task_id);
+        const updated = await fetchTask(activeTask.task_id).catch(() => null);   // retried at the next poll
         if (updated) {
           setActiveTask(updated);
           setTasks((prev) => prev.map(t => t.task_id === updated.task_id ? updated : t));
@@ -85,7 +82,7 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
             clearInterval(pollingRef.current);
           }
         }
-      }, 1500);
+      }, 2500);
     } else {
       if (pollingRef.current) clearInterval(pollingRef.current);
     }
@@ -113,7 +110,7 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
       setActiveTab("tasks");
       loadData();
     } catch (err) {
-      toast.error("Failed to launch agent task");
+      toast.error(apiError(err, "Could not start the agent."));
     }
   };
 
@@ -127,9 +124,7 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
         description: newAgentDesc.trim(),
         goal_placeholder: newAgentGoal.trim() || "Describe custom task...",
         system_instructions: newAgentInstructions.trim() || "You are an autonomous custom assistant.",
-        tools: newAgentTools,
-        requires_human_approval: newAgentApproval,
-        max_steps: Number(newAgentMaxSteps) || 6
+        requires_human_approval: newAgentApproval
       });
 
       toast.success(`Custom Agent '${created.name}' created!`, { icon: "⚡" });
@@ -138,48 +133,27 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
       setNewAgentDesc("");
       loadData();
     } catch (err) {
-      toast.error("Failed to create agent");
+      toast.error(apiError(err, "Could not create the agent."));
     }
   };
 
-  const handlePause = async () => {
+  const control = async (action, done) => {
     if (!activeTask) return;
-    const res = await pauseTask(activeTask.task_id);
-    if (res) setActiveTask(res);
-    loadData();
-  };
-
-  const handleResume = async () => {
-    if (!activeTask) return;
-    const res = await resumeTask(activeTask.task_id);
-    if (res) setActiveTask(res);
-    loadData();
-  };
-
-  const handleStop = async () => {
-    if (!activeTask) return;
-    const res = await stopTask(activeTask.task_id);
-    if (res) setActiveTask(res);
-    loadData();
-  };
-
-  const handleApproval = async (approved) => {
-    if (!activeTask) return;
-    const res = await approveTaskAction(activeTask.task_id, approved);
-    if (res) {
-      setActiveTask(res);
-      toast(approved ? "Action Approved. Resuming agent." : "Action Rejected. Agent stopped.", {
-        icon: approved ? "✅" : "🛑"
-      });
+    try {
+      const res = await action(activeTask.task_id);
+      if (res?.task_id) setActiveTask(res);
+      done?.();
+    } catch (err) {
+      toast.error(apiError(err, "That did not work."));
     }
     loadData();
   };
-
-  const handleSaveToMemory = async () => {
-    if (!activeTask) return;
-    await saveTaskToMemory(activeTask.task_id);
-    toast.success("Result saved to AI Memory!", { icon: "🧠" });
-  };
+  const handlePause = () => control(pauseTask);
+  const handleResume = () => control(resumeTask);
+  const handleStop = () => control(stopTask);
+  const handleApproval = (approved) => control((id) => approveTaskAction(id, approved), () =>
+    toast(approved ? "Plan approved. The agent continues." : "Plan rejected. The agent stopped.", { icon: approved ? "✅" : "🛑" }));
+  const handleSaveToMemory = () => control(saveTaskToMemory, () => toast.success("Result saved to AI Memory!", { icon: "🧠" }));
 
   const openLaunchWithAgent = (agentId, placeholder = "") => {
     setSelectedAgentId(agentId);
@@ -203,15 +177,15 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
             </div>
             <div>
               <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
-                AI Agent Mode & Autonomous Task Engine
+                AI Agents
               </h1>
               <span className="text-[10px] text-[#8D5CF6] font-mono uppercase tracking-widest font-bold">
-                PLAN → EXECUTE → VERIFY → REPORT
+                PLAN → WORK → REVIEW
               </span>
             </div>
           </div>
           <p className="text-xs text-[#9AA1B2] mt-1.5 max-w-2xl">
-            Autonomous multi-step agents that break down complex goals, invoke toolchains, verify intermediate outputs, and require human approval for critical actions.
+            Agents plan your goal, write the result with the local AI model and review it. They do not run code or tools; on a laptop each step can take a minute or more.
           </p>
         </div>
 
@@ -521,6 +495,9 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
                     </div>
 
                     {/* Final Output Report Box (When Completed) */}
+                    {activeTask.error && (
+                      <div role="alert" className="p-3 rounded-xl border border-rose-500/30 bg-rose-950/40 text-xs text-rose-300">{activeTask.error}</div>
+                    )}
                     {activeTask.status === "COMPLETED" && activeTask.final_output && (
                       <div className="mt-4 p-5 rounded-2xl bg-[#08090D] border border-emerald-500/30 space-y-3 text-xs animate-fade-in">
                         <div className="flex items-center justify-between pb-2 border-b border-[#242833]">
@@ -601,7 +578,7 @@ export default function AgentsPage({ setView, activeProjectId = null }) {
 
               <div className="pt-4 mt-4 border-t border-[#1C202B] flex items-center justify-between gap-2">
                 <span className="text-[10px] font-mono text-[#64748B]">
-                  Max Steps: {agent.max_steps || 6}
+                  {agent.max_steps || 3} steps
                 </span>
 
                 <button

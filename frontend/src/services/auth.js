@@ -73,47 +73,25 @@ export async function fetchCurrentUser() {
   }
 }
 
-export async function requestPasswordReset(email) {
+export async function passwordResetHelp(email) {
+  const res = await axios.post(`${API_BASE_URL}/api/auth/forgot-password`, { email }, { timeout: 10000 });
+  return res.data.message;
+}
+
+const failure = (err, text) => new Error(typeof err.response?.data?.detail === 'string' ? err.response.data.detail : text);
+
+export async function updateProfile(name) {
   try {
-    const res = await axios.post(`${API_BASE_URL}/api/auth/forgot-password`, { email }, { timeout: 10000 });
-    return res.data;
+    return (await axios.put(`${API_BASE_URL}/api/auth/me`, { name }, { timeout: 10000 })).data;
   } catch (err) {
-    return { message: 'If an account exists for this email, you will receive instructions.' };
+    throw failure(err, 'Your name could not be saved.');
   }
 }
 
-export async function resetPassword(token, newPassword) {
+export async function changePassword(currentPassword, newPassword) {
   try {
-    const res = await axios.post(`${API_BASE_URL}/api/auth/reset-password`, { token, new_password: newPassword }, { timeout: 10000 });
-    return res.data;
+    await axios.post(`${API_BASE_URL}/api/auth/change-password`, { current_password: currentPassword, new_password: newPassword }, { timeout: 15000 });
   } catch (err) {
-    throw new Error('Failed to reset password. Link may be expired.');
-  }
-}
-
-export async function fetchApiKeys() {
-  try {
-    const res = await axios.get(`${API_BASE_URL}/api/auth/api-keys`, { timeout: 8000 });
-    return res.data.api_keys || [];
-  } catch (err) {
-    return [];
-  }
-}
-
-export async function createApiKey(name) {
-  try {
-    const res = await axios.post(`${API_BASE_URL}/api/auth/api-keys`, { name }, { timeout: 8000 });
-    return res.data;
-  } catch (err) {
-    throw new Error('Failed to generate API Key.');
-  }
-}
-
-export async function revokeApiKey(keyId) {
-  try {
-    const res = await axios.delete(`${API_BASE_URL}/api/auth/api-keys/${keyId}`, { timeout: 8000 });
-    return res.data;
-  } catch (err) {
-    return { success: false };
+    throw failure(err, 'Your password could not be changed.');
   }
 }

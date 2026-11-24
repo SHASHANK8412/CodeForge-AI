@@ -39,9 +39,7 @@ const ProjectXRayPage = lazy(() => import("./pages/ProjectXRayPage"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
-const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Settings = lazy(() => import("./pages/Settings"));
-const ApiKeys = lazy(() => import("./pages/ApiKeys"));
 const ObservabilityPage = lazy(() => import("./pages/ObservabilityPage"));
 const GitHubDashboardPage = lazy(() => import("./pages/GitHubDashboardPage"));
 const EvaluationCenter = lazy(() => import("./pages/EvaluationCenter"));
@@ -141,7 +139,6 @@ function AppContent() {
     if (view === "login") return <Login setView={setView} />;
     if (view === "register") return <Register setView={setView} />;
     if (view === "forgot-password") return <ForgotPassword setView={setView} />;
-    if (view === "reset-password") return <ResetPassword setView={setView} />;
 
     return (
         <MainLayout>
@@ -294,11 +291,6 @@ function AppContent() {
                     {view === "settings" && (
                         <ProtectedRoute onRedirectLogin={() => setView("login")}>
                             <Settings setView={setView} />
-                        </ProtectedRoute>
-                    )}
-                    {view === "api-keys" && (
-                        <ProtectedRoute onRedirectLogin={() => setView("login")}>
-                            <ApiKeys />
                         </ProtectedRoute>
                     )}
                     {view === "observability" && (

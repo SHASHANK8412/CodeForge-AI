@@ -15,7 +15,7 @@ import {
   quickRememberNote 
 } from "../../services/commandRouterApi";
 import { fetchMemories } from "../../services/aiMemoryApi";
-import { launchTask } from "../../services/agentModeApi";
+import { apiError, launchTask } from "../../services/agentModeApi";
 import toast from "react-hot-toast";
 
 export default function CommandPalette({ 
@@ -51,11 +51,11 @@ export default function CommandPalette({
 
     const timer = setTimeout(async () => {
       if (query.trim().length > 2) {
-        const resolution = await resolveCommandIntent({
-          query: query.trim(),
-          currentProjectId
-        });
-        setDynamicIntent(resolution);
+        try {
+          setDynamicIntent(await resolveCommandIntent({ query: query.trim(), currentProjectId }));
+        } catch {
+          setDynamicIntent(null);     // the searchable catalog below still works
+        }
 
         // Query matching memories
         try {
@@ -89,14 +89,11 @@ export default function CommandPalette({
       { id: "act-brainstorm", category: "Quick Action", title: "Brainstorm: System Architecture & RFCs", icon: <FaBolt className="text-pink-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Brainstorm"); setView("chat"); } },
 
       // AI Agents Fleet
-      { id: "agent-coding-item", category: "AI Agents", title: "Coding Agent (Plan → Code → Test → Fix)", icon: <FaCode className="text-violet-400" />, action: () => setView("agents") },
-      { id: "agent-study-item", category: "AI Agents", title: "Study Agent (Syllabus → Notes → Quiz → Diagnostic)", icon: <FaBook className="text-cyan-400" />, action: () => setView("agents") },
-      { id: "agent-research-item", category: "AI Agents", title: "Research Agent (Spec Benchmarking & RFC Synthesis)", icon: <FaSearch className="text-indigo-400" />, action: () => setView("agents") },
-      { id: "agent-resume-item", category: "AI Agents", title: "Resume Agent (ATS Scoring & STAR Formulator)", icon: <FaBookmark className="text-amber-400" />, action: () => setView("agents") },
-      { id: "agent-data-item", category: "AI Agents", title: "Data Analyst Agent (Statistical & Chart Engine)", icon: <FaChartBar className="text-emerald-400" />, action: () => setView("agents") },
-
-      // Recent Projects
-      { id: "proj-saas", category: "Projects", title: "SaaS Subscription Engine (Stripe + RBAC)", icon: <FaFolder className="text-blue-400" />, action: () => setView("projects") },
+      { id: "agent-coding-item", category: "AI Agents", title: "Coding Agent (Plan → Code → Review)", icon: <FaCode className="text-violet-400" />, action: () => setView("agents") },
+      { id: "agent-study-item", category: "AI Agents", title: "Study Agent (Plan → Notes → Questions)", icon: <FaBook className="text-cyan-400" />, action: () => setView("agents") },
+      { id: "agent-research-item", category: "AI Agents", title: "Research Agent (Compare Options & Trade-offs)", icon: <FaSearch className="text-indigo-400" />, action: () => setView("agents") },
+      { id: "agent-resume-item", category: "AI Agents", title: "Resume Agent (Wording & Gap Review)", icon: <FaBookmark className="text-amber-400" />, action: () => setView("agents") },
+      { id: "agent-data-item", category: "AI Agents", title: "Data Analyst Agent (Analysis Plans & Queries)", icon: <FaChartBar className="text-emerald-400" />, action: () => setView("agents") },
 
       // Specialized Engineering Tools Suite
       { id: "tool-workspace", category: "AI Tools", title: "Code Workspace (Monaco IDE & Agent Panel)", icon: <FaCode className="text-violet-400" />, action: () => setView("code") },
@@ -129,10 +126,9 @@ export default function CommandPalette({
       { id: "nav-tasks", category: "Navigation", title: "AI Task Management & Execution Hub", icon: <FaTasks className="text-emerald-400" />, action: () => setView("tasks") },
       { id: "nav-saved", category: "Navigation", title: "Saved AI Outputs & Snippets", icon: <FaBookmark className="text-amber-400" />, action: () => setView("saved") },
       { id: "nav-history", category: "Navigation", title: "Recent Activity & Audit Log", icon: <FaHistory className="text-emerald-400" />, action: () => setView("history") },
-      { id: "nav-verifiable-ai", category: "Navigation", title: "Blockchain Trust Layer & Verifiable AI", icon: <FaLink className="text-amber-400" />, action: () => setView("verifiable-ai") },
+      { id: "nav-verifiable-ai", category: "Navigation", title: "Verifiable Records", icon: <FaLink className="text-amber-400" />, action: () => setView("verifiable-ai") },
       { id: "nav-analytics", category: "Navigation", title: "AI Usage & Platform Telemetry", icon: <FaChartBar className="text-cyan-400" />, action: () => setView("analytics") },
       { id: "nav-settings", category: "Navigation", title: "System & AI Settings", icon: <FaCog className="text-[#9AA1B2]" />, action: () => setView("settings") },
-      { id: "nav-api-keys", category: "Navigation", title: "API Keys & Provider Configuration", icon: <FaKey className="text-[#9AA1B2]" />, action: () => setView("api-keys") },
     ];
 
     savedOutputs.forEach(out => {
@@ -166,18 +162,23 @@ export default function CommandPalette({
 
     if (dynamicIntent.action_type === "STORE_MEMORY") {
       const fact = dynamicIntent.action_payload?.content || query;
-      await quickRememberNote(fact);
+      try {
+        await quickRememberNote(fact);
+      } catch (err) {
+        toast.error(apiError(err, "Could not save that to AI Memory."));
+        return;
+      }
       toast.success("Saved directly to AI Memory!", { icon: "🧠" });
       onClose();
       setView("memory");
     } else if (dynamicIntent.action_type === "LAUNCH_AGENT") {
       const agentId = dynamicIntent.action_payload?.agent_id || "agent-coding";
-      await launchTask({
-        agentId,
-        goal: query,
-        projectId: currentProjectId,
-        memoryEnabled: true
-      });
+      try {
+        await launchTask({ agentId, goal: query, projectId: currentProjectId, memoryEnabled: true });
+      } catch (err) {
+        toast.error(apiError(err, "Could not start the agent."));
+        return;
+      }
       toast.success("Agent dispatched on task!", { icon: "🚀" });
       onClose();
       setView("agents");
