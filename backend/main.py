@@ -367,9 +367,6 @@ def register_routers() -> None:
     from backend.routes.knowledge_routes import router as day35_knowledge_router
     app.include_router(day35_knowledge_router)
 
-    from backend.routes.plugin_routes import router as day39_plugin_router
-    app.include_router(day39_plugin_router)
-
     from backend.routes.distributed_routes import router as day40_distributed_router
     app.include_router(day40_distributed_router)
 
