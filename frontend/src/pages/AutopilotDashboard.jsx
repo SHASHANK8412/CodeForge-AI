@@ -12,7 +12,7 @@ import {
 import { subscribeToGenerationEvents } from '../services/generation';
 
 export default function AutopilotDashboard({ generationId = null, setView, setActiveGenerationId }) {
-  const [goal, setGoal] = useState('Build a production-ready e-commerce platform with authentication, products, cart, payments, admin dashboard and PostgreSQL database.');
+  const [goal, setGoal] = useState('');
   const [autonomyLevel, setAutonomyLevel] = useState('BALANCED');
   const [approvalSettings, setApprovalSettings] = useState({
     deployment: true,
@@ -305,7 +305,7 @@ export default function AutopilotDashboard({ generationId = null, setView, setAc
             <span className="text-[11px] font-mono font-bold text-indigo-400 uppercase tracking-wider block">
               ⚡ AUTOPILOT CONTROL PANEL ({autonomyLevel.replace('_', ' ')})
             </span>
-            <h2 className="text-base font-bold text-white mt-1">Goal: {goal}</h2>
+            {goal && <h2 className="text-base font-bold text-white mt-1">Goal: {goal}</h2>}
           </div>
 
           <div className="flex items-center gap-3">

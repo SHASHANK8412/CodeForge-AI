@@ -107,7 +107,6 @@ export default function ActivityHistoryPage({ setView }) {
             <option value="all">All Event Types</option>
             <option value="project">Project Builds</option>
             <option value="security">Security Audits</option>
-            <option value="debate">Debate Arena</option>
             <option value="autopilot">Autopilot Runs</option>
           </select>
         </div>

@@ -25,23 +25,13 @@ export default function AIToolsSection({ setView }) {
     },
     {
       id: "tool-copilot",
-      name: "Codebase Copilot",
+      name: "AI Chat",
       category: "Coding",
       badge: "Context AI",
-      description: "Ask questions across your entire repository with RAG semantic indexing and AST symbol tracing.",
+      description: "Ask the local model questions, with your own saved memories and uploaded documents as context.",
       icon: <FaComments className="text-cyan-400" />,
-      action: () => setView("talk"),
-      tags: ["RAG", "AST", "Context", "Semantic"]
-    },
-    {
-      id: "tool-bug-hunter",
-      name: "Bug Hunter & SAST",
-      category: "Coding",
-      badge: "Security",
-      description: "Automated vulnerability scanner, concurrency race detector, and memory leak analysis engine.",
-      icon: <FaShieldAlt className="text-rose-400" />,
-      action: () => setView("bug-bounty"),
-      tags: ["SAST", "CVE", "Fuzzing", "Audit"]
+      action: () => setView("chat"),
+      tags: ["Local model", "Documents", "Memory"]
     },
     {
       id: "tool-dna",
@@ -88,16 +78,6 @@ export default function AIToolsSection({ setView }) {
 
     // Study Category
     {
-      id: "tool-code-explainer",
-      name: "Algorithm & Code Explainer",
-      category: "Study",
-      badge: "Deep Dive",
-      description: "Line-by-line interactive breakdown of complex algorithms, regex engines, and concurrency patterns.",
-      icon: <FaGraduationCap className="text-blue-400" />,
-      action: () => setView("talk"),
-      tags: ["Algorithms", "Big-O", "Education"]
-    },
-    {
       id: "tool-design-patterns",
       name: "Design Pattern Tutor",
       category: "Study",
@@ -120,16 +100,6 @@ export default function AIToolsSection({ setView }) {
 
     // Research Category
     {
-      id: "tool-debate",
-      name: "Multi-Agent Debate Arena",
-      category: "Research",
-      badge: "Consensus",
-      description: "Dual-agent dialectic debate between Architect Agent and Performance Agent to find optimal designs.",
-      icon: <FaFlask className="text-indigo-400" />,
-      action: () => setView("debate"),
-      tags: ["Debate", "Multi-Agent", "Synthesis"]
-    },
-    {
       id: "tool-benchmark",
       name: "Tech Stack Evaluator",
       category: "Research",
@@ -138,16 +108,6 @@ export default function AIToolsSection({ setView }) {
       icon: <FaFlask className="text-cyan-400" />,
       action: () => setView("evaluations"),
       tags: ["Benchmarks", "Latency", "Scalability"]
-    },
-    {
-      id: "tool-simulator",
-      name: "Execution Simulator",
-      category: "Research",
-      badge: "Sandbox",
-      description: "Simulate multi-user load spikes, network latency jitter, and database failovers before deployment.",
-      icon: <FaFlask className="text-pink-400" />,
-      action: () => setView("simulator"),
-      tags: ["Chaos", "Simulation", "Load Test"]
     },
 
     // Productivity Category

@@ -66,7 +66,6 @@ export default function ActivityTimeline({ setView }) {
             <option value="all">All Events</option>
             <option value="project">Project Builds</option>
             <option value="security">Security Audits</option>
-            <option value="debate">Debate Arena</option>
             <option value="autopilot">Autopilot</option>
           </select>
 

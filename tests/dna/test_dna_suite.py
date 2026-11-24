@@ -111,7 +111,14 @@ class TestEngineeringDNA:
         assert diff.new_version == g2.version
         assert len(diff.added_nodes) >= 1
 
-    def test_dna_rest_api_endpoints(self, client):
+    def test_dna_rest_api_endpoints(self, client, tmp_path, monkeypatch):
+        # A real project on disk: these endpoints used to answer for a project that does not exist.
+        from backend.generation.store import global_generation_store
+        (tmp_path / "payments.py").write_text("class PaymentService:\n    def pay(self):\n        return 1\n", encoding="utf-8")
+        rec = {"generation_id": "aiforge-demo", "project_path": str(tmp_path), "prompt": "Take payments"}
+        real_get = global_generation_store.get
+        monkeypatch.setattr(global_generation_store, "get", lambda gid: rec if gid == "aiforge-demo" else real_get(gid))
+
         res_graph = client.get("/api/dna/aiforge-demo/graph")
         assert res_graph.status_code == 200
         assert res_graph.json()["status"] == "success"

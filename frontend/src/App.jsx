@@ -53,11 +53,7 @@ const SecurityGuardianPage = lazy(() => import("./pages/SecurityGuardianPage"));
 const EvolutionEnginePage = lazy(() => import("./pages/EvolutionEnginePage"));
 const TimeMachinePage = lazy(() => import("./pages/TimeMachinePage"));
 const FlightRecorder = lazy(() => import("./pages/FlightRecorder"));
-const SimulatorPage = lazy(() => import("./pages/SimulatorPage"));
 const DnaGraphPage = lazy(() => import("./pages/DnaGraphPage"));
-const BugBountyPage = lazy(() => import("./pages/BugBountyPage"));
-const DebateArenaPage = lazy(() => import("./pages/DebateArenaPage"));
-const SoftwareAssistantPage = lazy(() => import("./pages/SoftwareAssistantPage"));
 const CIPipelineDashboard = lazy(() => import("./components/CIPipelineDashboard"));
 
 function PageLoader() {
@@ -368,29 +364,9 @@ function AppContent() {
                             {withProject(<FlightRecorder projectId={activeGenerationId} setView={setView} />)}
                         </ProtectedRoute>
                     )}
-                    {view === "simulator" && (
-                        <ProtectedRoute onRedirectLogin={() => setView("login")}>
-                            {withProject(<SimulatorPage projectId={activeGenerationId} />)}
-                        </ProtectedRoute>
-                    )}
                     {view === "dna" && (
                         <ProtectedRoute onRedirectLogin={() => setView("login")}>
                             {withProject(<DnaGraphPage projectId={activeGenerationId} />)}
-                        </ProtectedRoute>
-                    )}
-                    {view === "bug-bounty" && (
-                        <ProtectedRoute onRedirectLogin={() => setView("login")}>
-                            {withProject(<BugBountyPage projectId={activeGenerationId} />)}
-                        </ProtectedRoute>
-                    )}
-                    {view === "debate" && (
-                        <ProtectedRoute onRedirectLogin={() => setView("login")}>
-                            {withProject(<DebateArenaPage projectId={activeGenerationId} />)}
-                        </ProtectedRoute>
-                    )}
-                    {view === "talk" && (
-                        <ProtectedRoute onRedirectLogin={() => setView("login")}>
-                            {withProject(<SoftwareAssistantPage projectId={activeGenerationId} />)}
                         </ProtectedRoute>
                     )}
                     {view === "project" && (

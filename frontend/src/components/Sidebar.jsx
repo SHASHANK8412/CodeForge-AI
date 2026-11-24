@@ -189,8 +189,6 @@ export default function Sidebar({
         { key: "autopilot", label: "Autopilot Engine", icon: <FaRocket size={12} /> },
         { key: "xray", label: "Project X-Ray", icon: <FaBrain size={12} /> },
         { key: "dna", label: "DNA Graph", icon: <FaProjectDiagram size={12} /> },
-        { key: "debate", label: "Debate Arena", icon: <FaCommentAlt size={12} /> },
-        { key: "bug-bounty", label: "Bug Hunter SAST", icon: <FaShieldAlt size={12} /> },
         { key: "metrics", label: "Quality Center", icon: <FaBrain size={12} /> },
         { key: "observability", label: "Observability APM", icon: <FaBolt size={12} /> },
         { key: "benchmark-lab", label: "Benchmark Lab", icon: <FaFlask size={12} /> },

@@ -80,10 +80,9 @@ export default function CommandPalette({
     const items = [
       // Quick AI Actions
       { id: "act-generate", category: "Quick Action", title: "Generate: Full-Stack Project from Spec", icon: <FaRocket className="text-violet-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Generate"); setView("create"); } },
-      { id: "act-explain", category: "Quick Action", title: "Explain: Code Logic & Architecture", icon: <FaBook className="text-cyan-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Explain"); setView("talk"); } },
+      { id: "act-explain", category: "Quick Action", title: "Explain: Code Logic & Architecture", icon: <FaBook className="text-cyan-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Explain"); setView("chat"); } },
       { id: "act-summarize", category: "Quick Action", title: "Summarize: Project Specs & Commits", icon: <FaBrain className="text-emerald-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Summarize"); setView("dashboard"); } },
-      { id: "act-debug", category: "Quick Action", title: "Debug: Diagnose Runtime Errors & Stacktraces", icon: <FaShieldAlt className="text-amber-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Debug"); setView("bug-bounty"); } },
-      { id: "act-research", category: "Quick Action", title: "Research: Deep Tech & Multi-Agent Debate", icon: <FaBrain className="text-indigo-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Research"); setView("debate"); } },
+      { id: "act-debug", category: "Quick Action", title: "Security: Findings, Verification & Fixes", icon: <FaShieldAlt className="text-amber-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Debug"); setView("security-guardian"); } },
       { id: "act-remember", category: "Quick Action", title: "Remember: Save Preference or Architecture Decision", icon: <FaBrain className="text-violet-400" />, action: () => setView("memory") },
       { id: "act-agents", category: "Quick Action", title: "Agent: Launch Multi-Step Autonomous Task", icon: <FaRobot className="text-indigo-400" />, action: () => setView("agents") },
       { id: "act-brainstorm", category: "Quick Action", title: "Brainstorm: System Architecture & RFCs", icon: <FaBolt className="text-pink-400" />, action: () => { if (onSelectPromptMode) onSelectPromptMode("Brainstorm"); setView("chat"); } },
@@ -108,9 +107,6 @@ export default function CommandPalette({
       { id: "tool-autopilot", category: "AI Tools", title: "Autopilot Engine (Autonomous Coding)", icon: <FaRocket className="text-cyan-400" />, action: () => setView("autopilot") },
       { id: "tool-xray", category: "AI Tools", title: "Project X-Ray (Deep Structural Inspection)", icon: <FaBrain className="text-emerald-400" />, action: () => setView("xray") },
       { id: "tool-dna", category: "AI Tools", title: "DNA Dependency Graph & AST Topology", icon: <FaBrain className="text-purple-400" />, action: () => setView("dna") },
-      { id: "tool-debate", category: "AI Tools", title: "Multi-Agent Debate Arena", icon: <FaComments className="text-indigo-400" />, action: () => setView("debate") },
-      { id: "tool-bug-hunter", category: "AI Tools", title: "Bug Hunter (Automated SAST & Fuzzing)", icon: <FaShieldAlt className="text-rose-400" />, action: () => setView("bug-bounty") },
-      { id: "tool-talk-code", category: "AI Tools", title: "Talk to Code (Natural Language Assistant)", icon: <FaComments className="text-blue-400" />, action: () => setView("talk") },
       { id: "tool-flight", category: "AI Tools", title: "Flight Recorder (Execution Time Machine)", icon: <FaHistory className="text-amber-400" />, action: () => setView("flight-recorder") },
       { id: "tool-observability", category: "AI Tools", title: "Observability & Live APM Telemetry", icon: <FaChartBar className="text-cyan-400" />, action: () => setView("observability") },
 

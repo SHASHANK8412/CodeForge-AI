@@ -294,11 +294,7 @@ def register_routers() -> None:
     app.include_router(day15_autopilot_router)
     app.include_router(day15_flight_router)
 
-    from backend.intelligence.routes import sim_router, dna_router, bug_router, talk_router, cto_router
-    app.include_router(sim_router)
-    app.include_router(dna_router)
-    app.include_router(bug_router)
-    app.include_router(talk_router)
+    from backend.intelligence.routes import cto_router
     app.include_router(cto_router)
 
     from backend.dna.routes import dna_router as day15_dna_router

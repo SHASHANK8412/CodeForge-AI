@@ -195,9 +195,9 @@ gives each test a temporary store.
 - **Security gaps that remain:** registration is open and there are no roles, so any signed-in user
   can reach global (non-project) operations pages; logout does not revoke tokens; login has no rate
   limit.
-- **The Agents page is still a simulation**: its agent tasks step through a fixed script instead of
-  calling a model. The Quality Center, readiness gate, analytics, Kubernetes, Terraform and
-  verifiable-records pages show recorded data or say what was not measured.
+- **The Agents page answers, it does not execute**: an agent plans, writes and reviews its result with the local
+  model; it runs no code, tests or searches, and says so.
+- **Password reset is a command** (`python -m backend.auth.reset_password EMAIL`): AIForge sends no email.
 - **Part of the test suite is stale** — tests written against APIs that have since changed.
   See [Testing](#testing) for current numbers.
 

@@ -11,8 +11,7 @@ Endpoints for:
 - POST /api/dna/{projectId}/explain-node
 """
 
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
 
 from backend.auth.dependencies import get_current_user
@@ -32,13 +31,14 @@ class ExplainPayload(BaseModel):
     node_id: str
 
 
+@dna_router.get("/api/dna/{project_id}/graph")
 async def get_project_dna_graph(
     project_id: str,
     user: dict = Depends(get_current_user)
 ):
     graph = global_dna_service.get_or_build_graph(project_id)
     if not graph:
-        return {"status": "unavailable", "message": "Engineering DNA analysis unavailable."}
+        return {"status": "unavailable", "message": "This project has no source files to analyse yet."}
     return {"status": "success", "graph": graph.model_dump()}
 
 
