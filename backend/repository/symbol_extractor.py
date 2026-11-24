@@ -8,7 +8,7 @@ using Python AST parser and structured pattern matchers.
 import ast
 import re
 import logging
-from typing import List, Tuple, Dict, Any
+from typing import List, Tuple
 from backend.repository.models import SymbolRecord
 
 _logger = logging.getLogger("aiforge.repository.symbols")

@@ -20,27 +20,21 @@ Covers:
 16. CI Pipeline history persistence and retrieval
 """
 
-import os
-import sys
-import tempfile
-from pathlib import Path
-from unittest.mock import MagicMock, patch, PropertyMock
+from unittest.mock import MagicMock
 import pytest
 
 from backend.ci.models import (
-    CIStageType,
     CIStageStatus,
     CIOverallStatus,
-    CIStageResult,
     CIConfig,
     CIPipelineResult,
 )
 from backend.ci.pipeline import CIPipelineEngine
 from backend.ci.history_store import CIHistoryStore
 from backend.ci.github_actions_generator import GitHubActionsWorkflowGenerator
-from backend.execution.project_detector import ProjectDetector, DetectedProjectConfig
+from backend.execution.project_detector import ProjectDetector
 from backend.execution.models import ProjectExecutionResult, ExecutionStatus, DebugResult
-from backend.execution.execution_backend import ExecutionBackend, LocalExecutionBackend, DockerExecutionBackend
+from backend.execution.execution_backend import ExecutionBackend, DockerExecutionBackend
 from backend.execution.execution_service import ExecutionService
 
 

@@ -7,15 +7,12 @@ Provides production endpoints for ZIP packaging, documentation exports, and GitH
 - POST /api/export/github -> GitHub API repository creation and file commit
 """
 
-import io
-import os
-import json
 import logging
 from typing import Dict, Any, Optional
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import StreamingResponse, Response
+from fastapi.responses import Response
 from pydantic import BaseModel
 
 from backend.config import GENERATED_PROJECTS_DIR_NAME

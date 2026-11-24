@@ -6,7 +6,7 @@ Comparison Matrices, Failure Propagation Reports, ADR Records, Architecture Vers
 """
 
 from enum import Enum
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
 

@@ -7,11 +7,11 @@ Implements DeploymentProvider for isolated local Docker containerization and ope
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 from backend.devops.providers.base import DeploymentProvider
 from backend.devops.models import (
-    DeploymentStatus, DeploymentPlan, DeploymentState, HealthCheckResult, SmokeTestResult
+    DeploymentStatus, DeploymentPlan, DeploymentState, HealthCheckResult
 )
 
 _logger = logging.getLogger("aiforge.devops.providers.docker")

@@ -23,7 +23,6 @@ from backend.architecture_simulator.scenarios import ArchitectureScenarioBuilder
 from backend.architecture_simulator.evaluator import ArchitectureEvaluator
 from backend.architecture_simulator.comparator import ArchitectureComparator
 from backend.architecture_simulator.impact import FailurePropagationEngine
-from backend.architecture_simulator.planner import MigrationPlanner
 from backend.architecture_simulator.service import ArchitectureSimulatorService
 from backend.architecture_simulator.models import EvidenceType, ArchitectureNodeType
 

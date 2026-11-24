@@ -12,7 +12,6 @@ from typing import Dict, Any, List, Optional
 from pydantic import BaseModel, Field
 
 from backend.agents.base_agent import BaseAgent
-from backend.models.model_router import global_model_router
 from backend.execution.error_classifier import STANDARD_CATEGORIES, global_error_classifier
 
 _logger = logging.getLogger("aiforge.agents.diagnostic_agent")

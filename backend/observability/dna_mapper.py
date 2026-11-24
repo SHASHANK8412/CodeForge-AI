@@ -5,7 +5,7 @@ Maps distributed trace spans (OrderService -> OrderRepository -> PostgreSQL) to 
 """
 
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.observability.models import DistributedTrace
 from backend.dna.impact import global_impact_engine

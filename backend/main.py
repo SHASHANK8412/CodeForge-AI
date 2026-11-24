@@ -1,7 +1,7 @@
 import os
 import sys
 from pathlib import Path
-from typing import Optional, Dict, Any, List
+from typing import Optional
 
 # Ensure repository root is in sys.path so absolute imports of the 'backend' package work
 
@@ -64,7 +64,6 @@ async def lifespan(app: FastAPI):
         root_logger.warning(f"Could not close interrupted generations: {e}")
     yield
 
-from backend.graph.workflow import graph
 from backend.graph.parallel_workflow import parallel_graph as project_graph
 from backend.routes.chat import router as chat_router
 from backend.routes.rag import legacy_router as rag_legacy_router

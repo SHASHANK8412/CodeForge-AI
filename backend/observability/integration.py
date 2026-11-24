@@ -9,12 +9,10 @@ Bridges OpenTelemetry traces with:
 """
 
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.observability.models import DistributedTrace, ObservabilityReadinessStatus
-from backend.incidents.service import global_incident_service
 from backend.autopilot.recorder import global_flight_recorder
-from backend.readiness.service import global_readiness_service
 
 _logger = logging.getLogger("aiforge.observability.integration")
 

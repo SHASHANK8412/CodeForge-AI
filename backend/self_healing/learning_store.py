@@ -6,7 +6,7 @@ Knowledge base storing recurring errors, root causes, proven solutions, and occu
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 _logger = logging.getLogger("aiforge.self_healing.learning")
 

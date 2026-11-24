@@ -4,26 +4,21 @@ tests/test_day14_self_healing.py
 Comprehensive tests for Day 14 Autonomous Review, Debug & Self-Correction Engine.
 """
 
-import os
-import json
 import pytest
-from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.quality.gates import (
-    QualityGate,
     GateStatus,
     FindingSeverity,
     FindingCategory,
     Finding,
-    QualityReport,
     evaluate_quality_gates
 )
 from backend.execution.failure_classifier import classify_test_failure, FailureCategory
 from backend.agents.reviewer_agent import global_reviewer_agent
 from backend.agents.debug_agent import global_debug_agent
-from backend.agents.repair_agent import global_repair_agent, PatchOperation
-from backend.quality.version_manager import VersionManager, global_version_manager
+from backend.agents.repair_agent import global_repair_agent
+from backend.quality.version_manager import VersionManager
 from backend.graph.parallel_workflow import route_after_testing
 
 

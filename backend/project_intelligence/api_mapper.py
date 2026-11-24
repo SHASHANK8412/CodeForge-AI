@@ -1,7 +1,7 @@
 import re
 import logging
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.project_intelligence")
 

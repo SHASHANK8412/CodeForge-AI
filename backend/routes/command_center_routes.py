@@ -6,9 +6,9 @@ Endpoints:
 - POST /api/command/quick-remember
 """
 
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException, Query, Body, status
-from pydantic import BaseModel, Field
+from typing import Optional
+from fastapi import APIRouter, HTTPException, status
+from pydantic import BaseModel
 
 from backend.services.command_router_service import global_command_router
 from backend.memory.ai_memory_service import global_ai_memory_service, MemoryCategory, MemoryImportance, MemoryScope

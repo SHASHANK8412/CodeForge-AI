@@ -1,7 +1,7 @@
 import logging
-from typing import Dict, Any, Optional, List
+from typing import Optional, List
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 
 from backend.learning.knowledge_base import global_knowledge_base

@@ -8,7 +8,7 @@ Day 12 Memory, and Day 13 RAG citations.
 import time
 import secrets
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 
 from backend.autopilot.models import DecisionCardData, DecisionType
 

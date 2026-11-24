@@ -1,7 +1,5 @@
 import json
 import shutil
-import pytest
-from pathlib import Path
 
 from backend.generators.dependency_generator import DependencyGenerator
 from backend.generators.package_generator import PackageGenerator

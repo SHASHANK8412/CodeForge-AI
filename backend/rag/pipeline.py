@@ -9,16 +9,14 @@ from typing import Dict, Any, List, Optional
 
 from backend.rag.models import (
     RetrievalDomain,
-    GroundingContext,
     GroundedResponse,
     GroundingStatus
 )
-from backend.rag.config import global_rag_config
-from backend.rag.ingestion import global_ingestion_pipeline, DocumentIngestionPipeline
-from backend.rag.query_engine import global_decision_engine, RetrievalDecisionEngine
-from backend.rag.hybrid_retriever import global_hybrid_retriever, HybridRetriever
-from backend.rag.reranker import global_reranker, Reranker
-from backend.rag.context_selector import global_context_selector, ContextSelector
+from backend.rag.ingestion import global_ingestion_pipeline
+from backend.rag.query_engine import global_decision_engine
+from backend.rag.hybrid_retriever import global_hybrid_retriever
+from backend.rag.reranker import global_reranker
+from backend.rag.context_selector import global_context_selector
 from backend.rag.grounding import global_grounding_validator, global_citation_validator, EvidenceComparator
 from backend.rag.agent_mixin import RetrievalAwareAgentMixin
 
@@ -160,7 +158,7 @@ class RAGPipeline(RetrievalAwareAgentMixin):
             if chk:
                 snippets.append(f"{label} {chk.path or chk.metadata.get('source') or chk.source_id}:\n  {chk.text[:300]}")
 
-        raw_answer = f"According to indexed sources:\n\n" + "\n\n".join(snippets)
+        raw_answer = "According to indexed sources:\n\n" + "\n\n".join(snippets)
         return self.validate_and_format_response(raw_answer, grounding_ctx)
 
     def get_context_string_for_agent(self, agent_name: str, query: str = "", project_id: str = "default_project") -> str:

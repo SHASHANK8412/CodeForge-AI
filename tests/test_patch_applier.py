@@ -1,5 +1,3 @@
-import pytest
-from pathlib import Path
 from backend.review.patch_applier import PatchApplier
 
 

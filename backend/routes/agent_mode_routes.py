@@ -15,13 +15,12 @@ Endpoints:
 - POST   /api/agents/tasks/{task_id}/save-memory
 """
 
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException, Query, Body, status
+from typing import List, Optional
+from fastapi import APIRouter, HTTPException, Query, status
 from pydantic import BaseModel, Field
 
 from backend.agents.agent_mode_service import (
-    global_agent_mode_service,
-    TaskStatus
+    global_agent_mode_service
 )
 from backend.memory.ai_memory_service import global_ai_memory_service, MemoryCategory, MemoryImportance, MemoryScope
 

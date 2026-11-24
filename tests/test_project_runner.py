@@ -5,9 +5,8 @@ Unit and Real Integration Tests for AIForge ProjectRunner & SandboxExecutor (Pha
 import sys
 import shutil
 import pytest
-from pathlib import Path
 from backend.execution.project_runner import global_project_runner
-from backend.execution.models import ExecutionStatus, ExecutionResult
+from backend.execution.models import ExecutionStatus
 from backend.graph.project_state import ProjectState
 from backend.graph.parallel_workflow import execution_validation_node
 

@@ -5,7 +5,6 @@ Builds side-by-side comparison matrices and scorecards comparing Current vs Opti
 """
 
 import logging
-from typing import List
 
 from backend.architecture_simulator.models import (
     ArchitectureScenario, ComparisonMatrix, SimulatorScorecard

@@ -6,7 +6,7 @@ Exposes REST APIs for error monitoring, root cause analysis, self-healing pipeli
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
-from typing import Dict, Any, Optional, List, Union
+from typing import Dict, Any, Optional, Union
 
 from backend.self_healing.error_monitor import global_error_monitor
 from backend.self_healing.root_cause import global_root_cause_analyzer
@@ -14,9 +14,6 @@ from backend.self_healing.fix_generator import global_fix_generator
 from backend.self_healing.learning_store import global_learning_store
 from backend.self_healing.retry_manager import global_retry_manager
 from backend.services.retry_manager import global_retry_manager_service
-from backend.agents.error_analyzer import global_error_analyzer
-from backend.agents.root_cause import global_root_cause_finder
-from backend.agents.self_healing import global_self_healing_agent
 
 router = APIRouter(tags=["Autonomous Error Detection & Self-Healing Pipeline"])
 

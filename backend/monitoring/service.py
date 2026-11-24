@@ -8,10 +8,8 @@ alert evaluations, and Performance Engineer metric evidence benchmarking.
 import os
 import json
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
-from backend.monitoring.prometheus import global_prometheus_registry
-from backend.monitoring.alerts import global_alert_evaluator
 
 _logger = logging.getLogger("aiforge.monitoring.service")
 

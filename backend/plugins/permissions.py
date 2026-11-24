@@ -5,7 +5,7 @@ Manages and verifies plugin security permissions (repo.read, repo.write, filesys
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 
 _logger = logging.getLogger("aiforge.plugins.permissions")
 

@@ -10,7 +10,7 @@ import random
 import logging
 from typing import Callable, Any, Optional, Dict, Tuple
 
-from backend.performance.models import CircuitState, ErrorCategory
+from backend.performance.models import CircuitState
 from backend.performance.config import global_performance_config
 
 logger = logging.getLogger("aiforge.performance.resilience")

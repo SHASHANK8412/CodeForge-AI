@@ -6,7 +6,7 @@ evidence recommendations (distinguishing OBSERVED vs PREDICTED metrics).
 """
 
 import logging
-from typing import Dict, Any, Tuple
+from typing import Tuple
 
 from backend.kubernetes.models import K8sScaleRequest
 

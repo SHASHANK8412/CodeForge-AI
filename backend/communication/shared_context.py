@@ -6,7 +6,7 @@ Provides shared state management, artifact storage, and agent output retrieval a
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 
 _logger = logging.getLogger("aiforge.communication.context")
 

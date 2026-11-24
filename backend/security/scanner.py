@@ -16,7 +16,7 @@ import ast
 import re
 import secrets
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, List
 
 from backend.security.models import SecurityFinding, Severity, FindingStatus
 

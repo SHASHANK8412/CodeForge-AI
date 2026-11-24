@@ -1,7 +1,5 @@
-import os
 import logging
-from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict
 
 from backend.rag.splitter import global_text_splitter
 from backend.rag.embedding_service import global_embedding_service

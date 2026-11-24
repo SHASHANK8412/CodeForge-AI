@@ -1,4 +1,3 @@
-import pytest
 from backend.agents.requirement_fidelity_agent import RequirementFidelityAgent
 from backend.validation.quality_score import QualityScoreCalculator
 from backend.exporter.gate import ExportGate
@@ -74,7 +73,7 @@ def test_export_gate_denies_on_fidelity_failure():
     }
 
     # Mock Path.exists to true
-    from unittest.mock import patch, MagicMock
+    from unittest.mock import patch
     with patch("pathlib.Path.exists", return_value=True):
         with patch("pathlib.Path.is_dir", return_value=True):
             res = gate.validate_state(state)

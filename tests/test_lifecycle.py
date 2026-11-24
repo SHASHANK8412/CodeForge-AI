@@ -1,5 +1,4 @@
 import pytest
-from pathlib import Path
 from backend.plugins.manager import PluginManager
 
 class MockSamplePlugin:

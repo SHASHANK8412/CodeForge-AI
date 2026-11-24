@@ -1,7 +1,6 @@
 import re
-import json
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.quality.analyzer import global_code_analyzer
 from backend.quality.security import global_security_scanner

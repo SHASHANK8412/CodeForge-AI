@@ -4,10 +4,8 @@ AIForge Autonomous Engineering Platform — PlaceholderDetector
 Detects placeholder code, comment-only files, TODO stubs, and abbreviated implementations.
 """
 
-import re
 import logging
-from typing import Dict, Any, List
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 _logger = logging.getLogger("aiforge.validation.placeholder")
 

@@ -1,7 +1,6 @@
 import logging
-import zipfile
 from pathlib import Path
-from typing import Dict, Any
+from typing import Dict
 
 _logger = logging.getLogger("aiforge.performance")
 
@@ -107,7 +106,7 @@ This command builds the images, establishes bridging networks, and sets up persi
 
         # Append deployment instructions to README.md
         readme_path = project_path / "README.md"
-        instructions = f"\n\n## 🚀 Deployment & DevOps\nPlease refer to the [Deployment Guide](docs/DEPLOYMENT.md) for full instructions.\n"
+        instructions = "\n\n## 🚀 Deployment & DevOps\nPlease refer to the [Deployment Guide](docs/DEPLOYMENT.md) for full instructions.\n"
         
         if readme_path.exists():
             with open(readme_path, "a", encoding="utf-8") as f:

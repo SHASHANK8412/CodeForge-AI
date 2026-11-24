@@ -5,7 +5,7 @@ Performs semantic and keyword queries across historical decisions, code patterns
 """
 
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 from backend.knowledge.project_memory import global_project_memory_store
 
 _logger = logging.getLogger("aiforge.knowledge.retriever")

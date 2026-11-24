@@ -8,7 +8,7 @@ Endpoints:
 
 from fastapi import APIRouter
 from pydantic import BaseModel
-from typing import Optional, List, Dict, Any
+from typing import Optional
 
 from backend.learning.reflection import global_ai_reflection_engine
 from backend.learning.feedback import global_feedback_engine

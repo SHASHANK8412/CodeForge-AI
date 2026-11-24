@@ -8,9 +8,9 @@ import re
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List
+from typing import Dict, Any
 
-from backend.observability.models import TraceSpan, SpanKind, DistributedTrace
+from backend.observability.models import TraceSpan, SpanKind
 
 _logger = logging.getLogger("aiforge.observability.tracer")
 

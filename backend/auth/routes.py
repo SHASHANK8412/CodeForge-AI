@@ -2,11 +2,9 @@ from fastapi import APIRouter, HTTPException, Response, Depends, status
 from backend.auth.schemas import (
     UserRegisterRequest,
     UserLoginRequest,
-    UserResponse,
     ForgotPasswordRequest,
     ResetPasswordRequest,
-    ApiKeyCreateRequest,
-    ApiKeyResponse
+    ApiKeyCreateRequest
 )
 from backend.auth.service import (
     register_user,

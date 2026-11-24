@@ -6,7 +6,7 @@ Manages python kubernetes-client SDK connections with in-memory mock cluster fal
 
 import os
 import logging
-from typing import Any, Optional
+from typing import Optional
 
 _logger = logging.getLogger("aiforge.kubernetes.client")
 

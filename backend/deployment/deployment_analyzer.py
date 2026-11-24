@@ -9,11 +9,10 @@ Inspects codebase manifests and workspace files to determine:
 - Health-check endpoints and container readiness
 """
 
-import json
 import re
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
 _logger = logging.getLogger("aiforge.deployment.analyzer")

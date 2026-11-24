@@ -4,9 +4,8 @@ AIForge Day 16 — Parallel Candidate Architect Proposal Generator
 Produces 3 competing structured proposals (Candidate A, B, C) independently and concurrently.
 """
 
-import asyncio
 import logging
-from typing import List, Dict, Any
+from typing import List
 
 from backend.debate.models import ArchitectureProposal
 from backend.debate.evidence import global_evidence_collector

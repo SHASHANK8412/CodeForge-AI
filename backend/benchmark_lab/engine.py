@@ -8,13 +8,12 @@ resource limits, concurrency control, out-of-band validation, and cancellation.
 import os
 import sys
 import time
-import shutil
 import asyncio
 import logging
 import subprocess
 from pathlib import Path
 from datetime import datetime, timezone
-from typing import Dict, Any, List, Optional, Callable, Awaitable
+from typing import Dict, Any, Optional, Callable, Awaitable
 
 from backend.benchmark_lab.models import (
     BenchmarkTask,
@@ -24,7 +23,6 @@ from backend.benchmark_lab.models import (
     WorkflowType,
 )
 from backend.benchmark_lab.tasks.library import get_task_by_id, ALL_BENCHMARK_TASKS
-from backend.benchmark_lab.config_manager import global_config_manager
 from backend.benchmark_lab.evaluator import global_objective_evaluator
 from backend.execution.code_extractor import global_code_extractor
 

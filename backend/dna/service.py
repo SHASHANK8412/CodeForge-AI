@@ -5,7 +5,7 @@ Manages project graph isolation, caching, real-time generation updates, and erro
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Optional
 
 from backend.dna.models import EngineeringDNAGraph, ImpactAnalysisResult
 from backend.dna.analyzer import global_dna_analyzer

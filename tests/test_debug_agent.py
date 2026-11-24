@@ -4,10 +4,9 @@ Unit and Real Integration Tests for AIForge DebugAgent & DebugResult (Phase 8)
 
 import shutil
 import pytest
-from pathlib import Path
 from backend.agents.debug_agent import DebugAgent, global_debug_agent
 from backend.agents.testing_agent import TestingAgent
-from backend.execution.models import DebugResult, TestResult, TestFailureDetail
+from backend.execution.models import DebugResult
 from backend.execution.project_runner import global_project_runner
 from backend.graph.project_state import ProjectState
 

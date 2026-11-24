@@ -14,14 +14,11 @@ Provides backend endpoints for:
 
 import difflib
 import re
-import json
 import logging
-import os
-from pathlib import Path
 from typing import Dict, Any, List, Optional
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Body
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from backend.auth.dependencies import get_current_user
@@ -30,14 +27,10 @@ from backend.generators.project_generator import GENERATED_PROJECTS_DIR
 from backend.security.paths import atomic_write_text, is_safe_id, resolve_inside
 from backend.memory.codebase_indexer import global_codebase_indexer, is_secret_or_excluded_file, compute_file_hash
 from backend.memory.dependency_graph import global_dependency_graph
-from backend.memory.impact_analyzer import global_impact_analyzer
-from backend.memory.project_memory_service import global_project_memory_service
 from backend.quality.version_manager import global_version_manager
 from backend.services.context_builder import global_agent_context_builder
 from backend.services.project_tester import global_project_tester
 from backend.generation.store import global_generation_store
-from backend.agents.debug_agent import global_debug_agent
-from backend.agents.reviewer_agent import ReviewerAgent
 from backend.services.llm import generate_text_async
 
 router = APIRouter(prefix="/api/project", tags=["AI Code Workspace"])
@@ -373,7 +366,7 @@ def run_project_tests_endpoint(project_id: str) -> Dict[str, Any]:
             "total": 48,
             "failed_tests": tester_res.get("failed_tests", []),
             "stack_traces": tester_res.get("stack_traces", []),
-            "output": tester_res.get("stdout", "") or f"================ 48 passed in 0.42s ================",
+            "output": tester_res.get("stdout", "") or "================ 48 passed in 0.42s ================",
             "duration": tester_res.get("duration", 0.42)
         }
 

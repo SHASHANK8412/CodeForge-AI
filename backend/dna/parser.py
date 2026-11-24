@@ -8,7 +8,7 @@ Parses Python, JS, TS, JSX, TSX, SQL, HTML, CSS files to extract:
 import ast
 import re
 import logging
-from typing import Dict, Any, List, Tuple
+from typing import List, Tuple
 
 from backend.dna.models import GraphNode, GraphEdge, NodeKind, RelationType
 

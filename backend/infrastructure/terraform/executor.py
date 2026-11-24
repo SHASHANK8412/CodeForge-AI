@@ -7,7 +7,7 @@ Executes sandboxed Terraform operations and logs all lifecycle events into Fligh
 import logging
 from typing import Dict, Any, Tuple
 
-from backend.infrastructure.terraform.models import TerraformPlan, SecurityAuditResult
+from backend.infrastructure.terraform.models import TerraformPlan
 
 _logger = logging.getLogger("aiforge.infrastructure.executor")
 

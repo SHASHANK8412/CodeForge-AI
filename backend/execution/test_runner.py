@@ -6,11 +6,9 @@ Calculates passed, failed, and total test counts.
 """
 
 import logging
-from typing import List, Dict, Any, Optional
 
 from backend.execution.models import (
     CodeArtifact,
-    ExecutionResult,
     ExecutionStatus,
     TestResult
 )

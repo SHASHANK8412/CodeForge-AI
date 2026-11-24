@@ -5,7 +5,7 @@ Configures liveness, readiness, and startup probes bound to real application /he
 """
 
 import logging
-from typing import Dict, Any
+from typing import Dict
 
 from backend.kubernetes.models import K8sHealthProbe
 

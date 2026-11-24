@@ -8,7 +8,7 @@ Supports incremental re-indexing and hash-based cache invalidation.
 import os
 import hashlib
 import logging
-from typing import Dict, List, Set, Tuple, Optional
+from typing import Dict, List, Optional
 
 from backend.repository.models import (
     RepositoryInfo,

@@ -5,19 +5,14 @@ Coordinates AI PR Reviews, Copilot integrations, Incident PR triggers, Evolution
 ADR file generation, and PR dashboard reporting.
 """
 
-import os
-import json
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
-from backend.github.client import get_github_client
-from backend.github.repositories import global_repository_analyzer
 from backend.github.branches import global_branch_manager
 from backend.github.commits import global_commit_manager
 from backend.github.pull_requests import global_pr_generator
-from backend.github.actions import global_ci_detector
 from backend.github.models import (
-    PullRequest, ReviewResult, ReviewDecisionEnum, CIStatusEnum, ChangePlan
+    PullRequest, ReviewResult, ReviewDecisionEnum
 )
 
 _logger = logging.getLogger("aiforge.github.service")

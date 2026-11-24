@@ -6,7 +6,7 @@ the ripple impact across the codebase (routes, components, database models, and 
 """
 
 import logging
-from typing import Dict, Any, List, Set, Optional
+from typing import List, Set
 from pydantic import BaseModel, Field
 
 from backend.memory.codebase_indexer import global_codebase_indexer

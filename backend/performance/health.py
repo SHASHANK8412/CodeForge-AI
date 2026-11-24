@@ -11,7 +11,6 @@ from typing import Dict, Any
 
 from backend.performance.models import HealthStatus
 from backend.performance.resilience import global_circuit_breaker_registry
-from backend.performance.cache_manager import global_cache_manager
 
 logger = logging.getLogger("aiforge.performance.health")
 

@@ -6,10 +6,9 @@ container state, and Playwright smoke tests to detect application incidents.
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 
 from backend.devops.service import global_devops_service
-from backend.browser_testing.service import global_browser_service
 
 _logger = logging.getLogger("aiforge.incidents.detector")
 

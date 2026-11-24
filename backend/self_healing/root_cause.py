@@ -6,7 +6,7 @@ Performs Root Cause Analysis (RCA) on error logs and tracebacks to isolate the u
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.self_healing.root_cause")
 

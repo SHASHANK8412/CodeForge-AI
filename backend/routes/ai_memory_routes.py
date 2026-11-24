@@ -13,8 +13,8 @@ Endpoints for:
 - DELETE /api/memory/clear/all
 """
 
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException, Query, Body, status
+from typing import List, Optional
+from fastapi import APIRouter, HTTPException, Query, status
 from pydantic import BaseModel, Field
 
 from backend.memory.ai_memory_service import (

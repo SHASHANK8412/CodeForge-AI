@@ -6,7 +6,7 @@ Judge Decisions, Architecture Decision Records (ADRs), and Debate Sessions.
 """
 
 from enum import Enum
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
 

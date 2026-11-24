@@ -5,7 +5,6 @@ Prevents concurrent duplicate expensive workflows (e.g. parallel project generat
 using Redis locks with enforced TTL expiration (no infinite locks).
 """
 
-import time
 import secrets
 import logging
 from contextlib import contextmanager

@@ -6,7 +6,7 @@ Provides event publishing, agent subscriptions, and event timeline tracking acro
 
 import time
 import logging
-from typing import Dict, Any, List, Callable, Optional
+from typing import Dict, Any, List, Callable
 
 _logger = logging.getLogger("aiforge.communication.events")
 

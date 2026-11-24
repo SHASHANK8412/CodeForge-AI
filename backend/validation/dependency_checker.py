@@ -1,7 +1,6 @@
 import json
 import re
 import time
-import sys
 import logging
 from pathlib import Path
 from backend.validation.models import ValidationResult

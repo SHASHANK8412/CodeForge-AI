@@ -6,7 +6,7 @@ Generates SPDX-compliant Software Bill of Materials (sbom.json) and license risk
 
 import json
 import logging
-from typing import Dict, Any, List
+from typing import Dict, List
 from pydantic import BaseModel, Field
 
 _logger = logging.getLogger("aiforge.security.sbom")

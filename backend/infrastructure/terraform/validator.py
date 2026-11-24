@@ -5,7 +5,7 @@ Performs static HCL syntax and structural validation in an isolated sandbox.
 """
 
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.infrastructure.validator")
 

@@ -1,5 +1,5 @@
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.agents.product_manager import global_product_manager_agent
 from backend.project_manager.epics import global_epic_generator

@@ -7,7 +7,6 @@ affected file lists, and multi-agent coordination plans.
 
 import secrets
 import logging
-from typing import Dict, Any, List
 
 from backend.copilot.models import CopilotPlan, CopilotIntent, ActionCategory, CopilotContext
 

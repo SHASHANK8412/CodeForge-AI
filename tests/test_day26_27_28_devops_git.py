@@ -1,8 +1,4 @@
-import os
-import shutil
 import pytest
-import subprocess
-from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.main import app

@@ -5,22 +5,17 @@ Unifies code security scanning, secret scanning, dependency audits,
 prompt injection defense, security scoring (0-100), audit logs, and false positive management.
 """
 
-import json
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List
 
 from backend.security.models import (
-    SecurityReport, SecurityFinding, SecretFinding, DependencyScanResult,
-    Severity, FindingStatus, SecurityAuditEvent, PromptGuardResult
+    SecurityReport, Severity, FindingStatus, SecurityAuditEvent
 )
 from backend.security.secrets import global_secret_scanner
 from backend.security.scanner import global_code_security_scanner
 from backend.security.dependencies import global_dependency_scanner
-from backend.security.prompt_guard import global_prompt_guard
-from backend.security.permissions import global_security_permissions
-from backend.security.sandbox import global_docker_sandbox
 
 _logger = logging.getLogger("aiforge.security.service")
 

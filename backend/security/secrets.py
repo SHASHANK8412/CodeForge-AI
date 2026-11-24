@@ -8,7 +8,7 @@ Redacts secrets automatically (e.g. sk-****abcd).
 
 import re
 import logging
-from typing import Dict, Any, List, Tuple
+from typing import Dict, List, Tuple
 
 from backend.security.models import SecretFinding, Severity
 

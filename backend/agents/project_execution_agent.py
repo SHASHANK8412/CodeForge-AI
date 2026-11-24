@@ -1,5 +1,5 @@
 import logging
-from typing import Dict, Any, List
+from typing import Dict, List
 from pydantic import BaseModel, Field
 from backend.agents.base_agent import BaseAgent
 

@@ -6,7 +6,6 @@ Verifies backend GET /health /healthz endpoints and frontend asset/API connectiv
 
 import logging
 from datetime import datetime
-from typing import Dict, Any
 
 from backend.devops.models import HealthCheckResult
 

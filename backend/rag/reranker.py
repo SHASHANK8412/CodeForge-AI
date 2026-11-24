@@ -6,7 +6,7 @@ filters by a minimum relevance threshold. Without the model, a keyword-overlap p
 """
 import re
 import logging
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 
 from backend.rag.models import RetrievalCandidate, RetrievalDecision
 from backend.rag.config import global_rag_config

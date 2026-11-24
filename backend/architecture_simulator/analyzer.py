@@ -6,7 +6,6 @@ from Engineering DNA without inventing components.
 """
 
 import logging
-from typing import Dict, Any, List
 
 from backend.architecture_simulator.models import (
     ArchitectureDiagram, ArchitectureNode, ArchitectureEdge, ArchitectureNodeType

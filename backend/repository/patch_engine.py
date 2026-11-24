@@ -7,8 +7,6 @@ Enforces MAX_FILES_PER_CHANGE limit and path security sandbox.
 
 import os
 import hashlib
-import shutil
-import tempfile
 import logging
 from typing import List, Dict, Tuple, Optional
 

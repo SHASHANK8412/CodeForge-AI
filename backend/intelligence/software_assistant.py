@@ -6,11 +6,8 @@ dependencies, and decisions using Code + Day 12 Memory + Day 13 RAG + DNA Graph.
 """
 
 import logging
-from typing import Dict, Any, List, Optional
 
-from backend.intelligence.models import SoftwareAssistantQuery, SoftwareAssistantResponse
-from backend.memory.memory_manager import memory_manager
-from backend.rag.pipeline import global_rag_pipeline
+from backend.intelligence.models import SoftwareAssistantResponse
 
 _logger = logging.getLogger("aiforge.intelligence.software_assistant")
 

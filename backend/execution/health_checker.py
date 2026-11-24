@@ -8,8 +8,8 @@ Does NOT declare services 'RUNNING' or 'HEALTHY' without successful HTTP respons
 import time
 import httpx
 import logging
-from typing import Dict, Any, Optional
-from pydantic import BaseModel, Field
+from typing import Optional
+from pydantic import BaseModel
 
 _logger = logging.getLogger("aiforge.execution.health_checker")
 

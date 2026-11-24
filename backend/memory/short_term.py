@@ -1,6 +1,5 @@
 import logging
 from typing import Dict, Any, List, Optional
-from backend.memory.models import DecisionRecord
 
 logger = logging.getLogger("aiforge.memory.short_term")
 

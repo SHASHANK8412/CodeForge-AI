@@ -1,4 +1,3 @@
-import pytest
 from backend.plugins.registry import PluginRegistry
 
 def test_registry_lifecycle():

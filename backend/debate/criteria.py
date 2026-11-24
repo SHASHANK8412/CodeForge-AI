@@ -12,7 +12,7 @@ Default Criteria Weights:
 - AIForge Compatibility:   5%
 """
 
-from typing import Dict, Any
+from typing import Dict
 
 DEFAULT_CRITERIA_WEIGHTS: Dict[str, float] = {
     "requirements_fit": 0.25,

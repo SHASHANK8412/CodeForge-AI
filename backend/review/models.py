@@ -5,7 +5,7 @@ Typed schemas for Review Decisions, Critique Issues, Critique Results,
 and Refinement Results.
 """
 
-from typing import List, Dict, Any, Optional
+from typing import List
 from pydantic import BaseModel, Field
 
 

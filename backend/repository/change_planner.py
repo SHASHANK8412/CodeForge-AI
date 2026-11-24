@@ -5,7 +5,7 @@ Constructs a structured ChangePlan for proposed repository modifications.
 """
 
 import logging
-from typing import List, Dict, Any, Optional
+from typing import List, Dict
 
 from backend.repository.models import RepositoryTask, ImpactAnalysis, ChangePlan
 from backend.repository.indexer import RepositoryIndex

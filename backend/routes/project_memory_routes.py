@@ -9,10 +9,9 @@ Provides endpoints for:
 - Project version lineage and reopening
 """
 
-import json
 import logging
 from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException, Query, Body
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from backend.memory.project_memory_service import global_project_memory_service

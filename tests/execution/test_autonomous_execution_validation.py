@@ -29,8 +29,6 @@ from backend.execution.autonomous_execution_engine import (
     SubprocessSandboxRunner,
 )
 from backend.execution.project_detector import ProjectDetector
-from backend.agents.debug_agent import DebugAgent
-from backend.agents.testing_agent import TestingAgent
 
 client = TestClient(app)
 

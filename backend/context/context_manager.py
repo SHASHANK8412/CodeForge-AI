@@ -12,7 +12,7 @@ Centralized orchestrator for multi-turn conversation intelligence:
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Optional
 from backend.memory.conversation_manager import ConversationManager
 from backend.context.models import ConversationMessage, ContextResult
 from backend.context.followup_detector import global_followup_detector

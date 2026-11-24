@@ -1,4 +1,3 @@
-import pytest
 from backend.plugins.permissions import PermissionValidator
 
 def test_permissions_sandbox():

@@ -5,8 +5,6 @@ Provides MetricsService tracking quantitative counters, latency histograms,
 and Time To First Token (TTFT).
 """
 
-import time
-import math
 import threading
 from typing import Dict, Any, List
 import logging

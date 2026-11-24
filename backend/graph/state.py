@@ -1,4 +1,4 @@
-from typing import Dict, Any, List, TypedDict, Optional
+from typing import Dict, Any, List, TypedDict
 
 
 class WorkflowState(TypedDict, total=False):

@@ -6,7 +6,6 @@ Adversarial Security Hunter (Bug Bounty), Multi-Agent Debate Arena,
 Talk to Your Software Assistant, and Autonomous Production Readiness CTO Gate.
 """
 
-from enum import Enum
 from typing import Dict, Any, List, Optional
 from pydantic import BaseModel, Field
 

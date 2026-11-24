@@ -61,8 +61,6 @@ from backend.repository.indexer import global_repository_indexer
 from backend.repository.task_analyzer import global_repository_task_analyzer
 from backend.repository.impact_analyzer import global_impact_analyzer
 from backend.repository.retriever import global_repository_context_retriever
-from backend.repository.change_planner import global_change_planner
-from backend.repository.patch_engine import global_patch_engine, FilePatch
 from backend.performance.policy_engine import global_execution_policy_engine
 from backend.performance.tracer import global_request_tracer
 from backend.performance.models import PipelinePath

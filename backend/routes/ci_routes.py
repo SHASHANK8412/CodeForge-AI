@@ -9,11 +9,11 @@ Endpoints:
 """
 
 import logging
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel, Field
+from typing import Dict, Optional
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
 
-from backend.ci.models import CIConfig, CIPipelineResult
+from backend.ci.models import CIConfig
 from backend.ci.pipeline import global_ci_pipeline_engine
 from backend.ci.history_store import global_ci_history_store
 from backend.ci.github_actions_generator import global_github_actions_generator

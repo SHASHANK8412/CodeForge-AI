@@ -2,7 +2,6 @@ import json
 import logging
 from pathlib import Path
 from backend.services.llm import generate_text_async
-from backend.config import REVIEW_MODEL
 
 _logger = logging.getLogger("aiforge.performance")
 

@@ -6,7 +6,7 @@ Sliding window rate limiter using Redis for FastAPI endpoints.
 
 import time
 import logging
-from typing import Dict, Any, Tuple, Optional
+from typing import Tuple
 
 from backend.cache.redis import get_redis_client
 

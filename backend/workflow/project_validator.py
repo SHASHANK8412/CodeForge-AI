@@ -6,7 +6,7 @@ Audits generated project directories for duplicate content, missing required fil
 
 import logging
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.workflow.validator")
 

@@ -9,7 +9,6 @@ Automated execution of static analysis tools:
 Integrates into Quality Gates to reject low-quality generated code.
 """
 
-import re
 import logging
 from typing import Dict, Any, List
 

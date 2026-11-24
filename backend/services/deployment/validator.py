@@ -1,6 +1,5 @@
-import re
 import logging
-from typing import Dict, List, Set, Any
+from typing import Dict, List, Any
 from backend.services.deployment.deployment_report import DeploymentReadinessReport
 
 _logger = logging.getLogger("aiforge.performance")

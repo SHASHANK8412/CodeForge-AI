@@ -9,7 +9,7 @@ import time
 import shutil
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 
 from backend.ci.models import CIStageResult, CIStageStatus
 from backend.ci.stages.base_stage import CIStageBase

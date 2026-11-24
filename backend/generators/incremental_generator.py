@@ -16,9 +16,8 @@ Fully dynamic LLM-driven project generator implementing 12-Phase Refactoring Arc
 import json
 import logging
 import re
-from typing import Dict, Any, List, Set, Optional
+from typing import Dict, Any, Optional
 from backend.memory.project_memory import ProjectMemoryStore
-from backend.services.llm import generate_text
 
 _logger = logging.getLogger("aiforge.generators.incremental_generator")
 
@@ -466,9 +465,9 @@ class IncrementalProjectGenerator:
             f"Autonomously engineered for **{domain}** by **AIForge Dynamic LLM Engine**.\n\n"
             f"## 📋 Target Users\n"
             + "\n".join([f"- {u}" for u in spec.get("target_users", ["Users"])]) + "\n\n"
-            f"## 🚀 Core Features\n"
+            "## 🚀 Core Features\n"
             + "\n".join([f"- {f}" for f in spec.get("features", ["Core Feature"])]) + "\n\n"
-            f"## ⚡ Dynamic REST API Endpoints\n"
+            "## ⚡ Dynamic REST API Endpoints\n"
             + "\n".join([f"- `{r.get('prefix', '/api')}` ({r.get('tag', 'Core')})" for r in routers]) + "\n"
         )
         memory.save_file("README.md", readme, "Documentation Suite")

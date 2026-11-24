@@ -1,4 +1,3 @@
-import pytest
 from backend.review.test_parser import TestParser
 
 

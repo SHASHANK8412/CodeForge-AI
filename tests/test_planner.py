@@ -8,7 +8,6 @@ project_root = Path(__file__).resolve().parent.parent
 sys.path.append(str(project_root))
 
 from backend.agents.planner_agent import PlannerAgent
-from backend.schemas.agent_contract import ProjectSpec
 
 
 def test_planner_valid_json_parsing():

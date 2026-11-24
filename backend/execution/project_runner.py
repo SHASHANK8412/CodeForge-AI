@@ -12,7 +12,7 @@ import tempfile
 import json
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 
 from backend.execution.models import (

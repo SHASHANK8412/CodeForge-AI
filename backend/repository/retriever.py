@@ -7,7 +7,7 @@ Enforces context reduction (DOES NOT SEND THE ENTIRE REPOSITORY TO THE LLM).
 
 import os
 import logging
-from typing import List, Dict, Any, Optional, Tuple
+from typing import List, Tuple
 
 from backend.repository.models import RepositoryTask, ImpactAnalysis
 from backend.repository.indexer import RepositoryIndex

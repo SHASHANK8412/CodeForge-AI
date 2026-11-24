@@ -6,7 +6,7 @@ Manages PyGithub client interactions with token encryption/scrubbing and offline
 
 import os
 import logging
-from typing import Any, Optional
+from typing import Optional
 
 _logger = logging.getLogger("aiforge.github.client")
 

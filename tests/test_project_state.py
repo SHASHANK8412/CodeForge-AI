@@ -2,7 +2,6 @@
 Unit tests for AIForge ProjectState structure and reducer functions
 """
 
-import pytest
 from backend.graph.project_state import (
     ProjectState,
     _merge_errors,

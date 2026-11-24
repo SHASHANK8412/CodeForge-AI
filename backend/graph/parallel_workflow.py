@@ -5,7 +5,6 @@ import json
 import re
 import time
 import contextvars
-from time import perf_counter
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
@@ -42,11 +41,8 @@ from backend.graph.profiler import workflow_profiler
 from backend.services.cache_service import global_cache_service
 from backend.services.llm import LLMUnavailableError
 from backend.services.validator import global_stage_validator
-from backend.services.project_builder import global_structured_project_builder
 from backend.services.prompt_builder import global_prompt_builder
-from backend.quality.duplicate_detector import global_duplicate_detector
 from backend.memory.memory_manager import memory_manager
-from backend.execution.project_runner import global_project_runner
 from backend.agents.debug_agent import global_debug_agent
 
 from backend.services.project_assembler import global_project_assembler
@@ -535,7 +531,6 @@ async def database_node(state: ProjectState) -> dict:
     }
 
 
-from backend.validation.file_integrity import global_file_integrity_validator
 
 MAX_FILE_REGENERATION_ATTEMPTS = int(os.getenv("MAX_FILE_REGENERATION_ATTEMPTS", 3))
 
@@ -1151,10 +1146,9 @@ from backend.memory.project_memory_service import global_project_memory_service
 from backend.execution.models import MemoryRecord
 
 
-from backend.execution.failure_classifier import classify_test_failure, FailureCategory
 from backend.agents.repair_agent import global_repair_agent
 from backend.quality.version_manager import global_version_manager, overall_quality_score
-from backend.quality.gates import evaluate_quality_gates, GateStatus
+from backend.quality.gates import GateStatus
 
 MAX_REPAIR_ATTEMPTS = int(os.getenv("MAX_REPAIR_ATTEMPTS", 3))
 

@@ -6,7 +6,7 @@ Detects reusable software patterns (Dashboard, Authentication, REST API, Admin P
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 _logger = logging.getLogger("aiforge.learning.pattern_detector")
 

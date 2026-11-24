@@ -11,7 +11,7 @@ import logging
 from pathlib import Path
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional
-from backend.execution.models import ExportValidationResult, ExportResult
+from backend.execution.models import ExportValidationResult
 
 _logger = logging.getLogger("aiforge.exporter.gate")
 

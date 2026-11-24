@@ -6,7 +6,7 @@ Worker node execution framework that registers with cluster schedulers, executes
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.distributed.worker")
 

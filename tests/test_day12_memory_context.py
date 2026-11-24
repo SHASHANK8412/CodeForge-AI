@@ -4,17 +4,14 @@ tests/test_day12_memory_context.py
 Comprehensive tests for Day 12 Persistent Agent Memory & Context Management.
 """
 
-import json
 import pytest
-from unittest.mock import patch
 from fastapi.testclient import TestClient
 
-from backend.memory.models import ProjectMemory, DecisionRecord, MemoryType, ImportanceLevel
-from backend.memory.short_term import global_short_term_memory
-from backend.memory.long_term import global_long_term_memory, LongTermMemory
+from backend.memory.models import MemoryType, ImportanceLevel
+from backend.memory.long_term import LongTermMemory
 from backend.memory.memory_manager import global_memory_manager, MemoryManager
-from backend.services.context_builder import build_agent_context, global_agent_context_builder
-from backend.memory.retrieval import retrieve_relevant_memory, global_memory_retriever
+from backend.services.context_builder import build_agent_context
+from backend.memory.retrieval import retrieve_relevant_memory
 
 
 @pytest.fixture()

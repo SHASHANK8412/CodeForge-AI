@@ -4,7 +4,6 @@ AIForge Self-Healing Agent
 Applies autonomous targeted fixes, modifies broken files, injects missing imports, registers routers, and manages retry logic for project errors.
 """
 
-import os
 import time
 import logging
 from pathlib import Path

@@ -6,9 +6,8 @@ and triggers automatic rollback if new pods fail to achieve readiness.
 """
 
 import logging
-from typing import Dict, Any, Tuple
+from typing import Tuple
 
-from backend.kubernetes.models import K8sClusterStatus, K8sPodStatus, PodPhaseEnum
 
 _logger = logging.getLogger("aiforge.kubernetes.deployment")
 

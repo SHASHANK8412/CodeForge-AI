@@ -9,7 +9,6 @@ Automated security regression tests verifying fixes for the 20 Security Audit do
 - Input Validation & Project Workspace Isolation
 """
 
-import pytest
 import io
 import zipfile
 from fastapi.testclient import TestClient
@@ -19,7 +18,6 @@ from backend.observability.service import OpenTelemetryService, _sanitize_header
 from backend.tools.git_tool import GitTool
 from backend.tools.safety.command_validator import CommandValidator
 from backend.exporter.zipper import ProjectZipper
-from backend.validation.generated_file_validator import GeneratedFileValidator
 from backend.services.project_builder import StructuredProjectBuilder
 
 client = TestClient(app)

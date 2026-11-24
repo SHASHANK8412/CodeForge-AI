@@ -4,9 +4,8 @@ AIForge Historical Analytics Engine (Day 46)
 Records and generates trend reports: daily success rates, average build durations, common error frequencies, and model performance trends over time.
 """
 
-import time
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.analytics.trends")
 

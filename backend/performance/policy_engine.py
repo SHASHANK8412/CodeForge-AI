@@ -8,7 +8,7 @@ ExecutionPlan short-circuiting unnecessary pipeline stages.
 
 import re
 import logging
-from typing import Optional, Dict, Any
+from typing import Optional
 
 from backend.performance.models import ExecutionPlan, PipelinePath, RequestBudget
 from backend.performance.config import global_performance_config

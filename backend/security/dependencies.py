@@ -7,7 +7,7 @@ Returns structured counts and severity levels.
 
 import re
 import logging
-from typing import Dict, Any, List
+from typing import Dict, List
 
 from backend.security.models import DependencyScanResult, DependencyVulnerability, Severity
 

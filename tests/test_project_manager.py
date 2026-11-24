@@ -1,13 +1,8 @@
-import pytest
-from pathlib import Path
 from backend.project_manager.state_engine import ProjectStateEngine
 from backend.project_manager.sprint_planner import SprintPlanner
 from backend.project_manager.dependency_graph import DependencyGraph
-from backend.project_manager.task_scheduler import TaskScheduler
-from backend.project_manager.progress_tracker import ProgressTracker
 from backend.project_manager.resume_engine import ResumeEngine
 from backend.project_manager.bug_backlog import BugBacklog
-from backend.project_manager.milestone_generator import MilestoneGenerator
 from backend.project_manager.decision_store import DecisionStore
 from backend.project_manager.standup_generator import StandupGenerator
 

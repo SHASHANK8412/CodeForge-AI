@@ -9,11 +9,9 @@ import time
 import logging
 from typing import Dict, Any, List, Optional
 from backend.plugins.validator import global_plugin_manifest_validator
-from backend.plugins.permissions import global_plugin_permissions_system
 from backend.plugins.registry import global_plugin_registry
-from backend.plugins.loader import global_dynamic_plugin_loader
 
-from backend.plugins.monitor import PluginMonitor, _logger as monitor_logger
+from backend.plugins.monitor import PluginMonitor
 
 _logger = logging.getLogger("aiforge.plugins.manager")
 

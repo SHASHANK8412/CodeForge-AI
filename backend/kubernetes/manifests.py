@@ -7,7 +7,7 @@ with non-root security contexts, secret reference enforcement, and resource limi
 
 import re
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 
 from backend.kubernetes.models import K8sManifestSet, K8sResourceLimits, K8sHealthProbe
 

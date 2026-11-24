@@ -6,7 +6,6 @@ Git history, test results, security findings, performance snapshots, and deploym
 """
 
 import logging
-from typing import Dict, Any, List
 
 from backend.copilot.models import CopilotContext
 from backend.memory.service import global_engineering_memory_service

@@ -5,7 +5,7 @@ Analyzes project requirements and recommends proven reusable components, archite
 """
 
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.knowledge.recommender")
 

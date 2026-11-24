@@ -1,7 +1,5 @@
-from typing import Optional
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
-import time
 import uuid
 
 from backend.services.generation_service import global_generation_pipeline

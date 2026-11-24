@@ -8,19 +8,14 @@ Comprehensive automated test suite forcing failure conditions against:
 - Error Reporting & Security Guardrails
 """
 
-import pytest
 import asyncio
-import os
-import shutil
 import zipfile
-from pathlib import Path
 
-from backend.validation.generated_file_validator import GeneratedFileValidator, global_file_validator
+from backend.validation.generated_file_validator import global_file_validator
 from backend.validation.code_extractor import extract_files_from_agent_output, extract_all_agent_files
-from backend.services.project_builder import StructuredProjectBuilder, global_structured_project_builder
-from backend.exporter.assembler import ProjectAssembler, global_project_assembler
-from backend.exporter.validator import ProjectValidator, global_project_validator
-from backend.exporter.zipper import ProjectZipper, global_project_zipper
+from backend.services.project_builder import StructuredProjectBuilder
+from backend.exporter.validator import global_project_validator
+from backend.exporter.zipper import ProjectZipper
 from backend.utils.prompt_optimizer import optimize_prompt
 from backend.rag.pipeline import RAGPipeline
 from backend.cache.service import CacheService

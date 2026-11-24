@@ -5,7 +5,7 @@ Enforces organization infrastructure policies (Zero Public Database, Encryption 
 """
 
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.infrastructure.terraform.models import TerraformPlan, SecurityAuditResult
 

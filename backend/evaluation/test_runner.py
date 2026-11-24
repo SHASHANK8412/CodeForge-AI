@@ -7,8 +7,7 @@ parsing exit codes, stdout, and stderr into EvaluationTestSummary models.
 
 import re
 import logging
-from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 from backend.execution.project_runner import global_project_runner
 from backend.execution.models import ExecutionResult

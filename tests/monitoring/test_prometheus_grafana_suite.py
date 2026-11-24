@@ -12,14 +12,13 @@ Comprehensive unit and integration tests covering:
 8. Security Controls & Secret Redaction in Telemetry Streams
 """
 
-import json
 import pytest
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.monitoring.prometheus import PrometheusMetricsRegistry, sanitize_labels, global_prometheus_registry
-from backend.monitoring.alerts import AlertRule, AlertEvaluator, global_alert_evaluator
-from backend.monitoring.service import PrometheusGrafanaService, global_monitoring_service
+from backend.monitoring.prometheus import PrometheusMetricsRegistry, sanitize_labels
+from backend.monitoring.alerts import AlertEvaluator
+from backend.monitoring.service import PrometheusGrafanaService
 
 
 @pytest.fixture

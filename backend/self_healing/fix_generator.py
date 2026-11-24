@@ -6,7 +6,7 @@ Generates code patches to fix identified root causes, validates patches against 
 
 import time
 import logging
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.self_healing.fix_generator")
 

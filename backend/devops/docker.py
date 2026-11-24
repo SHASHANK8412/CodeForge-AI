@@ -8,9 +8,9 @@ Executes controlled Docker operations (build, run, inspect, stop) with security 
 """
 
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
-from backend.devops.models import DeploymentPlan, ResourceLimits
+from backend.devops.models import DeploymentPlan
 
 _logger = logging.getLogger("aiforge.devops.docker")
 

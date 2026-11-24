@@ -15,14 +15,12 @@ Comprehensive unit and integration tests verifying:
 11. Quality Gate & READY status check
 12. ZIP archive & Code Workspace content consistency
 """
-import ast
 import pytest
-from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.validation.generated_file_validator import GeneratedFileValidator, FileValidationResult
-from backend.validation.code_extractor import extract_files_from_agent_output, extract_all_agent_files
+from backend.validation.generated_file_validator import GeneratedFileValidator
+from backend.validation.code_extractor import extract_files_from_agent_output
 from backend.services.project_builder import StructuredProjectBuilder
 
 

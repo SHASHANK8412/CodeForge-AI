@@ -4,7 +4,7 @@ AIForge Day 16 — Debate Evidence Collector
 Retrieves claims from Project Memory, Engineering DNA, RAG, and Security checks.
 """
 
-from typing import Dict, Any, List
+from typing import List
 from backend.debate.models import EvidenceItem
 
 

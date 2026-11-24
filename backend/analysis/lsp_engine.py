@@ -5,7 +5,7 @@ Provides symbol-aware navigation, definition lookup, reference tracing, and diag
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 from backend.analysis.ast_analyzer import global_ast_analyzer
 
 _logger = logging.getLogger("aiforge.analysis.lsp_engine")

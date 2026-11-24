@@ -5,11 +5,8 @@ Defines structured application data models for Users, Projects, Agents, Runs,
 Incidents, Deployments, Architecture Decisions, Engineering Memories, and Vector Embeddings.
 """
 
-import json
 from datetime import datetime
-from typing import Dict, Any, List, Optional
-from sqlalchemy import Column, String, Float, Integer, Boolean, Text, DateTime, ForeignKey, Index
-from sqlalchemy.orm import relationship
+from sqlalchemy import Column, String, Float, Integer, Text, Index
 
 from backend.database.connection import Base
 

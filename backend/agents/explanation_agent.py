@@ -8,7 +8,7 @@ Calls LLM generation services dynamically and enforces strict semantic validatio
 
 import time
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.agents.explanation_agent")
 

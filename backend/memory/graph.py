@@ -7,11 +7,10 @@ Integrates with Engineering DNA without duplicating source-code AST graphs.
 """
 
 import logging
-from typing import Dict, Any, List
+from typing import List
 
 from backend.memory.models import MemoryGraph, MemoryNode, MemoryEdge, RelationshipType
 from backend.memory.repository import global_memory_repository
-from backend.dna.impact import global_impact_engine
 
 _logger = logging.getLogger("aiforge.memory.graph")
 

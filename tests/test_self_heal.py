@@ -1,7 +1,6 @@
 import json
 import pytest
-from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 from backend.review.self_heal import SelfHealOrchestrator
 
 

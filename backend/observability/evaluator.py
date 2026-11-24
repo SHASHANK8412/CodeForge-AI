@@ -1,4 +1,4 @@
-from typing import Dict, List, Any
+from typing import Dict, Any
 
 BENCHMARK_PROMPTS = [
     {"id": "001", "name": "Todo Application", "difficulty": "Easy", "expected_files": ["App.jsx", "main.py", "schema.sql"], "expected_tests": 12},

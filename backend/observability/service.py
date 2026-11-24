@@ -5,7 +5,6 @@ Manages OpenTelemetry trace collection, metrics calculation, performance regress
 Flight Recorder correlation, and REST API data querying.
 """
 
-import time
 import secrets
 from collections import deque
 import logging
@@ -13,13 +12,10 @@ from datetime import datetime
 from typing import Dict, Any, List, Optional
 
 from backend.observability.models import (
-    DistributedTrace, TraceSpan, SpanKind, ObservabilityMetrics,
-    PerformanceRegressionAlert, ObservabilityReadinessStatus
+    DistributedTrace, SpanKind, ObservabilityMetrics,
+    PerformanceRegressionAlert
 )
 from backend.observability.tracer import global_opentelemetry_tracer
-from backend.observability.database_telemetry import global_database_telemetry_instrumentor
-from backend.observability.dna_mapper import global_dna_trace_mapper
-from backend.observability.integration import global_telemetry_multi_system_bridge
 
 _logger = logging.getLogger("aiforge.observability.service")
 

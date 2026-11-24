@@ -11,13 +11,10 @@ Automated unit, integration, write-readback, ZIP validation, and E2E tests for:
 - Full E2E non-empty generated source code pipeline
 """
 
-import pytest
-import zipfile
-from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.validation.file_integrity import FileIntegrityValidator, FileRepresentation
+from backend.validation.file_integrity import FileIntegrityValidator
 from backend.validation.placeholder_detector import PlaceholderDetector
 from backend.validation.code_extractor import extract_files_from_agent_output
 from backend.services.project_builder import StructuredProjectBuilder

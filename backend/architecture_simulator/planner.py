@@ -7,7 +7,7 @@ Generates 7-phase migration plans and ADR records (persisted to Engineering Memo
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Tuple
+from typing import Dict, Any, Tuple
 
 from backend.architecture_simulator.models import ADRRecord, ArchitectureScenario, ComparisonMatrix
 from backend.memory.service import global_engineering_memory_service

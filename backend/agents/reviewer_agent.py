@@ -7,8 +7,6 @@ from backend.quality.gates import (
     Finding,
     FindingSeverity,
     FindingCategory,
-    QualityGate,
-    GateStatus,
     QualityReport,
     evaluate_quality_gates
 )

@@ -1,7 +1,7 @@
 """Generated projects get their own environment; their requirements never touch AIForge's."""
 import sys
 
-from backend.execution.project_env import ENV_DIRNAME, ensure_project_env, env_python, site_packages
+from backend.execution.project_env import ensure_project_env, env_python, site_packages
 from backend.execution.project_runner import ProjectRunner
 
 

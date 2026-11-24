@@ -14,9 +14,8 @@ Calculates Success Scores across 6 categories (Architecture, Code Quality, Secur
 and produces Overall AI Score (e.g. 95.6%).
 """
 
-import json
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.learning.reflection")
 

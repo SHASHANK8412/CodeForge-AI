@@ -6,7 +6,7 @@ Monitors cluster health, CPU/RAM utilization, queue sizes, active tasks, failed 
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 from backend.distributed.node_manager import global_node_manager
 from backend.distributed.task_queue import global_distributed_task_queue
 

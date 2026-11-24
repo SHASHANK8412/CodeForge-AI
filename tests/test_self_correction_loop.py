@@ -5,10 +5,7 @@ Unit and Real Integration Tests for AIForge Closed Self-Correction Loop (Phase 9
 import shutil
 import pytest
 from pathlib import Path
-from unittest.mock import AsyncMock
-from langgraph.graph import END
 from backend.graph.parallel_workflow import (
-    parallel_graph,
     debug_node,
     patch_node,
     route_after_testing,
@@ -18,9 +15,6 @@ from backend.graph.parallel_workflow import (
     testing_node
 )
 from backend.graph.project_state import ProjectState
-from backend.execution.project_runner import global_project_runner
-from backend.agents.debug_agent import global_debug_agent
-from backend.agents.testing_agent import TestingAgent
 
 
 @pytest.fixture

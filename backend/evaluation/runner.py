@@ -19,7 +19,7 @@ import time
 import json
 import argparse
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Optional
 
 project_root = Path(__file__).resolve().parent.parent.parent
 if str(project_root) not in sys.path:

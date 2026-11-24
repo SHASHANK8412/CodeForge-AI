@@ -2,14 +2,11 @@
 Unit and Real Integration Tests for AIForge Project Memory Layer (Phase 10)
 """
 
-import os
 import shutil
 import pytest
-from pathlib import Path
-from backend.execution.models import MemoryRecord, DebugResult
+from backend.execution.models import MemoryRecord
 from backend.memory.project_memory_service import (
     ProjectMemoryService,
-    global_project_memory_service,
     sanitize_memory_content
 )
 from backend.agents.debug_agent import DebugAgent

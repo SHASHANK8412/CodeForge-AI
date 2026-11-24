@@ -12,8 +12,7 @@ Exposes REST endpoints for:
 
 import os
 import logging
-from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, Optional
 import re
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -23,22 +22,18 @@ from backend.auth.dependencies import get_current_user
 from backend.auth.ownership import owned_project_folder
 from backend.github.service import global_github_service
 from backend.github.repositories import global_repository_analyzer
-from backend.github.branches import global_branch_manager
-from backend.github.commits import global_commit_manager
 from backend.github.pull_requests import global_pr_generator
 from backend.github.git_service import global_git_service
 from backend.github.github_api_service import (
     global_github_api_service,
-    GitHubAPIError,
     GitHubAuthError,
     GitHubRepoExistsError,
     GitHubRateLimitError
 )
-from backend.github.repo_store import global_github_repo_store, ProjectGitHubMetadata
+from backend.github.repo_store import global_github_repo_store
 from backend.github.publisher import (
     global_github_publisher,
-    SecurityViolationError,
-    PrePublishValidationError
+    SecurityViolationError
 )
 
 logger = logging.getLogger("aiforge.routes.github")

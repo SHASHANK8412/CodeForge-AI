@@ -8,7 +8,7 @@ Validates authentication flows, homepage rendering, CRUD operations, protected r
 import time
 import httpx
 import logging
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 from pydantic import BaseModel, Field
 
 _logger = logging.getLogger("aiforge.browser_testing.e2e_agent")

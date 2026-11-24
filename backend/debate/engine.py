@@ -13,10 +13,9 @@ Handles:
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional
 
 from backend.debate.models import (
-    DebateSession, DebateThreshold, ArchitectureProposal, JudgeDecision
+    DebateSession, DebateThreshold
 )
 from backend.debate.candidates import global_candidate_generator
 from backend.debate.judge import global_judge_agent

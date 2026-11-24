@@ -3,13 +3,12 @@ FastAPI Routes for Day 46 Enterprise Observability, Monitoring & Autonomous Oper
 ========================================================================================
 """
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Query
 from pydantic import BaseModel
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional
 
 from backend.monitoring.tracing import global_distributed_tracing
 from backend.monitoring.metrics import global_metrics_collector
-from backend.monitoring.health import global_health_checker
 from backend.monitoring.alerts import global_alert_engine
 from backend.monitoring.dashboard import global_operations_dashboard
 from backend.analytics.trends import global_historical_analytics

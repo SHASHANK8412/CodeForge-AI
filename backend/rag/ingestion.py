@@ -3,7 +3,6 @@ AIForge V2 — Day 13 Document & Repository Ingestion Pipeline
 Handles structure-aware document chunking, code symbol chunking, secret redaction,
 incremental indexing, hash versioning, and source deletion.
 """
-import os
 import re
 import time
 import hashlib
@@ -14,7 +13,6 @@ from typing import Dict, Any, List, Optional, Tuple
 from backend.rag.models import RetrievalDomain, SourceRecord, ChunkRecord
 from backend.rag.config import global_rag_config
 from backend.rag.embedding_service import global_embedding_service
-from backend.repository.indexer import global_repository_indexer
 
 logger = logging.getLogger("aiforge.rag.ingestion")
 

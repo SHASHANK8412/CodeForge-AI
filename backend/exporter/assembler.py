@@ -1,6 +1,6 @@
 import time
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.graph.state import WorkflowState
 from backend.exporter.validator import global_project_validator

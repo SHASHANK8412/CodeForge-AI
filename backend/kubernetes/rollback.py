@@ -5,7 +5,7 @@ Rolls back Kubernetes deployments to previous known-good versions and records Fl
 """
 
 import logging
-from typing import Dict, Any, Optional
+from typing import Optional
 
 from backend.kubernetes.models import K8sRollbackResult
 

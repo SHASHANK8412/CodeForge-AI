@@ -12,8 +12,7 @@ import logging
 from typing import List, Dict, Any, Optional
 
 from backend.memory.models import (
-    EngineeringMemory, MemoryType, MemoryImportance, MemoryStatus,
-    ProjectMemory, DecisionRecord, ImportanceLevel
+    EngineeringMemory, MemoryType, MemoryImportance, ProjectMemory, DecisionRecord
 )
 from backend.memory.repository import global_memory_repository
 from backend.memory.short_term import global_short_term_memory

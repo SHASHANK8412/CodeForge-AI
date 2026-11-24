@@ -6,11 +6,10 @@ with resource caps (MAX_EXECUTION_TIME, MAX_MEMORY, MAX_CPU, MAX_OUTPUT_SIZE)
 and strict host mount restrictions (no C:\\Users, home, SSH, or secret directories).
 """
 
-import os
 import subprocess
 import secrets
 import logging
-from typing import Dict, Any, List, Optional
+from typing import List
 from pathlib import Path
 
 from backend.security.models import SandboxResult

@@ -1,8 +1,7 @@
 import json
 # pyrefly: ignore [missing-import]
 import pytest
-from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 from backend.review.architecture_checker import ArchitectureChecker
 from backend.review.security_checker import SecurityChecker
@@ -13,7 +12,6 @@ from backend.review.debug import DebugAgent
 from backend.review.patch_generator import PatchGenerator
 from backend.review.patch_applier import PatchApplier
 from backend.review.quality_score import QualityScoreCalculator
-from backend.review.report_generator import ReportGenerator
 from backend.review.self_heal import SelfHealOrchestrator
 
 

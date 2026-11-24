@@ -1,7 +1,7 @@
 import re
 import json
 import logging
-from typing import Dict, Any, List, Set
+from typing import Dict, List, Set
 from backend.agents.base_agent import BaseAgent
 
 logger = logging.getLogger("aiforge.dependency_manager")

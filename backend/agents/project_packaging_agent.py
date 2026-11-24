@@ -1,5 +1,4 @@
 import logging
-from pathlib import Path
 from typing import Dict, Any
 from backend.agents.base_agent import BaseAgent
 

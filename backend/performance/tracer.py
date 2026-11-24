@@ -9,10 +9,9 @@ import time
 import uuid
 import logging
 from contextlib import contextmanager
-from typing import Optional, Dict, Any, List, Generator
+from typing import Optional, Dict, Any, Generator
 
 from backend.performance.models import RequestTrace, StageTrace, PipelinePath
-from backend.performance.config import global_performance_config
 from backend.repository.scanner import global_secret_scanner
 
 logger = logging.getLogger("aiforge.performance.tracer")

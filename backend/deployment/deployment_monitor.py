@@ -7,8 +7,8 @@ raising structured INCIDENT reports when outages or failures occur.
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
-from pydantic import BaseModel, Field
+from typing import List, Optional
+from pydantic import BaseModel
 
 _logger = logging.getLogger("aiforge.deployment.monitor")
 

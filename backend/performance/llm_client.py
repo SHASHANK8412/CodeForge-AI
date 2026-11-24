@@ -5,9 +5,8 @@ Centralized client managing LLM invocations with bounded timeouts, retries,
 circuit breaking, connection reuse, fallback models, and telemetry.
 """
 
-import time
 import logging
-from typing import Dict, Any, Optional
+from typing import Optional
 
 from backend.services.llm import global_llm_service
 from backend.performance.config import global_performance_config

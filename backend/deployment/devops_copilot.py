@@ -5,10 +5,9 @@ AI-assisted failure analysis engine for deployments, builds, and health checks.
 Inspects logs, configs, and failure signals to identify root cause and recommend fixes.
 """
 
-import re
 import logging
 from typing import Dict, Any, List, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 _logger = logging.getLogger("aiforge.deployment.copilot")
 

@@ -1,11 +1,10 @@
 import time
 import logging
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional
 
 from backend.graph.state import WorkflowState
-from backend.graph.workflow import graph
 from backend.graph.parallel import global_parallel_executor
-from backend.memory.session_manager import global_session_manager, ProjectSession
+from backend.memory.session_manager import global_session_manager
 
 logger = logging.getLogger("aiforge.graph.executor")
 

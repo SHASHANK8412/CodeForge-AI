@@ -5,7 +5,7 @@ Classifies test failures and execution exceptions into structured failure catego
 """
 
 from enum import Enum
-from typing import Dict, Any, List, Optional
+from typing import Optional
 from pydantic import BaseModel, Field
 
 

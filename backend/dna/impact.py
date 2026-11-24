@@ -11,10 +11,10 @@ Performs:
 """
 
 import logging
-from typing import Dict, Any, List, Set, Optional, Tuple
+from typing import Dict, List, Set
 
 from backend.dna.models import (
-    EngineeringDNAGraph, GraphNode, GraphEdge, NodeKind,
+    NodeKind,
     ImpactAnalysisResult, RequirementTraceResult, DeadCodeFinding,
     CircularDependencyFinding
 )

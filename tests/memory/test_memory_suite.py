@@ -19,8 +19,6 @@ from fastapi.testclient import TestClient
 from backend.main import app
 from backend.memory.repository import MemoryRepository
 from backend.memory.importance import ImportanceScoringEngine
-from backend.memory.retrieval import MemoryRetrievalEngine
-from backend.memory.consolidation import MemoryConsolidationEngine
 from backend.memory.graph import KnowledgeGraphEngine
 from backend.memory.service import EngineeringMemoryService
 from backend.memory.models import MemoryType, MemoryImportance, MemoryStatus, MemorySource

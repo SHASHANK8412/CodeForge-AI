@@ -6,16 +6,14 @@ Reciprocal Rank Fusion (RRF), Score Normalization, Deduplication, and Determinis
 import re
 import math
 import logging
-from typing import Dict, Any, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from backend.rag.models import (
     RetrievalDomain,
     ChunkRecord,
     RetrievalCandidate,
-    RetrievalDecision,
-    QueryType
+    RetrievalDecision
 )
-from backend.rag.config import global_rag_config
 from backend.rag.ingestion import global_ingestion_pipeline, DocumentIngestionPipeline
 from backend.rag.embedding_service import global_embedding_service, cosine_similarity
 from backend.repository.indexer import global_repository_indexer

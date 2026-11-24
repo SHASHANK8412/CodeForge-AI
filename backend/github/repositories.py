@@ -6,9 +6,8 @@ and populates Engineering DNA, Engineering Memory, and RAG vector stores.
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 
-from backend.github.client import get_github_client
 from backend.github.models import RepositoryConnection
 
 _logger = logging.getLogger("aiforge.github.repositories")

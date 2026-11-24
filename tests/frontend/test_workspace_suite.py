@@ -5,10 +5,8 @@ Automated tests for Code Workspace state, Review finding line parsing,
 file tree hierarchy, status bar metadata formatting, and project file loading.
 """
 
-import pytest
 from backend.services.project_builder import StructuredProjectBuilder
 from backend.review.security_checker import SecurityChecker
-from backend.validation.generated_file_validator import GeneratedFileValidator
 
 
 class TestCodeWorkspaceIntegrity:

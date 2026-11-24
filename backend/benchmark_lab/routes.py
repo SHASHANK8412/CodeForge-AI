@@ -6,11 +6,10 @@ controlled benchmark suite execution, comparison, and reporting.
 """
 
 import uuid
-import asyncio
 from datetime import datetime, timezone
-from typing import List, Dict, Any, Optional
+from typing import List, Optional
 
-from fastapi import APIRouter, HTTPException, BackgroundTasks, Query
+from fastapi import APIRouter, HTTPException, BackgroundTasks
 from pydantic import BaseModel, Field
 
 from backend.benchmark_lab.models import (

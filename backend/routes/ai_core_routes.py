@@ -16,11 +16,11 @@ Endpoints:
 - POST /api/rag/search
 """
 
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, Body, status
+from typing import Dict, Any, Optional
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 
-from backend.ai_core.agent_runtime import global_agent_runtime, AgentMode, AgentRunRecord
+from backend.ai_core.agent_runtime import global_agent_runtime, AgentMode
 from backend.ai_core.model_provider import global_model_provider
 from backend.ai_core.tool_registry import WORKSPACE_TOOLS, global_tool_registry
 from backend.auth.dependencies import get_current_user

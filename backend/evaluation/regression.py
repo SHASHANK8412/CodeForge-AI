@@ -9,7 +9,6 @@ Compares current evaluation benchmark results against saved baseline data to det
 5. Quality Improvements across prompts and categories
 """
 
-from typing import Dict, Any, Optional
 from backend.evaluation.models import BenchmarkReport, RegressionReport
 
 

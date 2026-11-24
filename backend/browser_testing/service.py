@@ -6,10 +6,10 @@ Flight Recorder event emissions, and responsive UI layout tests.
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 
 from backend.browser_testing.models import (
-    BrowserTestReport, BrowserTestResult, BrowserScenario, ViewportPreset
+    BrowserTestReport, ViewportPreset
 )
 from backend.browser_testing.generator import global_test_generator
 from backend.browser_testing.runner import global_test_runner

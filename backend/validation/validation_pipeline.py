@@ -18,7 +18,6 @@ from typing import Dict, Any, List, Optional
 from pydantic import BaseModel, Field
 
 from backend.validation.generated_file_validator import global_file_validator
-from backend.execution.project_detector import global_project_detector
 
 _logger = logging.getLogger("aiforge.validation.pipeline")
 

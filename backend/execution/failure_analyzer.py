@@ -7,7 +7,7 @@ typed FailureAnalysis for the SelfDebugController.
 
 import re
 import logging
-from backend.execution.models import ExecutionResult, TestResult, FailureAnalysis
+from backend.execution.models import TestResult, FailureAnalysis
 
 _logger = logging.getLogger("aiforge.execution.failure_analyzer")
 

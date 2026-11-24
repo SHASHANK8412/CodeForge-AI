@@ -1,5 +1,3 @@
-import pytest
-from pathlib import Path
 from backend.services.deployment.docker_generator import DockerGenerator
 from backend.services.deployment.compose_generator import ComposeGenerator
 from backend.services.deployment.env_detector import EnvDetector

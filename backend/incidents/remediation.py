@@ -7,11 +7,10 @@ Creates structured remediation plans on isolated repair snapshots and executes m
 
 import secrets
 import logging
-from typing import Dict, Any, List, Tuple
+from typing import Tuple
 
-from backend.incidents.models import Incident, RemediationPlan, IncidentSeverity, AutonomyPolicy
+from backend.incidents.models import Incident, RemediationPlan, IncidentSeverity
 from backend.guardian.service import security_status
-from backend.browser_testing.service import global_browser_service
 from backend.readiness.service import global_readiness_service
 
 _logger = logging.getLogger("aiforge.incidents.remediation")

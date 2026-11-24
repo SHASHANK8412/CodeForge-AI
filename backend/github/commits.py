@@ -8,7 +8,7 @@ and creates structured, meaningful Git commits.
 import re
 import secrets
 import logging
-from typing import Dict, Any, List, Tuple
+from typing import Dict
 
 from backend.github.models import CommitInfo, SecretScanResult
 

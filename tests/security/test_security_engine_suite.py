@@ -15,13 +15,12 @@ Automated unit, integration, REST API, and auto-remediation tests for:
 - Intentionally Vulnerable Security Repair Demo
 """
 
-import pytest
 from fastapi.testclient import TestClient
 
 from backend.main import app
 from backend.security.security_scanners import (
     SecretScanner, DependencyScanner, SASTScanner,
-    ConfigScanner, APISecurityScanner, DockerGitScanner
+    ConfigScanner, APISecurityScanner
 )
 from backend.security.sbom_generator import SBOMGenerator
 from backend.security.security_manager import SecurityManager

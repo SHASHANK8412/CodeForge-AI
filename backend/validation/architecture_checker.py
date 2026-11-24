@@ -2,7 +2,6 @@ import time
 import logging
 from pathlib import Path
 from backend.validation.models import ValidationResult
-from backend.validation.utils import get_all_files
 
 _logger = logging.getLogger("aiforge.performance")
 

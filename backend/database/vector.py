@@ -7,7 +7,6 @@ enforcing strict project_id isolation and vector dimension validation.
 
 import os
 import json
-import math
 import logging
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List, Optional

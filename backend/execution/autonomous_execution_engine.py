@@ -6,23 +6,17 @@ sandbox workspaces with closed-loop self-debugging, automated repair patching,
 and structured validation reporting.
 """
 
-import os
 import sys
 import time
 import shutil
 import logging
 import tempfile
-import subprocess
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple, Callable
 
 from backend.execution.models import (
-    ExecutionLimits,
-    ExecutionResult,
-    ExecutionStatus,
     PipelineStep,
     PipelineStepResult,
-    ProjectExecutionResult,
     FinalValidationReport,
     AutonomousValidationConfig,
     TestResult,

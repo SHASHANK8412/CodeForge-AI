@@ -1,7 +1,4 @@
-import time
-import math
-from datetime import datetime
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any
 
 class ObservabilityTelemetryStore:
     def __init__(self):

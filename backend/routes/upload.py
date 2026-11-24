@@ -3,10 +3,10 @@ import time
 import hashlib
 import logging
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, List
 
-from fastapi import APIRouter, Depends, File, UploadFile, HTTPException, Query
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, File, UploadFile, HTTPException
+from pydantic import BaseModel
 
 from backend.auth.dependencies import get_current_user
 from backend.rag.pipeline import global_rag_pipeline

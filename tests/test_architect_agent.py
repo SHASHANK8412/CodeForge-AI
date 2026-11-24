@@ -5,7 +5,7 @@ Unit and Integration Tests for AIForge ArchitectAgent & ArchitectureSpec
 import pytest
 from unittest.mock import AsyncMock
 from backend.agents.architect_agent import ArchitectAgent
-from backend.schemas.agent_contract import ArchitectureSpec, ProjectSpec
+from backend.schemas.agent_contract import ProjectSpec
 from backend.graph.project_state import ProjectState
 from backend.graph.parallel_workflow import architect_node  # (project_workflow, a duplicate pipeline, was removed)
 

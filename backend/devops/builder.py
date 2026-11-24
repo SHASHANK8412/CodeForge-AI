@@ -7,7 +7,6 @@ generates production multi-stage Dockerfiles (FastAPI + React/Nginx), and builds
 
 import secrets
 import logging
-from typing import Dict, Any, List
 
 from backend.devops.models import DeploymentPlan, ResourceLimits
 

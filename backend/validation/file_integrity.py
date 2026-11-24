@@ -9,8 +9,8 @@ Centralized file representation and completeness validation:
 
 import hashlib
 import logging
-from typing import Dict, Any, Optional
-from pydantic import BaseModel, Field
+from typing import Any
+from pydantic import BaseModel
 
 _logger = logging.getLogger("aiforge.validation.integrity")
 

@@ -1,17 +1,13 @@
-import time
 import os
 import sys
 import pytest
 import asyncio
-from pathlib import Path
 
 # Ensure PYTHONPATH
 sys.path.insert(0, os.path.abspath("."))
 
 from backend.execution.project_detector import global_project_detector
-from backend.execution.health_checker import global_health_checker
 from backend.execution.contract_validator import global_contract_validator
-from backend.browser_testing.e2e_agent import global_e2e_test_agent
 from backend.execution.preview_manager import global_preview_manager
 
 

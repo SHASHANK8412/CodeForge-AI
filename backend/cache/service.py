@@ -10,7 +10,7 @@ import logging
 from datetime import datetime
 from typing import Dict, Any, List, Optional
 
-from backend.cache.redis import get_redis_client, is_redis_available
+from backend.cache.redis import get_redis_client
 from backend.cache.models import Job, JobStatus, JobType, CachePerformanceMetric
 from backend.cache.cache import global_llm_cache_manager
 

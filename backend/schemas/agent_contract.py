@@ -5,7 +5,7 @@ Defines Pydantic structured JSON schemas for universal agent context delivery an
 Agents communicate strictly using these structured models.
 """
 
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 from pydantic import BaseModel, Field
 
 

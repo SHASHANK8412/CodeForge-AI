@@ -11,7 +11,7 @@ Future agents query and reuse this memory to eliminate duplicate code and ensure
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 from threading import Lock
 
 _logger = logging.getLogger("aiforge.memory.project_memory")

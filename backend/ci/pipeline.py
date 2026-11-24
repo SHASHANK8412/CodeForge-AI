@@ -7,15 +7,12 @@ Enforces Docker container isolation and executes closed-loop AI self-debugging
 upon stage failures up to MAX_CI_REPAIR_ATTEMPTS.
 """
 
-import sys
 import time
-import shutil
 import logging
 import tempfile
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple, Callable
 
-from backend import config as app_config
 from backend.ci.models import (
     CIConfig,
     CIStageResult,
@@ -32,7 +29,7 @@ from backend.ci.stages import (
 )
 from backend.ci.github_actions_generator import GitHubActionsGenerator, global_github_actions_generator
 from backend.ci.history_store import CIHistoryStore, global_ci_history_store
-from backend.execution.project_detector import ProjectDetector, DetectedProjectConfig
+from backend.execution.project_detector import ProjectDetector
 from backend.execution.execution_service import ExecutionService, global_execution_service
 from backend.execution.error_classifier import ErrorClassifier
 from backend.agents.debug_agent import DebugAgent, global_debug_agent

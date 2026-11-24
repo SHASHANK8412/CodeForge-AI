@@ -6,9 +6,7 @@ sandbox execution pipeline.
 """
 
 import os
-import re
 import logging
-from typing import Optional, Any
 from backend.execution.models import ExecutionDecision, ExecutionType
 
 _logger = logging.getLogger("aiforge.execution.eligibility")

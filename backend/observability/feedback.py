@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from datetime import datetime
-from typing import Dict, List, Optional
+from typing import List, Optional
 from pydantic import BaseModel, Field
 
 FEEDBACK_FILE = Path(__file__).resolve().parent.parent / "data" / "feedback.json"

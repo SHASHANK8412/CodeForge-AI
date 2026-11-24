@@ -8,7 +8,7 @@ Outputs structured JSON and never exposes private chain-of-thought traces.
 
 import json
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Any, List, Optional
 
 from backend.review.models import CritiqueResult, CritiqueIssue
 from backend.review.filter import global_critique_filter

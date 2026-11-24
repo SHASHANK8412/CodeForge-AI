@@ -8,7 +8,6 @@ and renders benchmarks/REPORT.md.
 """
 
 import os
-import sys
 import json
 import time
 import asyncio
@@ -18,7 +17,7 @@ from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional
 
 
-from benchmarks.definitions import BENCHMARK_SUITE, BenchmarkSpec
+from benchmarks.definitions import BENCHMARK_SUITE
 from run_aiforge import run_aiforge_pipeline
 
 _logger = logging.getLogger("aiforge.benchmarks")
@@ -203,7 +202,7 @@ async def run_benchmark_suite(
         export_str = "Allowed 📦" if r["export_success"] else "Denied 🚫"
         report_md_content += f"| **{r['project_name']}** | {status_icon} | {r['e2e_success']} | {healed_str} | {r['final_test_passed']}/{r['total_tests']} | {r['iterations_used']} | {r['duration_seconds']}s | {export_str} |\n"
 
-    report_md_content += f"""
+    report_md_content += """
 ---
 
 ## 🔍 Detailed Failure & Repair Analysis

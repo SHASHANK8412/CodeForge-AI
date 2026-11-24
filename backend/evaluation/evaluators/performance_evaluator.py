@@ -8,15 +8,14 @@ caching, resilience, recovery, and telemetry metrics.
 import json
 import time
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.performance.policy_engine import global_execution_policy_engine
 from backend.performance.cache_manager import global_cache_manager, SingleFlight, LRUCache
-from backend.performance.resilience import global_retry_policy, global_circuit_breaker_registry, global_fallback_policy, CircuitState
+from backend.performance.resilience import global_retry_policy, global_circuit_breaker_registry, CircuitState
 from backend.performance.tracer import global_request_tracer
 from backend.performance.scheduler import global_task_scheduler, TaskNode
 from backend.performance.health import global_health_service
-from backend.performance.metrics import global_metrics_service
 from backend.performance.checkpoint import global_workflow_checkpoint_manager
 from backend.performance.audit import global_audit_logger
 

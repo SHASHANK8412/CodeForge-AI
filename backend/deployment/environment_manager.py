@@ -8,7 +8,7 @@ required secrets are missing and preventing secret leaks in logs, reports, or UI
 
 import os
 import logging
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, List
 from pydantic import BaseModel, Field
 
 _logger = logging.getLogger("aiforge.deployment.environment")

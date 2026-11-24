@@ -21,28 +21,24 @@ Covers:
 17. REST API endpoints verification
 """
 
-import os
 import subprocess
-import tempfile
-from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.github.git_service import GitService, GitExecutionResult
+from backend.github.git_service import GitService
 from backend.github.github_api_service import (
     GitHubAPIService,
-    GitHubAPIError,
     GitHubAuthError,
     GitHubRepoExistsError,
     GitHubRateLimitError
 )
-from backend.github.repo_store import GitHubRepoStore, ProjectGitHubMetadata
+from backend.github.repo_store import GitHubRepoStore
 from backend.github.publisher import (
     AutonomousGitHubPublisher,
     SecurityViolationError
 )
-from backend.execution.project_detector import ProjectDetector, DetectedProjectConfig
+from backend.execution.project_detector import ProjectDetector
 from backend.ci.github_actions_generator import GitHubActionsGenerator
 from backend.main import app
 

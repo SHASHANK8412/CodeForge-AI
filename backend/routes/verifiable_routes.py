@@ -9,9 +9,9 @@ Endpoints:
 - POST /api/verification/records/anchor
 """
 
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException, Query, Body, status
-from pydantic import BaseModel, Field
+from typing import Optional
+from fastapi import APIRouter, HTTPException, status
+from pydantic import BaseModel
 
 from backend.blockchain.verifiable_ledger import global_verifiable_ledger, RecordType
 

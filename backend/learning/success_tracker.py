@@ -6,7 +6,7 @@ Continuously tracks Project Success Rate %, Average Build Time, Retry Counts, Re
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.learning.success_tracker")
 

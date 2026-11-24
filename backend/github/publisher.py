@@ -16,27 +16,21 @@ Project Generated
 -> Metadata Storage & Return Structured Result
 """
 
-import os
 import re
 import time
-import shutil
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional
 
-from backend.github.git_service import GitService, global_git_service, GitExecutionResult
+from backend.github.git_service import GitService, global_git_service
 from backend.github.github_api_service import (
     GitHubAPIService,
     global_github_api_service,
-    GitHubAPIError,
-    GitHubAuthError,
-    GitHubRepoExistsError,
-    GitHubRateLimitError
+    GitHubAuthError
 )
 from backend.github.repo_store import GitHubRepoStore, global_github_repo_store, ProjectGitHubMetadata
 from backend.ci.github_actions_generator import GitHubActionsGenerator, global_github_actions_generator
 from backend.execution.project_detector import ProjectDetector, DetectedProjectConfig
-from backend.agents.documentation import DocumentationAgent
 
 logger = logging.getLogger("aiforge.github.publisher")
 

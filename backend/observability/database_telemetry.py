@@ -5,7 +5,6 @@ Captures database span telemetry (SELECT / INSERT / UPDATE durations and query o
 """
 
 import logging
-from typing import Dict, Any
 
 from backend.observability.models import TraceSpan, SpanKind
 from backend.observability.tracer import global_opentelemetry_tracer

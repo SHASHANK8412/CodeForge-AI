@@ -1,7 +1,7 @@
 import time
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Dict, Any, List, Callable
+from typing import Dict, List, Callable
 
 from backend.graph.state import WorkflowState
 from backend.graph.nodes import frontend_node, backend_node, database_node

@@ -4,11 +4,9 @@ Unit and Integration Tests for AIForge TestingAgent & Real Execution Verificatio
 
 import shutil
 import pytest
-from pathlib import Path
 from backend.agents.testing_agent import TestingAgent
-from backend.execution.models import TestResult, ExecutionStatus, ExecutionResult
+from backend.execution.models import TestResult
 from backend.execution.project_runner import global_project_runner
-from backend.schemas.agent_contract import ProjectSpec, ArchitectureSpec
 from backend.graph.project_state import ProjectState
 from backend.graph.parallel_workflow import testing_node
 

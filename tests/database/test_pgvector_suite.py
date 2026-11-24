@@ -18,10 +18,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.database.connection import SessionLocal, check_db_health, engine
-from backend.database.models import ProjectModel, IncidentModel, DeploymentModel, ArchitectureDecisionModel, EngineeringMemoryModel, VectorEmbeddingModel
-from backend.database.vector import PostgresVectorStore, ChromaVectorStore, EMBEDDING_DIMENSIONS
-from backend.database.service import DatabaseService
+from backend.database.connection import SessionLocal, check_db_health
+from backend.database.models import ProjectModel, IncidentModel
+from backend.database.vector import PostgresVectorStore, EMBEDDING_DIMENSIONS
 from backend.memory.service import EngineeringMemoryService
 from backend.memory.models import MemoryType, MemorySource, MemoryConfidence
 from backend.rag.vector_store import VectorStore as RAGVectorStore

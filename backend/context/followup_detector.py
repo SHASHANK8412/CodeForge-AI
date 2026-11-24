@@ -6,7 +6,7 @@ Deterministic & pattern-based detection prevents unnecessary LLM overhead.
 """
 
 import re
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 from backend.context.models import ConversationMessage
 
 

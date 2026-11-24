@@ -1,8 +1,6 @@
 import pytest
-import tempfile
-import asyncio
 from pathlib import Path
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 from backend.learning.learning_memory import LearningMemory
 from backend.learning.experience_db import ExperienceDatabase
 from backend.learning.pattern_recognizer import PatternRecognizer

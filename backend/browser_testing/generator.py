@@ -6,7 +6,7 @@ AIForge Website Self-Test, Responsive Layout) linked to project requirements and
 """
 
 import logging
-from typing import List, Dict, Any
+from typing import List
 
 from backend.browser_testing.models import BrowserScenario, BrowserStep, ViewportPreset
 

@@ -5,12 +5,10 @@ Unit, Security, and Real Integration Tests for AIForge Centralized Export Gate (
 import io
 import zipfile
 import pytest
-from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.execution.models import ExportValidationResult, ExportResult
-from backend.exporter.gate import ExportGate, global_export_gate
+from backend.exporter.gate import ExportGate
 from backend.exporter.zipper import global_project_zipper
 
 client = TestClient(app)

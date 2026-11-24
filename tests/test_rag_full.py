@@ -4,11 +4,7 @@ tests/test_rag_full.py
 Comprehensive tests for Day 13 Advanced RAG & Knowledge-Aware Agent System.
 """
 
-import os
-import json
 import pytest
-from pathlib import Path
-from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from backend.rag.loader import global_document_loader
@@ -16,8 +12,7 @@ from backend.rag.splitter import global_text_splitter
 from backend.rag.embedding_service import global_embedding_service
 from backend.rag.vector_store import VectorStore, global_vector_store
 from backend.rag.query_analyzer import global_query_analyzer
-from backend.rag.ingestion import redact_secrets, DocumentIngestionPipeline
-from backend.rag.hybrid_retriever import global_hybrid_retriever
+from backend.rag.ingestion import redact_secrets
 from backend.rag.pipeline import global_rag_pipeline
 from backend.rag.code_indexer import index_generated_code
 from backend.services.context_builder import build_agent_context

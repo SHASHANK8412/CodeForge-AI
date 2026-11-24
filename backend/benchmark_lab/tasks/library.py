@@ -5,7 +5,7 @@ Contains the official suite of 10 deterministic benchmark tasks with objective
 acceptance criteria, fixtures, and out-of-band validation test suites.
 """
 
-from typing import Dict, List, Optional
+from typing import List, Optional
 from backend.benchmark_lab.models import (
     BenchmarkTask,
     TaskCategory,

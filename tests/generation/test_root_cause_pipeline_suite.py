@@ -7,14 +7,10 @@ Ensures complete source code (e.g. backend/auth.py, backend/models.py, tests/tes
 without hardcoded mock stats or placeholder comments.
 """
 
-import pytest
 import hashlib
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.agents.backend_agent import BackendAgent
-from backend.agents.database_agent import DatabaseAgent
-from backend.agents.testing_agent import TestingAgent
 from backend.validation.code_extractor import extract_files_from_agent_output
 from backend.services.project_builder import StructuredProjectBuilder
 from backend.validation.file_integrity import global_file_integrity_validator

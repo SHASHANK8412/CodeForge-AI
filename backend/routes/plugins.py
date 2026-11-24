@@ -1,5 +1,5 @@
 import logging
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, List
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field

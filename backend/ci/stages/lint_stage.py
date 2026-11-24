@@ -4,7 +4,6 @@ CI Lint Stage
 Executes code style, syntax checking, and static lint analysis.
 """
 
-import sys
 import time
 import json
 import logging

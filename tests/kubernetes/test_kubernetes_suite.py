@@ -20,10 +20,9 @@ from fastapi.testclient import TestClient
 from backend.main import app
 from backend.kubernetes.manifests import ManifestGenerator
 from backend.kubernetes.deployment import RollingDeploymentManager
-from backend.kubernetes.scaling import KubernetesScalingManager, K8sScaleRequest
+from backend.kubernetes.scaling import KubernetesScalingManager
 from backend.kubernetes.health import HealthProbeManager
-from backend.kubernetes.rollback import KubernetesRollbackEngine
-from backend.kubernetes.service import KubernetesService, COMMAND_ALLOWLIST
+from backend.kubernetes.service import KubernetesService
 from backend.devops.providers.factory import DeploymentProviderFactory
 from backend.devops.providers.kubernetes import KubernetesProvider
 

@@ -8,7 +8,7 @@ secrets are detected.
 
 import re
 import logging
-from typing import Dict, List, Any
+from typing import Dict, List
 from pydantic import BaseModel, Field
 
 _logger = logging.getLogger("aiforge.deployment.secret_scanner")

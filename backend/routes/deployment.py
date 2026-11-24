@@ -1,9 +1,6 @@
-import os
 import re
-import json
 import logging
 import asyncio
-import time
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, List, Optional
@@ -11,11 +8,8 @@ from fastapi import APIRouter, HTTPException, BackgroundTasks
 from pydantic import BaseModel
 
 from backend.generators.project_generator import GENERATED_PROJECTS_DIR
-from backend.deployment.deployment_orchestrator import global_deployment_orchestrator, DeploymentRecord
 from backend.deployment.deployment_analyzer import global_deployment_analyzer
 from backend.deployment.environment_manager import global_environment_manager
-from backend.security.security_agent import global_security_agent
-from backend.services.project_validator import global_project_validator
 from backend.deployment.validator import global_deployment_validator
 from backend.deployment.providers.local_docker_provider import global_local_docker_provider
 

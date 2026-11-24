@@ -7,7 +7,6 @@ when a live Redis server is unreachable, ensuring safe offline operation.
 
 import os
 import logging
-from typing import Any, Optional
 
 _logger = logging.getLogger("aiforge.cache.redis")
 

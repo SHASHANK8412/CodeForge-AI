@@ -5,8 +5,7 @@ Evaluates response quality, contract compliance, required element presence,
 forbidden element absence, code language matching, and deterministic RAG facts.
 """
 
-import re
-from typing import Dict, Any, List
+from typing import Dict, Any
 from backend.quality.output_validator import global_output_validator
 from backend.evaluation.models import GoldenTestCase
 

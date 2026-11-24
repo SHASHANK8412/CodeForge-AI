@@ -1,6 +1,5 @@
-import logging
 from fastapi import APIRouter, HTTPException, Query, Body
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.plugins.manager import PluginManager
 

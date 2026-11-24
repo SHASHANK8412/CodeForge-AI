@@ -11,8 +11,8 @@ Inspects generated project file manifests or disk structures to detect:
 import json
 import sys
 import logging
-from typing import Dict, Any, Optional
-from pydantic import BaseModel, Field
+from typing import Dict, Optional
+from pydantic import BaseModel
 
 _logger = logging.getLogger("aiforge.execution.detector")
 

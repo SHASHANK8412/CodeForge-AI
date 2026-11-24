@@ -1,5 +1,5 @@
 import re
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 from backend.agents.base_agent import BaseAgent
 from backend.execution.models import TestResult, TestFailureDetail
 

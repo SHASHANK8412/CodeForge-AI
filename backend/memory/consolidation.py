@@ -7,7 +7,7 @@ and marks conflicting historical memories as SUPERSEDED.
 
 import secrets
 import logging
-from typing import List, Tuple
+from typing import List
 
 from backend.memory.models import EngineeringMemory, MemoryStatus, MemoryType, MemoryImportance
 from backend.memory.repository import global_memory_repository

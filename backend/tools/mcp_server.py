@@ -4,10 +4,9 @@ AIForge Model Context Protocol (MCP) Server Infrastructure
 Universal JSON-RPC protocol server exposing standardized dynamic tools for GitHub, Postgres, Docker, Filesystem, Terminal, Jira, Slack, and AWS.
 """
 
-import json
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 _logger = logging.getLogger("aiforge.tools.mcp_server")
 

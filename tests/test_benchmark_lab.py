@@ -24,37 +24,28 @@ Covers all 20 required test specifications:
 20. Regression testing of existing AIForge functionality
 """
 
-import sys
 import shutil
-import pytest
 import asyncio
-from pathlib import Path
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from backend.benchmark_lab.models import (
-    BenchmarkTask,
     BenchmarkConfig,
     BenchmarkRun,
     TaskRunResult,
     TaskDifficulty,
     TaskCategory,
     WorkflowType,
-    EvaluationPriority,
-    ComparisonWeights,
 )
 from backend.benchmark_lab.tasks.library import (
     ALL_BENCHMARK_TASKS,
     get_all_tasks,
-    get_task_by_id,
     TASK_01_URL_PARSER,
-    TASK_05_FIX_BUG,
 )
-from backend.benchmark_lab.config_manager import ConfigurationManager, global_config_manager
+from backend.benchmark_lab.config_manager import ConfigurationManager
 from backend.benchmark_lab.evaluator import ObjectiveEvaluator, global_objective_evaluator
 from backend.benchmark_lab.engine import BenchmarkExecutionEngine
 from backend.benchmark_lab.comparator import ConfigurationComparator
-from backend.benchmark_lab.recommender import BenchmarkRecommender
 from backend.benchmark_lab.reporter import BenchmarkReporter
 from backend.benchmark_lab.store import BenchmarkStore
 from backend.main import app

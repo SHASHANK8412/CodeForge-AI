@@ -8,7 +8,7 @@ Adapts output formatting dynamically based on request type (algorithm vs UI comp
 import time
 import logging
 import re
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.agents.coding_agent")
 

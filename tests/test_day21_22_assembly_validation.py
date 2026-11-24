@@ -1,12 +1,9 @@
-import io
 import zipfile
-import pytest
 from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.services.project_assembler import ProjectAssembler
 from backend.services.project_validator import ProjectValidator
-from backend.services.project_tester import ProjectTester
 from backend.services.project_exporter import ProjectExporter
 from backend.main import app
 

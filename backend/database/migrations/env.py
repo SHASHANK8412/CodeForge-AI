@@ -11,10 +11,6 @@ from alembic import context
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
 
 from backend.database.connection import Base, DATABASE_URL
-from backend.database.models import (
-    UserModel, ProjectModel, AgentModel, RunModel, IncidentModel,
-    DeploymentModel, ArchitectureDecisionModel, EngineeringMemoryModel, VectorEmbeddingModel
-)
 
 config = context.config
 

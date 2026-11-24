@@ -12,7 +12,6 @@ import os
 import sys
 import time
 import uuid
-import shutil
 import logging
 import subprocess
 from abc import ABC, abstractmethod
@@ -22,7 +21,6 @@ from typing import Dict, Any, List, Optional
 from backend.execution.models import (
     ExecutionStatus,
     ProjectExecutionResult,
-    AutonomousValidationConfig,
 )
 from backend import config as app_config
 

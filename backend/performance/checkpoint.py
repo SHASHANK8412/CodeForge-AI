@@ -6,7 +6,6 @@ across crashes. Safely cleans temporary sandboxes/worktrees without deleting use
 """
 
 import time
-import hashlib
 import logging
 from typing import Dict, Any, Optional, Tuple
 

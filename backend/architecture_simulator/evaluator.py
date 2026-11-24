@@ -6,10 +6,9 @@ strictly distinguishing MEASURED evidence from ESTIMATED predictions.
 """
 
 import logging
-from typing import Dict, Any
 
 from backend.architecture_simulator.models import (
-    ArchitectureScenario, ImpactAssessment, SimulatorScorecard, EvidenceType
+    ArchitectureScenario, ImpactAssessment, EvidenceType
 )
 from backend.memory.service import global_engineering_memory_service
 

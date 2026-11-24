@@ -6,10 +6,8 @@ and memory for vulnerabilities and produces structured security findings.
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 
-from backend.security.models import SecurityReport
-from backend.security.service import global_security_service
 
 _logger = logging.getLogger("aiforge.agents.security_agent")
 

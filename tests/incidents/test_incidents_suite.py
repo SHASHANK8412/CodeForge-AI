@@ -22,10 +22,8 @@ from backend.main import app
 from backend.incidents.detector import IncidentDetector
 from backend.incidents.classifier import IncidentClassifier
 from backend.incidents.diagnosis import IncidentAnalystAgent
-from backend.incidents.remediation import RemediationEngine
-from backend.incidents.escalation import EscalationService
 from backend.incidents.service import IncidentResponseService
-from backend.incidents.models import IncidentType, IncidentStatus, IncidentSeverity, AutonomyPolicy
+from backend.incidents.models import IncidentType, IncidentStatus, IncidentSeverity
 
 
 @pytest.fixture

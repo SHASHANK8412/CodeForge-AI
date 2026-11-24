@@ -7,7 +7,7 @@ drift detection, rollback, and ADR generation.
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 
 from backend.infrastructure.terraform.models import (
     InfraRequirement, TerraformPlan, CostEstimate, SecurityAuditResult, DriftResult

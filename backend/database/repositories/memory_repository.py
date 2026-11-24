@@ -6,7 +6,7 @@ Persistent repository for Engineering Memories in PostgreSQL with versioning and
 
 import json
 import logging
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 from datetime import datetime
 
 from backend.database.connection import SessionLocal

@@ -8,10 +8,9 @@ and auto-triggers RepairAgent fixes and re-testing.
 
 import secrets
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Optional
 
 from backend.intelligence.models import SecurityReport, BugVulnerability
-from backend.agents.repair_agent import global_repair_agent
 
 _logger = logging.getLogger("aiforge.intelligence.bug_hunter")
 

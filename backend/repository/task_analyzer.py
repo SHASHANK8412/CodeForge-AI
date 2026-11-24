@@ -6,7 +6,6 @@ Classifies user intent and target scope into a RepositoryTask (READ_ONLY vs MODI
 
 import re
 import logging
-from typing import List, Dict, Any, Optional
 
 from backend.repository.models import RepositoryTask
 

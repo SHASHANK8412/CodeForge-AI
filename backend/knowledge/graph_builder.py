@@ -4,9 +4,8 @@ AIForge Knowledge Graph Builder
 Constructs, links, and queries the project Knowledge Graph mapping relationships between architectural concepts and engineering components.
 """
 
-import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 _logger = logging.getLogger("aiforge.knowledge.graph")
 

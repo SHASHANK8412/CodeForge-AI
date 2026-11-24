@@ -8,7 +8,6 @@ Backend engine for managing persistent, interactive, multi-modal live canvases:
 - Project & AI Memory Integration
 """
 
-import os
 import json
 import time
 import uuid
@@ -18,7 +17,6 @@ from enum import Enum
 from pydantic import BaseModel, Field
 from pathlib import Path
 
-from backend.memory.ai_memory_service import global_ai_memory_service
 
 _logger = logging.getLogger("aiforge.canvas.service")
 

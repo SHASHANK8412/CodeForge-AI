@@ -6,7 +6,7 @@ to recent entities and conversation topics, producing a resolved prompt for Inte
 """
 
 import re
-from typing import Dict, Any, List, Tuple
+from typing import Dict, List, Tuple
 from backend.context.models import ConversationMessage
 
 

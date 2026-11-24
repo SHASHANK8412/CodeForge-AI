@@ -7,7 +7,6 @@ Creates architecture simulation scenarios (Add Redis, Migrate DB, Microservices,
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List
 
 from backend.architecture_simulator.models import ArchitectureScenario
 

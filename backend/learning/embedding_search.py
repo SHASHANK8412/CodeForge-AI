@@ -5,7 +5,7 @@ Converts project summaries into vector representations and performs semantic ret
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 from backend.learning.project_memory import global_production_project_memory
 
 _logger = logging.getLogger("aiforge.learning.embedding_search")

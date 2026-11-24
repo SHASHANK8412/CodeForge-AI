@@ -1,5 +1,3 @@
-import pytest
-from pathlib import Path
 from backend.plugins.loader import PluginLoader
 
 def test_plugin_loader_scanning(tmp_path):

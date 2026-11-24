@@ -3,9 +3,9 @@ import json
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List, Any
 
-from backend.validation.models import ValidationResult, ValidationReport, QualityScore
+from backend.validation.models import ValidationResult, ValidationReport
 from backend.validation.syntax_checker import SyntaxChecker
 from backend.validation.dependency_checker import DependencyChecker
 from backend.validation.api_checker import APIChecker

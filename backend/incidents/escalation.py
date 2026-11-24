@@ -8,7 +8,7 @@ Flags repeated incident root causes and escalates to human review.
 """
 
 import logging
-from typing import Dict, Any, List, Tuple
+from typing import Dict, List, Tuple
 
 _logger = logging.getLogger("aiforge.incidents.escalation")
 

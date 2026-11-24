@@ -28,7 +28,7 @@ Each test records its own outcome; a test that did not run is reported as not ru
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 
 from backend.compatibility import contract as ct
 from backend.compatibility.models import GeneratedTest, SharedContract

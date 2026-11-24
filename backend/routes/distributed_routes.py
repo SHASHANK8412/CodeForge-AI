@@ -4,16 +4,15 @@ FastAPI Routes for Day 40 AIForge Cloud Platform & Distributed Multi-Agent Execu
 Exposes REST APIs for cluster worker registration, task submission & priority scheduling, heartbeat updates, fault tolerance monitoring, cloud deployment profiles, and distributed system dashboards.
 """
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional
 
 from backend.distributed.node_manager import global_node_manager
 from backend.distributed.task_queue import global_distributed_task_queue
 from backend.distributed.scheduler import global_distributed_scheduler
 from backend.distributed.monitoring import global_cluster_monitoring_service
 from backend.distributed.heartbeat import global_heartbeat_monitor
-from backend.distributed.load_balancer import global_load_balancer
 
 router = APIRouter(tags=["AIForge Cloud & Distributed Execution Engine"])
 

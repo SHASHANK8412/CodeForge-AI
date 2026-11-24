@@ -6,7 +6,6 @@ Executes critical user journey smoke tests against deployed applications leverag
 
 import logging
 from datetime import datetime
-from typing import Dict, Any
 
 from backend.devops.models import SmokeTestResult
 from backend.browser_testing.service import global_browser_service

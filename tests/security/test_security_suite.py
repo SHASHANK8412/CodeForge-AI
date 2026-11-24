@@ -17,7 +17,6 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.security.models import Severity, FindingStatus
 from backend.security.secrets import SecretScanner
 from backend.security.prompt_guard import PromptGuard
 from backend.security.permissions import SecurityPermissionManager

@@ -8,8 +8,7 @@ AST analysis, requirement adherence, test pass rates, and performance timings.
 import ast
 import re
 import logging
-from typing import Dict, Any, List, Optional
-from pathlib import Path
+from typing import Dict, Optional
 
 from backend.benchmark_lab.models import (
     BenchmarkTask,

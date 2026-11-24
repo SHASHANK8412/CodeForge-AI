@@ -1,16 +1,12 @@
 import os
 import sys
-import pytest
 import asyncio
-from pathlib import Path
 
 # Ensure PYTHONPATH
 sys.path.insert(0, os.path.abspath("."))
 
 from backend.deployment.deployment_analyzer import global_deployment_analyzer
 from backend.deployment.environment_manager import global_environment_manager
-from backend.deployment.providers.local_docker_provider import global_local_docker_provider
-from backend.deployment.smoke_tester import global_smoke_tester
 from backend.deployment.rollback_manager import global_rollback_manager
 from backend.deployment.deployment_monitor import global_deployment_monitor
 from backend.deployment.deployment_orchestrator import global_deployment_orchestrator

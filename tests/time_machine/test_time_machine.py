@@ -19,7 +19,7 @@ from backend.evolution.autopilot.service import AutopilotService
 from backend.evolution.autopilot.store import AutopilotStore
 from backend.time_machine import state as st
 from backend.time_machine.ledger import Event, Ledger, new_id
-from backend.time_machine.recorder import emit, file_records, fingerprint
+from backend.time_machine.recorder import emit, fingerprint
 from backend.time_machine.service import JobStore, TimeMachine, TimeMachineError
 
 CALC = '''def discount(price, percent):

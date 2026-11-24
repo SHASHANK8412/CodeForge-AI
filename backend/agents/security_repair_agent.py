@@ -11,7 +11,7 @@ Performs targeted, deterministic repairs for security vulnerabilities:
 
 import re
 import logging
-from typing import Dict, Any, List
+from typing import Dict, List
 from pydantic import BaseModel, Field
 
 from backend.security.security_scanners import SecurityFinding

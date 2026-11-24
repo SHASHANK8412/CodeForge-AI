@@ -12,12 +12,10 @@ Comprehensive test suite for AIForge Human-in-the-Loop (HITL) and Checkpointing 
 - Database checkpoint schema models
 """
 
-import os
 import shutil
 import pytest
 import tempfile
-from pathlib import Path
-from unittest.mock import AsyncMock, patch, MagicMock
+from unittest.mock import AsyncMock, patch
 from fastapi.testclient import TestClient
 
 from backend.graph.project_state import ProjectState
@@ -161,7 +159,6 @@ def test_route_after_architecture_approval():
 async def test_architect_incorporates_rejection_feedback(monkeypatch):
     """Verify architect_node strictly incorporates user feedback upon rejection."""
     from backend.graph import parallel_workflow
-    from unittest.mock import AsyncMock
 
     captured_prompts = []
 

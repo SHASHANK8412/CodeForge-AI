@@ -17,7 +17,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.browser_testing.models import BrowserScenario, BrowserStep, ViewportPreset
+from backend.browser_testing.models import BrowserScenario, BrowserStep
 from backend.browser_testing.scenario import ScenarioValidator
 from backend.browser_testing.generator import AIBrowserTestGenerator
 from backend.browser_testing.assertions import AssertionEngine

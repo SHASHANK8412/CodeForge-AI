@@ -6,10 +6,10 @@ automated test summaries, security gate results, and performance impact evidence
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 
 from backend.github.client import get_github_client
-from backend.github.models import PullRequest, CIStatusEnum, ReviewDecisionEnum, ChangePlan
+from backend.github.models import PullRequest, CIStatusEnum, ReviewDecisionEnum
 
 _logger = logging.getLogger("aiforge.github.pull_requests")
 

@@ -8,7 +8,7 @@ path sanitization and authorization boundaries.
 import json
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 
 from backend.benchmark_lab.models import BenchmarkRun
 

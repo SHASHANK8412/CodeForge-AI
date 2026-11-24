@@ -6,7 +6,7 @@ Manages configurable retry limits for autonomous self-healing execution and esca
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 from backend.self_healing.error_monitor import global_error_monitor
 from backend.self_healing.root_cause import global_root_cause_analyzer
 from backend.self_healing.fix_generator import global_fix_generator

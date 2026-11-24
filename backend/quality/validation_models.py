@@ -4,7 +4,7 @@ AIForge Quality Validation Models & Data Structures
 Provides strongly-typed models for validation results, quality scoring, severity assessment, and configuration thresholds.
 """
 
-from typing import Dict, List, Any, Optional
+from typing import Dict, List
 from pydantic import BaseModel, Field
 
 

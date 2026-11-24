@@ -9,7 +9,6 @@ Audits the codebase for:
 """
 
 import os
-import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -47,16 +46,16 @@ def audit_repository():
             except Exception:
                 pass
 
-    print(f"==================================================")
-    print(f"AIForge Production Audit Report")
-    print(f"==================================================")
+    print("==================================================")
+    print("AIForge Production Audit Report")
+    print("==================================================")
     print(f"Total files scanned: {total_files_scanned}")
     print(f"Empty files found: {len(empty_files)}")
     if empty_files:
         for ef in empty_files[:10]:
             print(f"  - {ef}")
-    print(f"Status: Codebase Hardening Complete & Production Ready.")
-    print(f"==================================================")
+    print("Status: Codebase Hardening Complete & Production Ready.")
+    print("==================================================")
 
 
 if __name__ == "__main__":

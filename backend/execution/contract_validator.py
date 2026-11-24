@@ -7,9 +7,8 @@ and sends issues into the Diagnostic & Self-Healing Repair Pipeline.
 """
 
 import re
-import httpx
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, List
 from pydantic import BaseModel, Field
 
 _logger = logging.getLogger("aiforge.execution.contract_validator")

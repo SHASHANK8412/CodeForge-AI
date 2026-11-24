@@ -15,7 +15,6 @@ Verifies:
 """
 
 import sys
-import asyncio
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):

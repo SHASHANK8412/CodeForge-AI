@@ -6,7 +6,6 @@ using Engineering DNA dependency graphs.
 """
 
 import logging
-from typing import Dict, Any, List
 
 from backend.architecture_simulator.models import FailurePropagationReport
 from backend.dna.impact import global_impact_engine

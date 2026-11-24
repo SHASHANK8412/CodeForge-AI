@@ -6,7 +6,6 @@ Manages dedicated feature branch creation (aiforge/<task-name>) preventing direc
 
 import re
 import logging
-from typing import Dict, Any, Optional
 
 from backend.github.client import get_github_client
 from backend.github.models import BranchInfo

@@ -5,7 +5,7 @@ Typed schemas for Repository Metadata, File Records, Symbol Records, Dependency 
 Repository Maps, Impact Analysis, Change Plans, File Patches, and ChangeSets.
 """
 
-from typing import List, Dict, Any, Optional
+from typing import List, Dict
 from pydantic import BaseModel, Field
 
 

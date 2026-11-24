@@ -1,13 +1,9 @@
-import json
-import pytest
-from unittest.mock import patch, MagicMock
-from pathlib import Path
+from unittest.mock import patch
 
 from backend.evaluation.models import (
     EvaluationScoreBreakdown,
     EvaluationTestSummary,
-    ProjectEvaluationResult,
-    EvaluateProjectRequest
+    ProjectEvaluationResult
 )
 from backend.evaluation.scoring import ProjectScoreCalculator
 from backend.evaluation.test_runner import EvaluationTestRunner

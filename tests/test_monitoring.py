@@ -4,7 +4,7 @@ import asyncio
 from unittest.mock import AsyncMock, MagicMock
 from backend.monitoring.metrics_collector import MetricsCollector
 from backend.monitoring.health_checker import HealthChecker
-from backend.monitoring.incident_detector import IncidentDetector, Incident
+from backend.monitoring.incident_detector import IncidentDetector
 from backend.monitoring.root_cause import RootCauseAnalyzer
 from backend.monitoring.recovery_engine import RecoveryEngine
 from backend.monitoring.validator import RecoveryValidator

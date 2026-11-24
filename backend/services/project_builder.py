@@ -21,11 +21,10 @@ Formula-Racing/
 └── README.md
 """
 
-import json
 import hashlib
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 _logger = logging.getLogger("aiforge.builder")
 

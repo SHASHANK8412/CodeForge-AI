@@ -13,8 +13,7 @@ import pytest
 from backend.compatibility import analyzer, contract as ct, extract, repair, testgen
 from backend.compatibility.models import SharedContract
 from backend.compatibility.service import CompatibilityStore, ContractError, IntegrationEngine, final_status, markdown
-from tests.compatibility.sample import (API_JS, APP_JSX, APP_JSX_BROKEN, BACKEND, CONTRACT, MODELS_PY, SCHEMA_SQL,
-                                        SCHEMA_SQL_BROKEN, project, write)
+from tests.compatibility.sample import (API_JS, APP_JSX, APP_JSX_BROKEN, BACKEND, CONTRACT, MODELS_PY, SCHEMA_SQL_BROKEN, project, write)
 from tests.test_pipeline_integration import _resume, pipeline  # noqa: F401 - the real generation graph, model calls replaced
 
 ENV = [{"name": "VITE_API_URL", "component": "frontend", "required": False}]

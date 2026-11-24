@@ -10,7 +10,6 @@ import logging
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 from backend.agents.error_analyzer import global_error_analyzer
-from backend.agents.root_cause import global_root_cause_finder
 from backend.agents.self_healing import global_self_healing_agent
 
 _logger = logging.getLogger("aiforge.services.retry_manager")

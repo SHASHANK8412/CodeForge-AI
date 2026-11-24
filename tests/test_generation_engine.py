@@ -26,13 +26,7 @@ Coverage:
   test_context_var_not_set        — _fire_lifecycle is safe when no callback set
 """
 
-import asyncio
-import json
-import os
-import tempfile
-from pathlib import Path
-from typing import Optional
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 from fastapi.testclient import TestClient

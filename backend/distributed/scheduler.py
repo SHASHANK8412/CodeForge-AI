@@ -6,7 +6,7 @@ Distributed Master Scheduler assigning tasks to worker nodes, managing priority 
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 from backend.distributed.task_queue import global_distributed_task_queue
 from backend.distributed.node_manager import global_node_manager
 from backend.distributed.load_balancer import global_load_balancer

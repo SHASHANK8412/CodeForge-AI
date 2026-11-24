@@ -10,15 +10,13 @@ import re
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional
+from typing import Dict, List
 
 from backend.devops.models import (
     DeploymentStatus, DeploymentPlan, DeploymentState, DeploymentHistory,
-    DeploymentComparison, ProductionHealth, HealthCheckResult, SmokeTestResult
+    DeploymentComparison, ProductionHealth
 )
 from backend.devops.builder import global_devops_agent
-from backend.devops.environment import global_environment_manager
-from backend.devops.docker import global_docker_container_manager
 from backend.devops.health import global_health_runner
 from backend.devops.smoke_test import global_smoke_test_runner
 from backend.devops.rollback import global_rollback_engine

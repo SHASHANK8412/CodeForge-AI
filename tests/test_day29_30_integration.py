@@ -1,9 +1,7 @@
 import pytest
-from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.graph.parallel_workflow import parallel_graph
 from backend.graph.project_state import ProjectState
 from backend.generators.project_generator import GENERATED_PROJECTS_DIR
 

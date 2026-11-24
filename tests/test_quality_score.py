@@ -1,4 +1,3 @@
-import pytest
 from backend.validation.models import ValidationResult
 from backend.validation.quality_score import QualityScoreCalculator
 

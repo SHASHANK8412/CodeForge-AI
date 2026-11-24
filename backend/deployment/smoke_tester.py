@@ -8,7 +8,7 @@ Ensures application routes respond correctly before marking deployment VERIFIED.
 import time
 import httpx
 import logging
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 from pydantic import BaseModel, Field
 
 _logger = logging.getLogger("aiforge.deployment.smoke_tester")

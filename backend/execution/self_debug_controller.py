@@ -8,16 +8,13 @@ and candidate selection.
 
 import os
 import logging
-from typing import List, Tuple, Dict, Any
+from typing import List, Tuple
 
 from backend.execution.models import (
     CodeArtifact,
     TestResult,
-    FailureAnalysis,
-    PatchResult,
     VerificationStatus
 )
-from backend.execution.sandbox_executor import global_sandbox_executor
 from backend.execution.test_runner import global_test_runner
 from backend.execution.failure_analyzer import global_failure_analyzer
 from backend.execution.code_extractor import global_code_extractor

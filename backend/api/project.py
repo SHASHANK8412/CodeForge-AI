@@ -1,6 +1,5 @@
-from fastapi import APIRouter, Query, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel
-from typing import Dict, Any, List
 from pathlib import Path
 
 from backend.project_manager.state_engine import ProjectStateEngine

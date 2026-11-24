@@ -5,12 +5,11 @@ rejects fake citations, detects conflicting evidence, and executes bounded refin
 """
 import re
 import logging
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Tuple
 
 from backend.rag.models import (
     GroundingContext,
     Citation,
-    GroundedResponse,
     GroundingStatus,
     GroundingValidation,
     ChunkRecord

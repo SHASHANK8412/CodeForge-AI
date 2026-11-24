@@ -4,7 +4,7 @@ Selects diverse evidence candidates within token budget, assigns compact source 
 and builds GroundingContext object for LLM prompting and verification.
 """
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 
 from backend.rag.models import (
     RetrievalCandidate,

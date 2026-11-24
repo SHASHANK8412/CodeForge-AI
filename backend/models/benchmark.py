@@ -1,6 +1,6 @@
 import time
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.models.registry import global_model_registry
 

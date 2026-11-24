@@ -1,7 +1,4 @@
 import pytest
-import tempfile
-import json
-from pathlib import Path
 from backend.evolution.project_scorer import ProjectScorer
 from backend.evolution.security_inspector import SecurityInspector
 from backend.evolution.refactoring_agent import RefactoringAgent

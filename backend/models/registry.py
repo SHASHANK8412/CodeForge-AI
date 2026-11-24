@@ -1,6 +1,6 @@
 import logging
 from typing import Dict, Any, List, Optional
-from backend.models.capabilities import CapabilityScores, global_capability_scores
+from backend.models.capabilities import global_capability_scores
 
 logger = logging.getLogger("aiforge.models.registry")
 

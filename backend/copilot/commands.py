@@ -5,7 +5,7 @@ Handles quick slash commands (/explain, /search, /test, /debug, /security, /perf
 """
 
 import logging
-from typing import Dict, Any, Tuple, Optional
+from typing import Dict, Tuple, Optional
 
 from backend.copilot.models import CopilotIntent
 

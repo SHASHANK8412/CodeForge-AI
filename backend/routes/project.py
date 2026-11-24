@@ -14,7 +14,6 @@ from backend.graph.parallel_workflow import parallel_graph as project_graph
 from backend.services.llm import stream_queue_var
 from backend.generators.project_generator import ProjectGenerator
 from backend.services.project_validator import global_project_validator
-from backend.services.project_exporter import global_project_exporter
 from typing import Optional, Dict
 
 project_generator = ProjectGenerator()
@@ -408,7 +407,7 @@ def evaluate_project(request: EvaluateProjectRequest):
 from backend.execution.project_runner import global_project_runner
 
 
-from backend.validation.file_integrity import global_file_integrity_validator, FileRepresentation
+from backend.validation.file_integrity import global_file_integrity_validator
 
 
 def resolve_generated_project_dir(project_id: str) -> Optional[Path]:
@@ -747,7 +746,7 @@ def download_project_zip_route(project_id: str):
 import ast
 import difflib
 import re
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 
 global_modified_projects: Dict[str, bool] = {}
 global_project_reviews: Dict[str, Dict[str, Any]] = {}

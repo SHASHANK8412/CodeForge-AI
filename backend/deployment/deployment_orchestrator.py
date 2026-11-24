@@ -12,13 +12,12 @@ Coordinates the entire DevOps Deployment Engine:
 """
 
 import time
-import asyncio
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 
-from backend.deployment.deployment_analyzer import global_deployment_analyzer, DeploymentSpec
+from backend.deployment.deployment_analyzer import global_deployment_analyzer
 from backend.deployment.environment_manager import global_environment_manager
 from backend.deployment.providers.local_docker_provider import global_local_docker_provider
 from backend.execution.health_checker import global_health_checker
@@ -90,7 +89,7 @@ class DeploymentOrchestrator:
         remedied_files, sec_report = global_security_agent.scan_and_remedy(files_manifest)
         if sec_report.get("vulnerabilities_found", 0) > 10:
             record.status = "DEPLOYMENT_BLOCKED"
-            self._log(record, f"🔴 DEPLOYMENT BLOCKED — Excessive un-remedied security vulnerabilities detected.")
+            self._log(record, "🔴 DEPLOYMENT BLOCKED — Excessive un-remedied security vulnerabilities detected.")
             return record
 
         # 4. Git Deployment Checkpoint

@@ -5,7 +5,7 @@ Selects relevant conversation turns and filters irrelevant history based on rece
 semantic topic matching, follow-up status, and topic shifts.
 """
 
-from typing import List, Dict, Any
+from typing import List
 from backend.context.models import ConversationMessage
 
 

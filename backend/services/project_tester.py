@@ -2,7 +2,7 @@ import time
 import logging
 import re
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.execution.project_runner import global_project_runner
 from backend.execution.error_classifier import global_error_classifier
@@ -68,7 +68,7 @@ class ProjectTester:
         stdout = exec_res.stdout or ""
         stderr = exec_res.stderr or ""
         combined = f"{stdout}\n{stderr}"
-        command_exec = f"pytest -q tests/" if any(p.name.endswith(".py") for p in test_files) else "npm test"
+        command_exec = "pytest -q tests/" if any(p.name.endswith(".py") for p in test_files) else "npm test"
 
         # 3. Parse pytest output if python project
         if "pytest" in exec_res.language.lower() or any(p.name.endswith(".py") for p in test_files):

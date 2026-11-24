@@ -1,6 +1,5 @@
-import math
 import logging
-from typing import Dict, Any, List, Optional, Set
+from typing import Dict, Any, List, Optional
 
 from backend.rag.embedding_service import cosine_similarity
 

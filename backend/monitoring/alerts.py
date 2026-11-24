@@ -9,7 +9,6 @@ import logging
 from typing import Dict, Any, List, Optional
 from datetime import datetime
 
-from backend.monitoring.prometheus import global_prometheus_registry
 
 _logger = logging.getLogger("aiforge.monitoring.alerts")
 

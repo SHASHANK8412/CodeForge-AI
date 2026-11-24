@@ -6,7 +6,7 @@ locals.tf, environments/) with non-public database access, private networking, a
 """
 
 import logging
-from typing import Dict, Any, Optional
+from typing import Dict
 
 from backend.infrastructure.terraform.models import InfraRequirement
 
@@ -21,19 +21,19 @@ class TerraformGenerator:
     def generate_iac(self, req: InfraRequirement) -> Dict[str, str]:
         _logger.info(f"[TerraformGenerator] Generating IaC for project '{req.project_id}' on '{req.provider}' ({req.environment})")
 
-        providers_tf = f"""terraform {{
+        providers_tf = """terraform {
   required_version = ">= 1.5.0"
-  required_providers {{
-    aws = {{
+  required_providers {
+    aws = {
       source  = "hashicorp/aws"
       version = "~> 5.0"
-    }}
-  }}
-}}
+    }
+  }
+}
 
-provider "aws" {{
+provider "aws" {
   region = var.aws_region
-}}
+}
 """
 
         variables_tf = f"""variable "project_id" {{
@@ -60,13 +60,13 @@ variable "db_password" {{
 }}
 """
 
-        locals_tf = f"""locals {{
-  common_tags = {{
+        locals_tf = """locals {
+  common_tags = {
     Project     = var.project_id
     Environment = var.environment
     ManagedBy   = "AIForge-IaC"
-  }}
-}}
+  }
+}
 """
 
         main_tf = f"""# AIForge Modular Infrastructure — Main Architecture

@@ -6,10 +6,9 @@ simulate, evaluate, compare, debate, ADR generation, versioning, history trackin
 routing through Multi-Agent Debate Engine and logging Flight Recorder events.
 """
 
-import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Tuple
 
 from backend.architecture_simulator.models import (
     ArchitectureDiagram, ArchitectureScenario, ImpactAssessment,

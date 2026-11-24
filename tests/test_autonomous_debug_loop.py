@@ -12,20 +12,15 @@ Test Suite for Autonomous Debug -> Fix -> Retest Loop:
 8. Full End-to-End Simulation: FAIL -> DEBUG -> FIX -> RETEST -> PASS
 """
 
-import pytest
 import asyncio
 import tempfile
 from pathlib import Path
-from typing import Dict, Any
 
-from backend.graph.project_state import ProjectState
-from backend.execution.error_classifier import global_error_classifier, STANDARD_CATEGORIES
+from backend.execution.error_classifier import global_error_classifier
 from backend.execution.models import DebugResult
 from backend.agents.debug_agent import global_debug_agent
 from backend.services.project_tester import global_project_tester
-from backend.quality.version_manager import global_version_manager
 from backend.graph.parallel_workflow import (
-    testing_node,
     debug_node,
     patch_node,
     route_after_testing,

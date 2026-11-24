@@ -6,12 +6,10 @@ Manages Autopilot state (Active, Paused, Awaiting Approval, Stopped, Completed).
 """
 
 import logging
-import asyncio
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 
 from backend.autopilot.models import AutopilotStatus, AutonomyLevel
 from backend.autopilot.recorder import global_flight_recorder
-from backend.autopilot.decisions import global_decision_manager
 from backend.autopilot.approval import global_approval_manager
 from backend.generation.store import global_generation_store as _store
 from backend.generation.event_bus import global_event_bus as _bus

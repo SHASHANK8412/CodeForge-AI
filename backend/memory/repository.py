@@ -7,9 +7,9 @@ Stores, updates, versions, and manages project-isolated memories.
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 
-from backend.memory.models import EngineeringMemory, MemoryStatus, MemoryVisibility
+from backend.memory.models import EngineeringMemory, MemoryStatus
 from backend.memory.policies import global_memory_security_policy
 
 _logger = logging.getLogger("aiforge.memory.repository")

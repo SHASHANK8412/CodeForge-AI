@@ -19,8 +19,7 @@ from backend.deployment.secret_scanner import global_secret_scanner, SecretScanR
 from backend.deployment.providers.vercel_provider import global_vercel_provider
 from backend.deployment.providers.render_provider import global_render_provider
 from backend.deployment.providers.neon_provider import global_neon_provider
-from backend.deployment.providers.local_docker_provider import global_local_docker_provider
-from backend.deployment.devops_copilot import global_devops_copilot, DevOpsDiagnosis
+from backend.deployment.devops_copilot import global_devops_copilot
 from backend.deployment.rollback_manager import global_rollback_manager
 from backend.memory.project_memory_service import global_project_memory_service
 

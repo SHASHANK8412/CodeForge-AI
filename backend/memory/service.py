@@ -8,7 +8,7 @@ consolidate, promote, link, get_context), MemoryContextBuilder, feedback scoring
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 
 from backend.memory.models import (
     EngineeringMemory, MemoryType, MemoryImportance, MemoryConfidence,
@@ -18,7 +18,6 @@ from backend.memory.repository import global_memory_repository
 from backend.memory.importance import global_importance_scoring_engine
 from backend.memory.retrieval import global_memory_retrieval_engine
 from backend.memory.consolidation import global_memory_consolidation_engine
-from backend.memory.graph import global_knowledge_graph_engine
 from backend.autopilot.recorder import global_flight_recorder
 
 _logger = logging.getLogger("aiforge.memory.service")

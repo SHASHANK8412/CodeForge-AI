@@ -5,7 +5,7 @@ and generates query variants for multi-hop searches.
 """
 import re
 import logging
-from typing import Dict, Any, List, Optional, Tuple
+from typing import List, Optional
 
 from backend.rag.models import (
     RetrievalDomain,

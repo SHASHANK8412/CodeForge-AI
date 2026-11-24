@@ -12,7 +12,7 @@ issues stay exactly as measured.
 
 import logging
 import threading
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from backend.evolution.autopilot.models import now_iso
 from backend.intelligence.models import CtoGateReport, ReadinessDimension

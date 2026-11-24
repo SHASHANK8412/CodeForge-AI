@@ -5,12 +5,11 @@ Stores project engineering graphs with add_node(), add_edge(), traversal methods
 version snapshotting, and graph diffing.
 """
 
-import copy
 import logging
-from typing import Dict, Any, List, Optional, Set
+from typing import Dict, List, Optional, Set
 
 from backend.dna.models import (
-    GraphNode, GraphEdge, EngineeringDNAGraph, NodeKind, RelationType, GraphDiffResult
+    GraphNode, EngineeringDNAGraph, GraphDiffResult
 )
 
 _logger = logging.getLogger("aiforge.dna.repository")

@@ -4,7 +4,7 @@ AIForge Real Application Benchmark Suite Definitions (Phase 12)
 5 Real-world software application specifications for evaluating AIForge E2E autonomous pipeline.
 """
 
-from typing import List, Dict, Any
+from typing import List
 from pydantic import BaseModel, Field
 
 

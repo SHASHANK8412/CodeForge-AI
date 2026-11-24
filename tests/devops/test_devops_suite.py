@@ -21,10 +21,8 @@ from backend.main import app
 from backend.devops.providers.factory import global_provider_factory
 from backend.devops.builder import global_devops_agent
 from backend.devops.environment import global_environment_manager
-from backend.devops.docker import global_docker_container_manager
 from backend.devops.health import global_health_runner
 from backend.devops.smoke_test import global_smoke_test_runner
-from backend.devops.rollback import global_rollback_engine
 from backend.devops.service import global_devops_service
 from backend.devops.models import DeploymentState
 

@@ -14,11 +14,10 @@ Covers:
 10. Backend selection logic
 """
 
-import os
 import subprocess
 import tempfile
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 import pytest
 
 from backend.execution.models import (
@@ -28,7 +27,6 @@ from backend.execution.models import (
     ProjectExecutionResult,
 )
 from backend.execution.execution_backend import (
-    ExecutionBackend,
     LocalExecutionBackend,
     DockerExecutionBackend,
 )

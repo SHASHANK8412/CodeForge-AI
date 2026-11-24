@@ -6,15 +6,13 @@ pgvector vector store coordination, Engineering Memory persistence, and health s
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 
 from backend.database.connection import check_db_health, SessionLocal, engine, Base
 from backend.database.models import (
-    UserModel, ProjectModel, AgentModel, RunModel, IncidentModel,
-    DeploymentModel, ArchitectureDecisionModel, EngineeringMemoryModel, VectorEmbeddingModel
+    ProjectModel
 )
 from backend.database.vector import get_vector_store, VectorStore
-from backend.database.repositories.memory_repository import global_postgres_memory_repository
 
 _logger = logging.getLogger("aiforge.database.service")
 

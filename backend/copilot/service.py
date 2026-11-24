@@ -6,11 +6,10 @@ code search, dependency exploration, debugging, sessions, feedback, streaming pr
 and records events in Flight Recorder.
 """
 
-import json
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from backend.copilot.models import (
     CopilotSession, CopilotMessage, CopilotIntent, ActionCategory,
@@ -21,11 +20,6 @@ from backend.copilot.context import global_copilot_context_builder
 from backend.copilot.planner import global_copilot_planner
 from backend.copilot.executor import global_copilot_executor
 from backend.copilot.commands import global_command_palette_handler
-from backend.memory.service import global_engineering_memory_service
-from backend.dna.impact import global_impact_engine
-from backend.rag.pipeline import global_rag_pipeline
-from backend.devops.service import global_devops_service
-from backend.incidents.service import global_incident_service
 from backend.autopilot.recorder import global_flight_recorder
 
 _logger = logging.getLogger("aiforge.copilot.service")

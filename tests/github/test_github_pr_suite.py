@@ -17,12 +17,11 @@ from fastapi.testclient import TestClient
 
 from backend.main import app
 from backend.github.repositories import RepositoryAnalyzer
-from backend.github.branches import BranchManager, PROTECTED_BRANCH_NAMES
-from backend.github.commits import CommitManager, PreCommitSecretScanner, SecurityError
+from backend.github.branches import BranchManager
+from backend.github.commits import CommitManager, SecurityError
 from backend.github.pull_requests import PullRequestGenerator
 from backend.github.actions import ActionsCIDetector, CIStatusEnum, MAX_AUTONOMOUS_CI_REPAIR_ATTEMPTS
 from backend.github.service import GitHubService, ReviewDecisionEnum
-from backend.github.models import RepositoryConnection
 
 
 @pytest.fixture

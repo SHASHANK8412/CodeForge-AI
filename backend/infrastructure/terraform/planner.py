@@ -6,7 +6,6 @@ and flags high-risk destructive changes (database destruction, PVC deletion, clu
 """
 
 import logging
-from typing import Dict, Any, List
 
 from backend.infrastructure.terraform.models import TerraformPlan, ResourcePlanItem, PlanActionEnum
 

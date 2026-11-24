@@ -6,7 +6,7 @@ with a strict limit of 3 attempts before escalation.
 """
 
 import logging
-from typing import Dict, Any, Tuple, Optional
+from typing import Tuple
 
 from backend.github.models import CIStatus, CIStatusEnum
 

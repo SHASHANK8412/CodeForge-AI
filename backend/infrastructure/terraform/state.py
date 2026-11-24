@@ -5,7 +5,6 @@ Manages Terraform state files securely and detects infrastructure drift without 
 """
 
 import logging
-from typing import Dict, Any, Optional
 
 from backend.infrastructure.terraform.models import DriftResult
 

@@ -6,7 +6,7 @@ Local deployment = the project's hardened preview containers (backend/execution/
 
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 from backend.deployment.providers.base_provider import DeploymentProvider, ProviderDeploymentResult
 

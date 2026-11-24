@@ -5,9 +5,8 @@ Generates concise internal TaskPlan structures for PLANNED execution strategy.
 Exposes zero hidden chain-of-thought traces to the user.
 """
 
-import json
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Any, Optional
 
 from backend.reasoning.models import TaskPlan, TaskPlanStep
 

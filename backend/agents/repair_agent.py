@@ -5,7 +5,6 @@ Generates minimal, targeted patches based on root cause analysis.
 Validates patch preconditions (target file exists, expected content matches) before disk modification.
 """
 
-import os
 import time
 import logging
 from pathlib import Path

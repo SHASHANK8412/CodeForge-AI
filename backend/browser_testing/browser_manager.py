@@ -7,7 +7,7 @@ capturing screenshots, Playwright traces, console errors, network 4xx/5xx failur
 
 import time
 import logging
-from typing import Dict, Any, List, Tuple, Optional
+from typing import Dict, Any, List
 
 from backend.browser_testing.models import (
     BrowserScenario, BrowserTestResult, ViewportPreset, ViewportSize,

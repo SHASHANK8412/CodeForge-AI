@@ -8,7 +8,7 @@ selects winner, produces minority reports, and drafts Architecture Decision Reco
 import secrets
 import logging
 from datetime import datetime
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict
 
 from backend.debate.models import (
     ArchitectureProposal, JudgeDecision, JudgeScoreBreakdown, ADRecord

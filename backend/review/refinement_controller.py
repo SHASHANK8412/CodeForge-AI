@@ -9,7 +9,6 @@ import logging
 from typing import Optional, Any
 
 from backend.review.models import CritiqueResult, RefinementResult
-from backend.models.model_router import global_model_router
 from backend.agents.coding_agent import global_coding_agent
 from backend.agents.explanation_agent import global_explanation_agent
 

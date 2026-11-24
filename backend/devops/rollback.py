@@ -5,7 +5,6 @@ Rolls back failed deployments to the last known-good version when health checks 
 """
 
 import logging
-from typing import Optional
 
 from backend.devops.models import DeploymentStatus, DeploymentState
 from backend.devops.providers.factory import global_provider_factory

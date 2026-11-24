@@ -7,7 +7,7 @@ impacted files, dependent files, candidate tests, and risk level.
 
 import os
 import logging
-from typing import List, Dict, Set, Optional
+from typing import List, Set
 
 from backend.repository.models import RepositoryTask, ImpactAnalysis
 from backend.repository.indexer import RepositoryIndex

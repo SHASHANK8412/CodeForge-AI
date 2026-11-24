@@ -5,7 +5,6 @@ Abstract base interface for Infrastructure Cloud Providers (AWS, Azure, GCP, Loc
 """
 
 from abc import ABC, abstractmethod
-from typing import Dict, Any
 
 from backend.infrastructure.terraform.models import CloudProviderConfig, CostEstimate
 

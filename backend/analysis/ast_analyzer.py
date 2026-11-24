@@ -12,7 +12,7 @@ Replaces text-based regex parsing with true AST code understanding.
 
 import ast
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.analysis.ast_analyzer")
 

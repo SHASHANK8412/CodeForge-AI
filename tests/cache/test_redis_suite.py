@@ -14,17 +14,16 @@ Comprehensive unit and integration tests covering:
 10. Cache Performance Measurement (/api/cache/metrics)
 """
 
-import time
 import pytest
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.cache.redis import is_redis_available, get_redis_client
-from backend.cache.cache import LLMCacheManager, sanitize_cache_content, global_llm_cache_manager
+from backend.cache.redis import get_redis_client
+from backend.cache.cache import LLMCacheManager, sanitize_cache_content
 from backend.cache.locks import DistributedLockManager
 from backend.cache.rate_limit import RateLimiter
 from backend.cache.models import JobStatus, JobType
-from backend.cache.service import CacheService, global_cache_service
+from backend.cache.service import CacheService
 
 
 @pytest.fixture

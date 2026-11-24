@@ -4,10 +4,8 @@ AIForge Repository Search Engine
 Provides fast structural, symbol, text, route, and model search over RepositoryIndex.
 """
 
-import os
-import re
 import logging
-from typing import List, Dict, Any, Optional
+from typing import List
 
 from backend.repository.models import SymbolRecord, FileRecord
 from backend.repository.indexer import RepositoryIndex

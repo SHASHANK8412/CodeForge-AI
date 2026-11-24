@@ -6,7 +6,7 @@ Defines message schemas, message types, priorities, and data structures for inte
 
 import time
 import uuid
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 from pydantic import BaseModel, Field
 
 

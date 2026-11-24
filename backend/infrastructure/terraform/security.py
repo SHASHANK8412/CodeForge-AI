@@ -7,7 +7,7 @@ unencrypted storage, overly permissive IAM policies, and exposed secrets.
 
 import re
 import logging
-from typing import Dict, Any, List
+from typing import Dict
 
 from backend.infrastructure.terraform.models import SecurityAuditResult
 

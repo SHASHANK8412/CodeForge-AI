@@ -23,10 +23,9 @@ from backend.infrastructure.terraform.validator import TerraformValidator
 from backend.infrastructure.terraform.security import InfrastructureSecurityAnalyzer
 from backend.infrastructure.terraform.planner import TerraformPlanner
 from backend.infrastructure.terraform.state import DriftAnalyzer
-from backend.infrastructure.terraform.executor import TerraformExecutor
 from backend.infrastructure.policies.policy_engine import InfrastructurePolicyEngine
 from backend.infrastructure.service import InfrastructureService
-from backend.infrastructure.terraform.models import InfraRequirement, PlanActionEnum
+from backend.infrastructure.terraform.models import InfraRequirement
 
 
 @pytest.fixture

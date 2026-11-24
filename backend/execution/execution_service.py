@@ -7,7 +7,7 @@ or runtime request parameters.
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 
 from backend import config as app_config
 from backend.execution.execution_backend import (

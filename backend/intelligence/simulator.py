@@ -7,9 +7,8 @@ and analyzes file, API, test, work estimate, and risk impacts before modifying c
 
 import secrets
 import logging
-from typing import Dict, Any, List, Optional
 
-from backend.intelligence.models import SimulationRequest, SimulationResult
+from backend.intelligence.models import SimulationResult
 
 _logger = logging.getLogger("aiforge.intelligence.simulator")
 

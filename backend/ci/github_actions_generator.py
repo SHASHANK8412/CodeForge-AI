@@ -6,7 +6,7 @@ covering checkout, dependency installation, build, test, lint, and security.
 """
 
 import logging
-from typing import Dict, Any, Optional
+from typing import Dict, Optional
 
 from backend.execution.project_detector import DetectedProjectConfig, ProjectDetector
 

@@ -1,6 +1,6 @@
 import time
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 from backend.execution.backend_runner import global_backend_runner
 from backend.execution.frontend_runner import global_frontend_runner

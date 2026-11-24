@@ -1,6 +1,6 @@
 import logging
 import asyncio
-from typing import Dict, Any, Tuple
+from typing import Tuple
 from backend.monitoring.health_checker import HealthChecker
 
 _logger = logging.getLogger("aiforge.sre")

@@ -14,20 +14,12 @@ Comprehensive verification of:
 10. FastAPI REST Endpoints Integration
 """
 
-import json
 import pytest
-from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.main import app
-from backend.database.models import (
-    ProjectMemoryItemModel,
-    CodebaseFileIndexModel,
-    CodeDependencyModel,
-    ProjectVersionSnapshotModel
-)
 from backend.memory.project_memory_service import ProjectMemoryService, sanitize_memory_content
-from backend.memory.codebase_indexer import CodebaseIndexer, is_secret_or_excluded_file, compute_file_hash
+from backend.memory.codebase_indexer import CodebaseIndexer, is_secret_or_excluded_file
 from backend.memory.dependency_graph import CodeDependencyGraph
 from backend.memory.impact_analyzer import ChangeImpactAnalyzer
 from backend.services.context_builder import AgentContextBuilder

@@ -7,7 +7,7 @@ project isolation, and visibility access controls (USER_VISIBLE vs AGENT_ONLY vs
 
 import re
 import logging
-from typing import Dict, Any, Tuple
+from typing import Tuple
 
 from backend.memory.models import EngineeringMemory, MemoryVisibility
 

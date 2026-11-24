@@ -9,7 +9,6 @@ Persistent, Isolated & Smart-Recall Memory Engine for:
 5. Automatic Memory Suggestion Engine (Detects actionable facts, preferences, and decisions from chat turns)
 """
 
-import os
 import json
 import time
 import uuid

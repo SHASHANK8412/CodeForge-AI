@@ -1,10 +1,8 @@
 import logging
-from typing import Dict, Any
 
 from fastapi import APIRouter, HTTPException
 from backend.graph.executor import global_workflow_executor
 from backend.quality.report_generator import global_quality_report_generator
-from backend.quality.benchmark import global_quality_benchmarker
 
 logger = logging.getLogger("aiforge.routes.quality")
 

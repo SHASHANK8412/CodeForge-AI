@@ -6,15 +6,14 @@ Remediation ➔ Approval ➔ Repair ➔ Validation ➔ Deployment ➔ Resolution
 learning loop (INCIDENT_LEARNING in Project Memory), incident Q&A chat, metrics, and Flight Recorder logging.
 """
 
-import json
 import secrets
 import logging
 from datetime import datetime
-from typing import Dict, Any, List, Optional
+from typing import Dict, List
 
 from backend.incidents.models import (
-    Incident, IncidentType, IncidentStatus, IncidentSeverity, IncidentTimelineEvent,
-    IncidentMetrics, PostIncidentReport, RemediationPlan, AutonomyPolicy
+    Incident, IncidentStatus, IncidentTimelineEvent,
+    IncidentMetrics, PostIncidentReport, AutonomyPolicy
 )
 from backend.incidents.detector import global_incident_detector
 from backend.incidents.classifier import global_incident_classifier

@@ -1,6 +1,5 @@
-import re
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 from backend.rag.models import DocumentType
 
 logger = logging.getLogger("aiforge.rag.query_analyzer")

@@ -9,8 +9,7 @@ import os
 import re
 import hashlib
 import logging
-from pathlib import Path
-from typing import List, Dict, Any, Tuple, Optional
+from typing import List, Tuple
 
 from backend.repository.models import RepositoryInfo, FileRecord
 

@@ -8,7 +8,7 @@ import asyncio
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.autopilot.models import AutonomyLevel, AutopilotStatus, DecisionType
+from backend.autopilot.models import AutopilotStatus, DecisionType
 from backend.autopilot.controller import global_autopilot_controller
 from backend.autopilot.decisions import global_decision_manager
 from backend.autopilot.approval import global_approval_manager

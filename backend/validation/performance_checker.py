@@ -1,5 +1,4 @@
 import time
-import os
 import logging
 from pathlib import Path
 from typing import List

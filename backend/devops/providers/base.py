@@ -6,7 +6,7 @@ validate(), build(), deploy(), status(), health(), rollback().
 """
 
 from abc import ABC, abstractmethod
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 from backend.devops.models import DeploymentStatus, DeploymentPlan, HealthCheckResult
 

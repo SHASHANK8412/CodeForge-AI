@@ -3,14 +3,12 @@ Base CI Stage Abstraction
 =========================
 """
 
-import time
 import logging
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Optional
 
-from backend.ci.models import CIStageResult, CIStageStatus
-from backend.execution.models import ExecutionStatus, ProjectExecutionResult
+from backend.ci.models import CIStageResult
 from backend.execution.project_detector import DetectedProjectConfig
 from backend.execution.execution_backend import ExecutionBackend
 

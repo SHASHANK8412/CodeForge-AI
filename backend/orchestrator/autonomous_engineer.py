@@ -26,9 +26,8 @@ Executes the 18-Stage Production Pipeline:
 
 import time
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
-from backend.schemas.agent_contract import AgentContextPayload, StructuredAgentOutput, FileArtifact, APIContractItem, DatabaseEntity
 from backend.memory.project_memory import ProjectMemoryStore
 from backend.security.security_agent import global_security_agent
 from backend.optimizer.performance_optimizer import global_performance_optimizer

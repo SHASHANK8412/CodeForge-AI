@@ -7,8 +7,8 @@ and task-specific generation profiles for AIForge V2.
 
 import os
 import logging
-from dataclasses import dataclass, field
-from typing import Dict, List, Any, Optional, Set
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Set
 
 _logger = logging.getLogger("aiforge.models.router")
 if not _logger.handlers and not logging.getLogger().handlers:

@@ -10,9 +10,9 @@ retired; project assessments and reports are served by the Security Guardian
 """
 
 import logging
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from typing import Dict
+from fastapi import APIRouter
+from pydantic import BaseModel
 
 from backend.security.security_manager import global_security_manager, SecurityReport
 from backend.agents.security_repair_agent import global_security_repair_agent

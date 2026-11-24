@@ -6,7 +6,7 @@ Performs post-deployment health verification across system components (API, DB, 
 
 import time
 import logging
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.deployment.health")
 

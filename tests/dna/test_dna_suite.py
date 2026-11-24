@@ -16,12 +16,11 @@ from fastapi.testclient import TestClient
 
 from backend.main import app
 from backend.dna.parser import CodeParser
-from backend.dna.dependency import DependencyExtractor
-from backend.dna.repository import GraphRepository, global_graph_repository
+from backend.dna.repository import global_graph_repository
 from backend.dna.impact import ImpactEngine
 from backend.dna.analyzer import DNAAnalyzer
 from backend.dna.service import DNAService
-from backend.dna.models import NodeKind, RelationType
+from backend.dna.models import NodeKind
 
 
 @pytest.fixture

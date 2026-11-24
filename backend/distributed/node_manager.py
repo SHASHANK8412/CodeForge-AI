@@ -6,7 +6,7 @@ Manages cluster node registration and maintains cloud deployment profiles (AWS E
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 _logger = logging.getLogger("aiforge.distributed.node_manager")
 

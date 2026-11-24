@@ -11,10 +11,9 @@ Executes bounded self-repair loop:
 7. Repeats up to max_repair_attempts (default 3) to prevent infinite loops.
 """
 
-import json
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
+from typing import Dict, Any, List
 
 from backend.agents.debug_agent import global_debug_agent
 from backend.evaluation.test_runner import global_evaluation_test_runner

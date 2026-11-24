@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional
 
 logger = logging.getLogger("aiforge.github.git_service")
 

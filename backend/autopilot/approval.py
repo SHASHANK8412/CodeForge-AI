@@ -10,7 +10,7 @@ Manages configurable human approval gates before high-risk or destructive action
 import time
 import secrets
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, List, Optional
 
 from backend.autopilot.models import ApprovalRequest
 

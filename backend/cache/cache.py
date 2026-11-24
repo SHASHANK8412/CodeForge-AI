@@ -11,7 +11,7 @@ import hashlib
 import logging
 from typing import Dict, Any, Optional
 
-from backend.cache.redis import get_redis_client, is_redis_available, CACHE_ENABLED
+from backend.cache.redis import get_redis_client, CACHE_ENABLED
 
 _logger = logging.getLogger("aiforge.cache.llm")
 

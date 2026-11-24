@@ -1,4 +1,3 @@
-import pytest
 import time
 from backend.plugins.monitor import PluginMonitor
 

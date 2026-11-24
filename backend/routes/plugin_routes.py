@@ -11,7 +11,6 @@ from typing import Dict, Any, Optional, List
 from backend.plugins.manager import global_plugin_manager
 from backend.plugins.registry import global_plugin_registry
 from backend.plugins.marketplace import global_plugin_marketplace
-from backend.plugins.loader import global_dynamic_plugin_loader
 
 router = APIRouter(tags=["AI Plugin Ecosystem & Marketplace"])
 

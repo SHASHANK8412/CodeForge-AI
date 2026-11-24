@@ -5,14 +5,13 @@ without duplicating retrieval logic across agents or polluting non-RAG prompts.
 """
 import time
 import logging
-from typing import Dict, Any, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 from backend.rag.models import (
     RetrievalDecision,
     GroundingContext,
     GroundedResponse,
-    GroundingStatus,
-    RetrievalCandidate
+    GroundingStatus
 )
 from backend.rag.config import global_rag_config
 from backend.rag.query_engine import global_decision_engine
@@ -21,8 +20,7 @@ from backend.rag.reranker import global_reranker
 from backend.rag.context_selector import global_context_selector
 from backend.rag.grounding import (
     global_citation_validator,
-    global_grounding_validator,
-    global_evidence_comparator
+    global_grounding_validator
 )
 from backend.rag.ingestion import global_ingestion_pipeline
 

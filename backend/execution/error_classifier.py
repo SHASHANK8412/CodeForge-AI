@@ -6,7 +6,7 @@ Deterministic rule engine mapping execution logs to standardized failure categor
 
 import re
 import logging
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 _logger = logging.getLogger("aiforge.execution.classifier")
 

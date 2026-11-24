@@ -8,11 +8,10 @@ and rollback memory persistence.
 """
 
 import pytest
-from pathlib import Path
 from starlette.testclient import TestClient
 
 from backend.main import app
-from backend.agents.devops_agent import global_devops_agent, DevOpsAgent
+from backend.agents.devops_agent import DevOpsAgent
 from backend.deployment.secret_scanner import global_secret_scanner
 from backend.deployment.environment_manager import global_environment_manager
 from backend.deployment.devops_copilot import global_devops_copilot

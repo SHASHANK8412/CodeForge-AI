@@ -1,7 +1,7 @@
 import ipaddress
 import os
 
-from fastapi import Request, HTTPException, Depends, status
+from fastapi import Request, HTTPException, status
 from starlette.requests import HTTPConnection
 from typing import Optional
 from backend.auth.security import decode_access_token

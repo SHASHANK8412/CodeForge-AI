@@ -5,10 +5,8 @@ Enforces strict project ownership validation (authenticated_user_id == project.o
 and normalizes file paths to prevent directory traversal attacks (../../).
 """
 
-import os
 import logging
 from pathlib import Path
-from typing import Optional
 from fastapi import HTTPException, status
 
 _logger = logging.getLogger("aiforge.security.permissions")

@@ -10,7 +10,6 @@ import contextvars
 import threading
 import time
 from time import perf_counter
-from threading import Lock
 from typing import Iterable, Optional
 
 from backend.telemetry.usage import record_llm_call, token_counts
@@ -18,17 +17,9 @@ from backend.telemetry.usage import record_llm_call, token_counts
 from ollama import Client, AsyncClient  # type: ignore[attr-defined]
 
 from backend.config import (
-    DEFAULT_NUM_PREDICT,
     DEFAULT_OLLAMA_MODEL,
-    MAX_CACHE_ITEMS,
     MAX_PROMPT_CHARS,
     OLLAMA_BASE_OPTIONS,
-    OLLAMA_LARGE_MODEL,
-    OLLAMA_MEDIUM_MODEL,
-    OLLAMA_SMALL_MODEL,
-    OLLAMA_CODING_MODEL,
-    TASK_NUM_PREDICT,
-    TASK_NUM_CTX,
 )
 from backend.utils.cache import llm_cache
 from backend.utils.retry import LLMDeadlineExceeded, async_retry
@@ -168,7 +159,7 @@ def _log_agent_performance(
     )
 
 
-from backend.models.model_router import global_model_router, ModelSelection, PROFILES
+from backend.models.model_router import global_model_router, ModelSelection
 
 
 def _normalize_prompt(prompt: str) -> str:

@@ -1,7 +1,7 @@
 import json
 import logging
 from pathlib import Path
-from typing import Dict, Any
+from typing import Dict
 
 _logger = logging.getLogger("aiforge.evolution")
 

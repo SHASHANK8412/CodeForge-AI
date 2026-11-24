@@ -9,7 +9,7 @@ import time
 import logging
 import importlib.util
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Callable
+from typing import Dict, Any, List, Optional
 
 _logger = logging.getLogger("aiforge.plugins.loader")
 

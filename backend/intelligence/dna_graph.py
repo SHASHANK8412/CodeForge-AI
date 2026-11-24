@@ -6,7 +6,7 @@ Requirement -> Feature -> API -> Backend Service -> Database Table -> Tests -> D
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 
 from backend.intelligence.models import DnaGraphData, DnaNode, DnaEdge
 

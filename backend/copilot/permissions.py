@@ -6,7 +6,7 @@ enforces project isolation, and applies Prompt Guard injection scanning on untru
 """
 
 import logging
-from typing import Dict, Any, Tuple
+from typing import Tuple
 
 from backend.copilot.models import CopilotIntent, ActionCategory
 from backend.security.prompt_guard import global_prompt_guard

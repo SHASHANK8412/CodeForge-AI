@@ -6,7 +6,7 @@ Agent responsible for evaluating high-risk operations, generating approval reque
 
 import time
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 from backend.agents.base_agent import BaseAgent
 
 _logger = logging.getLogger("aiforge.agents.human_review")

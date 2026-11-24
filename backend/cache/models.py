@@ -6,7 +6,7 @@ Data models for Background Jobs, Job Statuses, and Cache Metrics.
 
 from enum import Enum
 from datetime import datetime
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, Optional
 from pydantic import BaseModel, Field
 
 

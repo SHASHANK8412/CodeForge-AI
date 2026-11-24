@@ -1,7 +1,7 @@
 import json
 import re
 import logging
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 from backend.agents.base_agent import BaseAgent
 from backend.schemas.agent_contract import ArchitectureSpec
 
