@@ -22,3 +22,6 @@ v2/logs/
 *.log
 
 
+
+# Local Claude Code tooling
+.claude/
