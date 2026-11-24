@@ -40,7 +40,8 @@ class VectorStore(ABC):
         query_embedding: List[float],
         project_id: str = "default_project",
         top_k: int = 5,
-        document_types: Optional[List[str]] = None
+        document_types: Optional[List[str]] = None,
+        embedding_model: Optional[str] = None
     ) -> List[Dict[str, Any]]:
         pass
 
@@ -116,7 +117,8 @@ class ChromaVectorStore(VectorStore):
         query_embedding: List[float],
         project_id: str = "default_project",
         top_k: int = 5,
-        document_types: Optional[List[str]] = None
+        document_types: Optional[List[str]] = None,
+        embedding_model: Optional[str] = None
     ) -> List[Dict[str, Any]]:
         results = []
         doc_type_set = set(document_types) if document_types else None
@@ -127,6 +129,8 @@ class ChromaVectorStore(VectorStore):
             if doc_type_set and item.get("document_type") not in doc_type_set:
                 continue
 
+            if embedding_model and (item.get("metadata") or {}).get("embedding_model") != embedding_model:
+                continue
             score = cosine_similarity(query_embedding, item["embedding"])
             results.append({
                 "id": item["id"],
@@ -168,6 +172,8 @@ class PostgresVectorStore(VectorStore):
     """
 
     def __init__(self, collection_name: str = "aiforge_knowledge"):
+        from backend.database.connection import ensure_tables
+        ensure_tables()
         self.collection_name = collection_name
 
     def add(
@@ -216,8 +222,11 @@ class PostgresVectorStore(VectorStore):
         query_embedding: List[float],
         project_id: str = "default_project",
         top_k: int = 5,
-        document_types: Optional[List[str]] = None
+        document_types: Optional[List[str]] = None,
+        embedding_model: Optional[str] = None
     ) -> List[Dict[str, Any]]:
+        """`embedding_model`: only vectors made by that model are compared (vectors of different models are not
+        comparable); it applies before top_k, so others cannot crowd them out."""
         from backend.database.connection import SessionLocal
         from backend.database.models import VectorEmbeddingModel
 
@@ -236,6 +245,8 @@ class PostgresVectorStore(VectorStore):
                 doc_type = meta.get("document_type", "DOCUMENTATION")
 
                 if doc_type_set and doc_type not in doc_type_set:
+                    continue
+                if embedding_model and meta.get("embedding_model") != embedding_model:
                     continue
 
                 emb = json.loads(rec.embedding_json)

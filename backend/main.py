@@ -386,6 +386,9 @@ def register_routers() -> None:
 
 register_routers()
 
+from backend.database.connection import ensure_tables
+ensure_tables()
+
 
 
 

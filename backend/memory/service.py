@@ -5,6 +5,7 @@ Manages long-term engineering memory lifecycle (remember, retrieve, search, upda
 consolidate, promote, link, get_context), MemoryContextBuilder, feedback scoring, and Flight Recorder logging.
 """
 
+import re
 import secrets
 import logging
 from datetime import datetime
@@ -124,7 +125,7 @@ class EngineeringMemoryService:
             return exact_matches
 
         # Keyword match
-        words = [w for w in q_lower.split() if len(w) > 3]
+        words = [w for w in re.findall(r"\w+", q_lower) if len(w) > 3]      # "PostgreSQL?" is the word "postgresql"
         if words:
             kw_matches = [m for m in all_m if any(w in m.title.lower() or w in m.content.lower() for w in words)]
             if kw_matches:
@@ -137,9 +138,8 @@ class EngineeringMemoryService:
 
             q_emb = global_embedding_service.embed_query(query)
             tag = global_embedding_service.model_tag
-            vec_res = global_database_service.vector_store.search(q_emb, project_id=project_id, top_k=20)
-            # stored before the embedding model was used (no tag: hashed-word vectors) or by another model: not comparable
-            vec_res = [r for r in vec_res if (r.get("metadata") or {}).get("embedding_model") == tag][:5]
+            # vectors stored before the embedding model was used (no tag), or by another model, are not comparable
+            vec_res = global_database_service.vector_store.search(q_emb, project_id=project_id, top_k=5, embedding_model=tag)
             doc_ids = set(r["id"] for r in vec_res)
             return [m for m in all_m if m.id in doc_ids]
         except Exception:

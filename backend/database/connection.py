@@ -6,13 +6,16 @@ Manages SQLAlchemy engine, session maker, get_db dependency, and health checks.
 
 import os
 import logging
+from pathlib import Path
 from typing import Dict, Any, Generator
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import declarative_base, sessionmaker, Session
 
 _logger = logging.getLogger("aiforge.database.connection")
 
-DEFAULT_DB_URL = "sqlite:///./backend/database/memory.db"
+# Absolute: a path relative to the working directory made the app use (or fail to find) a different file when it was
+# started from another folder.
+DEFAULT_DB_URL = f"sqlite:///{(Path(__file__).resolve().parent / 'memory.db').as_posix()}"
 DATABASE_URL = os.getenv("DATABASE_URL", DEFAULT_DB_URL)
 
 # Configure sqlite/postgresql connect args
@@ -38,6 +41,18 @@ def get_db() -> Generator[Session, None, None]:
         yield db
     finally:
         db.close()
+
+
+_tables_ready = False
+
+
+def ensure_tables() -> None:
+    """Creates missing tables, once per process. A fresh installation has an empty database file: without this, document
+    indexing, incidents and engineering memory failed with "no such table"."""
+    global _tables_ready
+    if not _tables_ready:
+        init_db()
+        _tables_ready = True
 
 
 def init_db() -> None:
