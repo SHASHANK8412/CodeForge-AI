@@ -570,6 +570,18 @@ async def assembly_node(state: ProjectState) -> dict:
     # Write project safely to disk
     written_path = global_project_assembler.write_project_to_disk(proj_name, files_map)
 
+    # Unresolved imports and names across the files the agents wrote in parallel (a missing `Depends` import, a
+    # `get_db` the database module never defined): fixed here when a deterministic repair resolves them; what is
+    # left is a blocking quality-gate error, so it reaches the debug -> patch loop when the tests run.
+    from backend.validation.assembly_check import run_assembly_check, summarize
+    try:
+        check = await asyncio.to_thread(run_assembly_check, written_path, files_map)
+        files_map = check["files"]
+        assembly_check = summarize(check)
+    except Exception as e:  # noqa: BLE001 - the check is an aid; the quality gate still runs with the tests
+        _logger.warning("Post-assembly import check failed: %s", e)
+        assembly_check = {"status": "ERROR", "error": f"{type(e).__name__}: {e}", "fixes": [], "remaining": []}
+
     # Run the validator immediately after assembly
     val_report = global_project_validator.validate_project(files_map, manifest)
 
@@ -583,6 +595,7 @@ async def assembly_node(state: ProjectState) -> dict:
         "project_path": str(written_path),
         "files": files_map,
         "template_check": template_check,
+        "assembly_check": assembly_check,
         "assembly_manifest": manifest,
         "validation_report": val_report,
         "validation_status": val_report,
@@ -592,10 +605,22 @@ async def assembly_node(state: ProjectState) -> dict:
             "✔ Project Assembled successfully",
             f"✔ Files written to disk at {written_path}",
             f"✔ Total valid source files: {len(files_map)}",
+            _assembly_check_event(assembly_check),
             f"✔ Validation Status: {val_report['status']} (Score: {val_report['score']}/100)"
         ]
     }
 
+
+
+def _assembly_check_event(check: Dict[str, Any]) -> str:
+    fixed = sum(len(f.get("resolved") or []) for f in check.get("fixes") or [])
+    left = len(check.get("remaining") or [])
+    if check.get("status") == "PASS":
+        return "✔ Imports and names resolve across the generated files"
+    if check.get("status") == "ERROR":
+        return f"⚠️ Import check could not run: {check.get('error')}"
+    return (f"🔧 Import check: {fixed} issue(s) fixed" + (f", {left} left for the repair loop" if left else "")
+            + (f" - {check['remaining'][0]}" if left else ""))
 
 
 def _compatibility_summary(r) -> Dict[str, Any]:
@@ -877,10 +902,15 @@ async def testing_node(state: ProjectState) -> dict:
     # For auto-repair triggers
     exec_res = dict(state.get("execution_results", {}) or {})
     if not is_success:
+        stderr = mapped_test_results["stderr"] or "\n".join(test_run_res.get("failures", [])) or "Test suite failed."
+        if gate and not gate["passed"] and mapped_test_results["stderr"]:
+            # The gate's blocking issues (an unresolved import, an undefined name) are exact and usually the cause of
+            # the test errors: they lead, so the diagnosis is not drawn to a later symptom in the test output.
+            stderr = "Code-quality gate (blocking):\n" + "\n".join(format_issues(gate["errors"])) + "\n\n" + stderr
         exec_res = {
             "exit_code": mapped_test_results["exit_code"] or 1,
             "status": "FAIL",
-            "stderr": mapped_test_results["stderr"] or "\n".join(test_run_res.get("failures", [])) or "Test suite failed.",
+            "stderr": stderr,
             "stdout": mapped_test_results["stdout"],
         }
     else:

@@ -316,6 +316,57 @@ def fix_missing_local_names(files: Dict[str, str], errors: List[Dict[str, Any]])
     return {rel: text for rel, text in changes.items() if text != files.get(rel)}
 
 
+_SESSION_FACTORIES = {
+    # module-level session factory name -> body of the dependency that yields a session from it
+    "SessionLocal": ("def {name}():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()\n"),
+    "AsyncSessionLocal": ("async def {name}():\n    async with AsyncSessionLocal() as session:\n        yield session\n"),
+    "async_session": ("async def {name}():\n    async with async_session() as session:\n        yield session\n"),
+}
+_SESSION_DEPENDENCIES = ("get_db", "get_session", "get_db_session")
+
+
+def fix_missing_db_dependency(files: Dict[str, str], errors: List[Dict[str, Any]]) -> Dict[str, str]:
+    """
+    The backend imports the FastAPI session dependency (`get_db`) from the database module, but the database agent
+    (generated in parallel) only defined the session factory (`SessionLocal`) - the notes-sqlite failure of the first
+    benchmark run. When no project module defines the dependency (otherwise fix_missing_local_names points the import
+    there), the standard yield-a-session dependency is added to the module that is imported from, built on the
+    factory that module already defines. Nothing else is invented: no factory, no change.
+    """
+    changes: Dict[str, str] = {}
+    for e in errors or []:
+        m = _MISSING_NAME.search(str(e.get("message", "")))
+        if not m or m.group(1) not in _SESSION_DEPENDENCIES:
+            continue
+        name, target = m.group(1), m.group(3).replace("\\", "/")
+        source = changes.get(target, files.get(target))
+        if source is None:
+            continue
+        try:
+            tree = ast.parse(source)
+        except SyntaxError:
+            continue
+        if _top_level_node(tree, name) is not None:
+            continue
+        if any(r.endswith(".py") and r != target and not _is_test_path(r) and _defines_top_level(files[r], name)
+               for r in files):
+            continue  # defined elsewhere: fix_missing_local_names re-points the import instead
+        factory = next((f for f in _SESSION_FACTORIES if _top_level_node(tree, f) is not None), None)
+        if not factory:
+            continue
+        fixed = source.rstrip() + "\n\n\n" + _SESSION_FACTORIES[factory].format(name=name)
+        if _acceptable(target, source, fixed):
+            changes[target] = fixed
+    return {rel: text for rel, text in changes.items() if text != files.get(rel)}
+
+
+def _defines_top_level(source: str, name: str) -> bool:
+    try:
+        return _top_level_node(ast.parse(source), name) is not None
+    except SyntaxError:
+        return False
+
+
 def _implicated_file(files: Dict[str, str], output: str, errors: List[Dict[str, Any]]) -> Optional[str]:
     """The project source file named first in the traceback or the quality-gate errors."""
     for e in errors or []:
@@ -454,6 +505,7 @@ def propose_repairs(files: Dict[str, str], output: str, errors: List[Dict[str, A
         ("merge_shadowed_module", lambda: fix_shadowed_module(files, errors)),
         ("fix_misplaced_imports", lambda: fix_misplaced_imports(files, errors)),
         ("fix_missing_local_names", lambda: fix_missing_local_names(files, errors)),
+        ("add_db_session_dependency", lambda: fix_missing_db_dependency(files, errors)),
         ("add_missing_requirements", lambda: fix_missing_modules(files, output)),
         ("fix_literal_assertion", lambda: fix_literal_assertion(files, output)),
     ):

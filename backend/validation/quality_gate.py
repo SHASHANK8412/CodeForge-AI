@@ -92,9 +92,15 @@ def run_quality_gate(project_dir: Any) -> Dict[str, Any]:
 
     py = _python_issues(project)
     js = _js_issues(project)
-    from backend.validation.import_check import local_import_issues
-    issues = (py or []) + local_import_issues(project) + (js or [])
-    skipped = [name for name, res in (("python (ruff unavailable)", py), ("javascript (oxlint unavailable)", js)) if res is None]
+    from backend.validation.import_check import local_import_issues, undefined_known_names
+    if py is None:
+        # Without ruff, undefined names (a NameError at import time) would go unreported: the narrow ast fallback
+        # still reports well-known library names used without an import, e.g. `Depends`.
+        from backend.agents.repair_strategies import KNOWN_IMPORTS
+        py_fallback = undefined_known_names(project, KNOWN_IMPORTS)
+    issues = (py if py is not None else py_fallback) + local_import_issues(project) + (js or [])
+    skipped = [name for name, res in (("python (ruff unavailable; only known library names checked for undefined use)", py),
+                                      ("javascript (oxlint unavailable)", js)) if res is None]
     errors = [i for i in issues if i["severity"] == "error"]
     return {
         "passed": not errors,
