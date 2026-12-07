@@ -64,6 +64,12 @@ Why the two valid builds failed, from the grader's boot errors:
   this run: a patch that resolves the error it targeted counts as progress (`repair_policy._error_resolved`).
 - `notes-sqlite`: the backend imported `get_db` from `backend/database.py`, which the database agent (generated in
   parallel) never defined - a cross-agent interface mismatch.
+- Both are now caught right after assembly, before review and tests, by a deterministic import/name check
+  (`backend/validation/assembly_check.py`): a known library name used without an import gets its import, and a
+  missing `get_db` is either re-pointed to the module that defines it or added on the database module's existing
+  `SessionLocal`. A fix is kept only if it lowers the blocking-issue count and adds none; whatever is left goes to the
+  repair loop as quality-gate errors. These fixes count toward "build success before any repair"; each task's record
+  lists them under `pipeline.assembly_check`.
 
 These are not headline numbers: n = 2 valid tasks, CPU contention during the run, and the rollback bug above. Re-run
 after the fix, with the machine otherwise idle, before quoting a build-success rate.

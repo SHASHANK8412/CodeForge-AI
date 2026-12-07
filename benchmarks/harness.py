@@ -176,6 +176,9 @@ async def run_task(task: BenchmarkTask, run_dir: Path, pipeline: PipelineFn, max
             for h in (final_state.get("repair_history") or [])
         ],
         "review": _review_summary(final_state),
+        # the post-assembly import/name check: deterministic fixes applied before review and tests (they are part of
+        # the "before repair" grade), and the issues it left for the repair loop
+        "assembly_check": final_state.get("assembly_check"),
     }
     llm_errors = sum(1 for e in global_trace.events()
                      if e.get("kind") == "llm_call" and e.get("error") and not e.get("fallback"))

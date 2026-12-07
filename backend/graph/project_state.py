@@ -57,6 +57,7 @@ class ProjectState(TypedDict, total=False):
     template: str
     file_backups: Dict[str, Optional[str]]
     template_check: Dict[str, Any]
+    assembly_check: Dict[str, Any]     # post-assembly import/name check: fixes applied, issues left
     errors: List[str]
     testing_report: str
     security_report: str
